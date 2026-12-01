@@ -1052,6 +1052,15 @@ p code, li code, td code, .tip-box code, .warn-box code {
 }
 .md-raw .mk { color: var(--p); font-weight: 700; }
 .table-note { font-size: 13px; color: var(--md); margin: 12px 0 0; max-width: 760px; }
+/* ── PART 04: PDF 그대로 vs 마크다운 (2026-12-01) ── */
+.pdf-shot { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; border: 1px solid var(--bd); border-radius: 6px; background: var(--w); }
+.md-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+.md-trio .md-raw { font-size: 12px; line-height: 1.7; padding: 14px 16px; }
+.md-raw .x { background: #FFE3E3; color: #B71C1C; border-radius: 2px; }
+.md-raw.wide { white-space: pre; overflow-x: auto; word-break: normal; }
+.pdf-md-after { margin-top: 22px; }
+.table-note .note-src { display: block; margin-top: 6px; font-size: 12px; color: var(--lt); }
+@media (max-width: 900px) { .md-trio { grid-template-columns: 1fr; } }
 .mock-doc.research::before { content: '심층 리서치 결과 예시 · 가상 데이터'; }
 /* ── PART 03·04 검토 반영 (2026-11-12) ── */
 .formula-grid.process .fc-no { font-size: 11.5px; letter-spacing: .3px; color: var(--pd); }
@@ -1518,6 +1527,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
     <a href="#p4" class="nav-head">PART 04 · 자료 통합</a>
     <a href="#p4-md" class="sub">&#8226; 마크다운이란</a>
     <a href="#p4-why" class="sub">&#8226; 왜 구조를 표시하나</a>
+    <a href="#p4-pdf" class="sub">&#8226; PDF 그대로 vs 마크다운</a>
     <a href="#p4-use" class="sub">&#8226; 읽고 · 시키고 · 고친다</a>
     <a href="#p4-research" class="sub">&#8226; 실습 · 마크다운 정리</a>
     <a href="#p4-pack" class="sub">&#8226; 자료 패키지</a>
@@ -2260,7 +2270,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <div class="breath-lg"></div>
 
-  <p class="p-lead">방금 받은 리서치 결과는 md 파일입니다. 길고, 다음 PART들에서 AI에게 다시 넘겨야 합니다. 이번 PART에서는 <b>작성은 맡기고, 구조는 내가</b> 정합니다. 4-1~4-3에서 이 파일의 형식을 읽는 법을 익히고, 4-4~4-5에서 다음 AI에 넘길 정리물로 다시 짭니다.</p>
+  <p class="p-lead">방금 받은 리서치 결과는 md 파일입니다. 길고, 다음 PART들에서 AI에게 다시 넘겨야 합니다. 이번 PART에서는 <b>작성은 맡기고, 구조는 내가</b> 정합니다.</p>
 
   <div class="breath"></div>
 
@@ -2335,16 +2345,95 @@ p code, li code, td code, .tip-box code, .warn-box code {
     </div>
     <div class="ev-item">
       <div class="ev-head"><span class="ev-no">3</span>콕 집어 시킬 수 있습니다</div>
-      <p>줄글은 한 후보의 정보가 여러 문장에 섞여 있지만, 마크다운은 후보별 &middot; 항목별로 칸이 나뉩니다. 그래서 섹션 하나만 가리켜 고치게 할 수 있습니다. 4-4에서 직접 해 봅니다.</p>
+      <p>줄글은 한 후보의 정보가 여러 문장에 섞여 있지만, 마크다운은 후보별 &middot; 항목별로 칸이 나뉩니다. 그래서 섹션 하나만 가리켜 고치게 할 수 있습니다. 4-5에서 직접 해 봅니다.</p>
     </div>
   </div>
+
+  <p class="next-q">받은 자료가 PDF라면, 그대로 첨부하면 안 될까요?</p>
+
+  <div class="breath-lg"></div>
+
+  <!-- ▶ 4-3. PDF 그대로 vs 마크다운 -->
+  <h3 class="h-lead" id="p4-pdf">4-3. PDF를 그대로 주면 &mdash; 모양으로 그린 구조는 글자로 남지 않는다</h3>
+  <p class="p-lead">PDF는 제목 &middot; 표 &middot; 쪽 번호를 <b>글자 크기와 위치</b>로 보여 줍니다. 그 모양은 글자를 뽑는 순간 남지 않습니다.</p>
+
+  <div class="visual">
+    <div class="visual-title">같은 표, 글자만 뽑으면</div>
+    <div class="md-pane">
+      <div class="md-pane-label">PDF 원본 (6쪽 표)</div>
+      <img class="pdf-shot" src="교안_자료/예시_PDF표_야생생물보호기본계획_6쪽.png" width="1554" height="671" alt="제4차 야생생물 보호 기본계획 6쪽의 표. 구분 · CITES · 멸종위기종 · 수출입 허가대상 · 국외반출 승인대상 · 포획금지종 · 생태계 교란생물 · 유해야생동물 8개 열과 계 · 포유류 · 조류 · 양서·파충류 · 식물 · 기타 6개 행">
+    </div>
+    <div class="md-trio">
+      <div class="md-pane">
+        <div class="md-pane-label">프로그램 A &mdash; 칸마다 한 줄씩</div>
+        <div class="md-raw">계
+35,801
+267
+9,390
+5,814
+478
+30
+300
+포유류
+883
+20
+…</div>
+      </div>
+      <div class="md-pane">
+        <div class="md-pane-label">프로그램 B &mdash; 띄어쓰기 없이 한 줄로</div>
+        <div class="md-raw">…유해야생동물계<span class="x">35,8012679,3905,81447830300</span>포유류883202,571-57125조류1,460636,672-395-7양서·파충류1,0598147-26450…</div>
+      </div>
+      <div class="md-pane">
+        <div class="md-pane-label">프로그램 C &mdash; 칸을 위아래로 읽어 뒤섞임</div>
+        <div class="md-raw">계
+35,801
+267
+9,390
+5,814
+478
+포유류
+883
+조류
+1,460
+<span class="x">양서·파충류 1,059</span>
+<span class="x">식물</span>
+<span class="x">기타</span>
+…</div>
+      </div>
+    </div>
+    <div class="md-pane pdf-md-after">
+      <div class="md-pane-label">마크다운으로 옮기면</div>
+      <div class="md-raw wide"><span class="mk">|</span> 구분 <span class="mk">|</span> CITES <span class="mk">|</span> 멸종위기종 <span class="mk">|</span> 수출입 허가대상 <span class="mk">|</span> 국외반출 승인대상 <span class="mk">|</span> 포획금지종 <span class="mk">|</span> 생태계 교란생물 <span class="mk">|</span> 유해야생동물 <span class="mk">|</span>
+<span class="mk">|---|---|---|---|---|---|---|---|</span>
+<span class="mk">|</span> 계 <span class="mk">|</span> 35,801 <span class="mk">|</span> 267 <span class="mk">|</span> 9,390 <span class="mk">|</span> 5,814 <span class="mk">|</span> 478 <span class="mk">|</span> 30 <span class="mk">|</span> 300 <span class="mk">|</span>
+<span class="mk">|</span> 포유류 <span class="mk">|</span> 883 <span class="mk">|</span> 20 <span class="mk">|</span> 2,571 <span class="mk">|</span> - <span class="mk">|</span> 57 <span class="mk">|</span> 1 <span class="mk">|</span> 25 <span class="mk">|</span>
+<span class="mk">|</span> 조류 <span class="mk">|</span> 1,460 <span class="mk">|</span> 63 <span class="mk">|</span> 6,672 <span class="mk">|</span> - <span class="mk">|</span> 395 <span class="mk">|</span> - <span class="mk">|</span> 7 <span class="mk">|</span>
+…</div>
+    </div>
+    <div class="visual-caption">「제4차 야생생물 보호 기본계획」(환경부, 2020) 6쪽 표를 PDF 글자 추출 프로그램 세 가지로 뽑았습니다. 칸 구분이 사라져, <b>어느 숫자가 어느 칸인지는 읽는 쪽이 짐작해야 합니다.</b></div>
+  </div>
+
+  <div class="breath"></div>
+
+  <table class="comp-table">
+    <thead><tr><th width="20%"></th><th width="44%">PDF 그대로 &mdash; 글자만 뽑으면</th><th width="36%">마크다운으로 옮긴 뒤</th></tr></thead>
+    <tbody>
+      <tr><td><b>쪽 번호 &middot; 머리글</b></td><td>쪽마다 되풀이되는 줄이 본문 사이에 끼어든다 &mdash; 쪽 번호는 105쪽 중 101쪽, 프로그램 세 개 모두</td><td>본문만 남는다</td></tr>
+      <tr><td><b>표</b></td><td>칸 구분이 사라진다 &mdash; 프로그램 세 개 모두</td><td><code>|</code>로 칸을 나눠 행 &middot; 열이 그대로</td></tr>
+      <tr><td><b>띄어쓰기</b></td><td>한글로 만든 PDF는 대부분 빠지기도 한다 &mdash; 프로그램 두 개</td><td>적은 그대로</td></tr>
+      <tr><td><b>제목과 본문</b></td><td>글자 크기 &middot; 상자로 구분 &mdash; 뽑으면 본문과 같은 한 줄</td><td><code>##</code> &middot; <code>###</code>로 제목이 글자에 표시된다</td></tr>
+      <tr><td><b>AI가 읽는 글자</b></td><td>무엇이 뽑혔는지 내가 볼 수 없다</td><td>메모장으로 열면 AI가 읽는 그대로</td></tr>
+    </tbody>
+  </table>
+  <p class="table-note">ChatGPT는 채팅에 직접 첨부한 PDF는 쪽 그림 &middot; 차트까지 함께 봅니다. 프로젝트 파일로 넣은 PDF는 그림이 빠질 수 있고, 그러면 뽑힌 글자만 남습니다.
+    <span class="note-src">출처: OpenAI 도움말 「Uploading files and audio to ChatGPT」, 2026 / 직접 측정 &mdash; 「제4차 야생생물 보호 기본계획」 PDF 105쪽(한글 2018로 만든 PDF), 추출 프로그램 PyMuPDF &middot; pypdf &middot; pdfminer.six, 2026</span></p>
 
   <p class="next-q">그럼 이 기호를 외워서 직접 써야 할까요?</p>
 
   <div class="breath-lg"></div>
 
-  <!-- ▶ 4-3. 읽고 · 시키고 · 고친다 -->
-  <h3 class="h-lead" id="p4-use">4-3. 외우지 말고 &mdash; 읽고, 시키고, 고친다</h3>
+  <!-- ▶ 4-4. 읽고 · 시키고 · 고친다 -->
+  <h3 class="h-lead" id="p4-use">4-4. 외우지 말고 &mdash; 읽고, 시키고, 고친다</h3>
   <p class="p-lead"><b>쓰는 건 AI가 하고, 사람은 세 가지만</b> 합니다.</p>
 
   <div class="info-grid verbs">
@@ -2373,8 +2462,8 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <div class="breath-lg"></div>
 
-  <!-- ▶ 4-4. 실습 · 마크다운 정리 -->
-  <h3 class="h-lead" id="p4-research">4-4. 실습 &mdash; 검수한 보고서를 마크다운으로 정리</h3>
+  <!-- ▶ 4-5. 실습 · 마크다운 정리 -->
+  <h3 class="h-lead" id="p4-research">4-5. 실습 &mdash; 검수한 보고서를 마크다운으로 정리</h3>
   <p class="p-lead">심층 리서치 보고서도 마크다운 기호로 짜여 있고 비교표도 들어 있습니다. 하지만 본문이 길고, 표에 다 담기지 않은 fit &middot; 접근 &middot; 리스크 설명은 후보마다 긴 문단으로 풀려 있습니다. 다음 AI에 넘길 것은 <b>후보별로 같은 항목만 골라 짧게 다시 짠 정리물</b>입니다. 직접 쓰지 않고 AI에게 시킵니다. <b>새 채팅을 열어 3-4에서 받은 리서치 결과 파일을 첨부</b>합니다. 내 채팅에서 리서치가 끝났다면 그 채팅에 이어서 해도 됩니다(입력창에 심층 리서치 표시가 남아 있으면 먼저 끕니다).</p>
 
   <div class="visual">
@@ -2423,7 +2512,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <div class="breath"></div>
 
-  <p class="p-lead">md 파일을 받으면 메모장으로 엽니다(더블클릭해 열 프로그램을 물으면 메모장을 고릅니다). 제목 줄만 훑어 후보 3곳이 각각 섹션으로 나뉘었는지 봅니다(4-3의 <b>읽는다</b>). 기호가 그대로 보이면 <code>##</code> 줄을, 서식이 입혀져 보이면 굵은 소제목을 찾습니다. 고칠 곳이 보이면 같은 채팅에서 그 칸만 가리켜 다시 시킵니다(<b>고친다</b>).</p>
+  <p class="p-lead">md 파일을 받으면 메모장으로 엽니다(더블클릭해 열 프로그램을 물으면 메모장을 고릅니다). 제목 줄만 훑어 후보 3곳이 각각 섹션으로 나뉘었는지 봅니다(4-4의 <b>읽는다</b>). 기호가 그대로 보이면 <code>##</code> 줄을, 서식이 입혀져 보이면 굵은 소제목을 찾습니다. 고칠 곳이 보이면 같은 채팅에서 그 칸만 가리켜 다시 시킵니다(<b>고친다</b>).</p>
 
   <div class="prompt-block">
     <div class="prompt-header"><span class="prompt-label">PROMPT 4-1 &mdash; 한 칸만 골라 다시 요청</span><button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
@@ -2437,8 +2526,8 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <div class="breath-lg"></div>
 
-  <!-- ▶ 4-5. 자료 패키지 -->
-  <h3 class="h-lead" id="p4-pack">4-5. 자료 패키지 &mdash; 한 번 정리해 계속 쓴다</h3>
+  <!-- ▶ 4-6. 자료 패키지 -->
+  <h3 class="h-lead" id="p4-pack">4-6. 자료 패키지 &mdash; 한 번 정리해 계속 쓴다</h3>
   <p class="p-lead">방금 만든 md는 한 번 쓰고 끝나지 않습니다. PART 05에서는 마스터프롬프트의 재료, PART 06에서는 보고서 본문의 재료, PART 08에서는 프로젝트의 파일이 됩니다. 그래서 <b>회의록(원본) + 이전 분기 보고서(예시) + 리서치 정리물(마크다운)</b> 3종을 한 폴더에 모아 둡니다.</p>
 
   <div class="visual">
@@ -2484,7 +2573,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <div class="breath"></div>
 
-  <p class="p-lead"><b>최종 문서가 한글 &middot; 워드여도 괜찮습니다.</b> 마크다운은 AI와 주고받는 중간 형식이고, 최종 보고서는 PART 06에서 워드로 옮깁니다. 붙였을 때 <code>**</code>, <code>##</code>가 남으면 4-3처럼 기호 없이 써 달라고 하면 됩니다.</p>
+  <p class="p-lead"><b>최종 문서가 한글 &middot; 워드여도 괜찮습니다.</b> 마크다운은 AI와 주고받는 중간 형식이고, 최종 보고서는 PART 06에서 워드로 옮깁니다. 붙였을 때 <code>**</code>, <code>##</code>가 남으면 4-4처럼 기호 없이 써 달라고 하면 됩니다.</p>
 
   <div class="breath-lg"></div>
 
