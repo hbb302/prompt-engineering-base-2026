@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>영업관리 · 견적서</title>
+<style>
+:root {
+  font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  color: #24201e;
+  background: #f8f7f5;
+  --muted: #6d635d;
+  --line: #e9e2dc;
+  --orange: #b94012;
+  --soft: #fff1e8;
+  --primary: #ad370d;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-size: 14px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+button, input, select { min-width: 0; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.container { width: min(1392px, calc(100% - 80px)); margin-inline: auto; }
+.app-header { background: #fff; border-bottom: 1px solid var(--line); }
+.masthead { display: flex; align-items: center; justify-content: space-between; min-height: 70px; }
+.brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 19px; letter-spacing: -.05em; }
+.brand-icon { position: relative; width: 32px; height: 32px; border-radius: 9px; background: var(--primary); }
+.brand-icon::before { content: ""; position: absolute; inset: 7px 9px; border: 1.5px solid #fff; border-radius: 2px; }
+.brand-icon::after { content: ""; position: absolute; top: 13px; left: 12px; width: 8px; height: 3px; border-block: 1px solid white; }
+.company { color: var(--muted); font-size: 12px; }
+.tabs { display: flex; gap: 30px; }
+.tab { border: 0; border-bottom: 2px solid transparent; padding: 0 3px; height: 45px; background: transparent; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.tab[aria-current] { color: var(--orange); border-bottom-color: var(--orange); }
+.tab:disabled { color: #726862; }
+.tab small { font-size: 10px; font-weight: 400; color: var(--muted); padding-left: 3px; }
+.workspace { padding-block: 25px 44px; }
+.workspace-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 31px; line-height: 1.3; letter-spacing: -.065em; }
+.quote-state { margin-top: 7px; font-size: 12px; color: var(--muted); }
+.quote-state strong { color: var(--orange); font-variant-numeric: tabular-nums; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.button { min-height: 40px; border: 1px solid #ded5ce; border-radius: 8px; padding: 0 13px; background: #fff; color: #40352e; font-weight: 700; }
+.button:hover { border-color: #c99278; }
+.button.primary { background: var(--primary); border-color: var(--primary); color: white; }
+.button.primary:hover { background: #8f2e0c; border-color: #8f2e0c; }
+.button:disabled { opacity: .48; }
+.message { padding: 10px 14px; margin-bottom: 16px; border-radius: 8px; background: var(--soft); color: #8c310f; overflow-wrap: anywhere; }
+.layout { display: grid; grid-template-columns: minmax(390px, .88fr) minmax(0, 1.12fr); align-items: start; gap: 20px; }
+.editor { min-width: 0; display: grid; gap: 14px; }
+.card { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: 13px; padding: 18px; background: #fff; }
+fieldset.card:disabled { opacity: .76; }
+.section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.section-head h2, .preview-bar h2 { font-size: 16px; letter-spacing: -.035em; }
+.muted, .optional { color: var(--muted); font-size: 11px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 12px; }
+.fields label { display: grid; align-content: start; gap: 5px; font-size: 12px; font-weight: 700; }
+.fields .wide { grid-column: 1 / -1; }
+.label-text { display: block; }
+.optional { font-weight: 400; margin-left: 2px; }
+input, select { width: 100%; height: 38px; padding: 0 10px; border: 1px solid #ded7d2; border-radius: 7px; color: #24201e; background: #fff; font-size: 13px; }
+select { padding-right: 6px; }
+input::placeholder { color: #776e68; }
+input:disabled, select:disabled { background: #f8f7f5; color: #534b46; }
+.rate-note { padding: 8px 10px; border-radius: 7px; background: var(--soft); color: #873412; font-size: 11px; line-height: 1.55; }
+.rate-note b { margin-right: 5px; }
+.item-grid { display: grid; grid-template-columns: minmax(0, 1fr) 72px 91px 29px; align-items: center; gap: 7px; }
+.item-head { margin: 12px 0 5px; font-size: 11px; color: var(--muted); }
+.amount { text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 700; overflow-wrap: anywhere; }
+.item-head .amount { font-size: inherit; font-weight: inherit; }
+.item { padding: 5px 0 8px; border-bottom: 1px solid #f0ebe7; }
+.item-note { min-height: 15px; margin-top: 4px; font-size: 11px; line-height: 1.4; color: var(--muted); }
+.warn { color: #9c380d; font-weight: 700; }
+.remove { border: 0; color: var(--muted); background: transparent; width: 29px; height: 32px; border-radius: 5px; font-size: 21px; line-height: 1; }
+.remove:hover:enabled { background: var(--soft); color: var(--orange); }
+.remove:disabled { opacity: .4; }
+.item-bottom { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 11px; }
+.add { border-color: #f0d0bf; background: #fffaf6; color: var(--orange); min-height: 33px; font-size: 12px; }
+.preview { min-width: 0; background: #eeeae6; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
+.preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 51px; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--line); }
+.paper-stage { overflow: auto; padding: 15px; }
+.paper { width: 100%; min-width: 510px; max-width: 730px; aspect-ratio: 210 / 297; margin-inline: auto; padding: 5%; color: #1a1a1a; background: white; box-shadow: 0 2px 10px #3b28131a; font: 11px/1.42 Arial, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+.paper table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.paper :where(th, td) { padding: 4px 6px; overflow-wrap: anywhere; }
+.paper-head { display: grid; grid-template-columns: 1.7fr 1fr; gap: 10px; align-items: start; padding-bottom: 11px; }
+.paper h3 { font-size: 28px; letter-spacing: .08em; line-height: 1.35; }
+.paper-number { margin-top: 6px; font-weight: 700; }
+.paper-english { text-align: right; color: #666; font-size: 10px; letter-spacing: .12em; margin-bottom: 4px; }
+.approval { text-align: center; }
+.approval :where(th, td) { border: 1px solid #bcb4ad; padding: 3px; }
+.approval th { font-size: 9px; background: #f8f6f4; }
+.approval td { height: 19px; }
+.paper :where(.details, .quote-table, .terms) :where(th, td) { border: 1px solid #bcb4ad; }
+.paper :where(.details, .terms) th { background: #f7f5f3; text-align: left; }
+.paper :where(.details, .terms) td { white-space: pre-line; }
+.paper .dark th { color: #fff; background: #24201e; border-color: #5a5049; }
+.details th { word-break: keep-all; }
+.paper-intro { margin: 14px 0 6px; font-weight: 700; }
+.quote-table { text-align: center; }
+.quote-table td { height: 24px; }
+.quote-table .left { text-align: left; }
+.quote-table .number { text-align: right; font-variant-numeric: tabular-nums; }
+.quote-table tfoot th { text-align: right; background: #f7f5f3; }
+.quote-table tfoot td { font-weight: 700; background: #f7f5f3; }
+.quote-table tfoot .grand :where(th, td) { background: #fff0e5; color: #9a350d; border-top: 1.5px solid #aa461c; font-weight: 800; }
+.terms { margin-top: 13px; }
+.signoff { margin-top: 15px; text-align: right; font-size: 13px; font-weight: 700; }
+.education { margin-top: 8px; font-size: 9px; color: #626262; }
+.print-tip { display: none; }
+@media (min-width: 1500px) {
+  .card { padding: 21px; }
+}
+@media (max-width: 990px) {
+  .container { width: calc(100% - 36px); }
+  .layout { grid-template-columns: 1fr; }
+  .paper { padding: 27px; }
+}
+@media (max-width: 520px) {
+  .container { width: calc(100% - 24px); }
+  .workspace-head { align-items: flex-start; flex-direction: column; }
+  .card { padding: 13px; }
+  .item-grid { grid-template-columns: minmax(0, 1fr) 55px 69px 24px; gap: 5px; }
+  .item-grid input { padding: 0 5px; }
+  .remove { width: 24px; }
+  .paper-stage { padding: 8px; }
+}
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  :root, body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .app-header, .workspace-head, .editor, .preview-bar, .message { display: none !important; }
+  .container, .workspace, .layout, .preview, .paper-stage { display: block; width: auto; padding: 0; margin: 0; border: 0; border-radius: 0; background: white; overflow: visible; }
+  .paper { width: 210mm; min-width: 0; max-width: none; aspect-ratio: auto; margin: 0; padding: 15mm 13mm 12mm; box-shadow: none; font-size: 9pt; }
+  .paper :where(th, td) { padding: 1.4mm 1.5mm; }
+  .paper-head { padding-bottom: 4mm; }
+  .approval td { height: 7mm; }
+  .quote-table td { height: 7.5mm; }
+  .paper.large-quantities .quote-table :where(th, td) { height: 7mm; padding-block: .8mm; }
+  .paper.large-quantities .quote-table .number { font-size: 8pt; line-height: 1.14; }
+  .paper-intro { margin: 5mm 0 2mm; }
+  .terms { margin-top: 5mm; }
+  .signoff { margin-top: 7mm; }
+  body:not(.issued) .paper { display: none; }
+  body:not(.issued) .print-tip { display: block; padding: 18mm; }
+}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="container masthead">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"></span>영업관리</div>
+    <div class="company" id="company"></div>
+  </div>
+  <nav class="container tabs" aria-label="업무 메뉴">
+    <button class="tab" type="button" aria-current="page">견적서</button>
+    <button class="tab" type="button" disabled>납기 <small>예정</small></button>
+    <button class="tab" type="button" disabled>목표매출 <small>예정</small></button>
+  </nav>
+</header>
+<main class="container workspace" id="quotation">
+  <div class="workspace-head">
+    <div>
+      <h1>견적서 작성</h1>
+      <p class="quote-state"><span id="number-label">예정 견적번호</span> <strong id="quote-number"></strong></p>
+    </div>
+    <div class="actions">
+      <button class="button" id="new-quote" type="button">새 견적</button>
+      <button class="button primary" id="print-quote" type="submit" form="quote-form">발행 · 인쇄 / PDF</button>
+    </div>
+  </div>
+  <p class="message" id="message" role="status" hidden></p>
+  <div class="layout">
+    <form class="editor" id="quote-form">
+      <fieldset class="card" id="details-editor" aria-labelledby="details-heading">
+        <div class="section-head"><h2 id="details-heading">견적 정보</h2></div>
+        <div class="fields">
+          <label>거래처<select id="customer" required><option value="">거래처 선택</option></select></label>
+          <label>담당영업<select id="staff" required><option value="">담당자 선택</option></select></label>
+          <label>견적일<input id="date" type="date" required min="1900-01-01" max="9999-12-31"></label>
+          <label><span class="label-text">참조 <span class="optional">선택</span></span><input id="reference" maxlength="30" placeholder="수신처 담당자"></label>
+          <label class="wide"><span class="label-text">건명 <span class="optional">선택</span></span><input id="subject" maxlength="35" placeholder="견적 건명 입력"></label>
+          <label class="wide"><span class="label-text">납품장소 <span class="optional">선택</span></span><input id="delivery" maxlength="75" placeholder="납품장소 입력"></label>
+        </div>
+      </fieldset>
+      <fieldset class="card" id="items-editor" aria-labelledby="items-heading">
+        <div class="section-head"><h2 id="items-heading">견적 품목</h2><span class="muted" id="item-count"></span></div>
+        <p class="rate-note"><b>수량 할인</b> 10개부터 3% · 50개부터 5% · 100개부터 8%</p>
+        <div class="item-grid item-head" aria-hidden="true"><span>품목</span><span>수량</span><span class="amount">공급가 (원)</span></div>
+        <div id="items"></div>
+        <div class="item-bottom"><button class="button add" id="add-item" type="button">＋ 품목 추가</button></div>
+      </fieldset>
+    </form>
+
+    <section class="preview" aria-labelledby="preview-heading">
+      <div class="preview-bar"><h2 id="preview-heading">견적서 미리보기</h2><span class="muted">A4 세로 · 1쪽</span></div>
+      <div class="paper-stage">
+        <p class="print-tip">견적서를 인쇄하려면 화면에서 ‘발행 · 인쇄 / PDF’를 선택하세요.</p>
+        <article class="paper" aria-label="견적서 양식">
+          <div class="paper-head">
+            <div><h3 id="paper-title"></h3><p class="paper-number" id="paper-number"></p></div>
+            <div>
+              <p class="paper-english" id="paper-english"></p>
+              <table class="approval" aria-label="결재란">
+                <thead><tr><th id="approval-one"></th><th id="approval-two"></th><th id="approval-three"></th></tr></thead>
+                <tbody><tr><td></td><td></td><td></td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <table class="details" aria-label="견적 기본 정보">
+            <colgroup><col style="width:13%"><col style="width:37%"><col style="width:13%"><col style="width:37%"></colgroup>
+            <thead class="dark"><tr><th colspan="2" id="recipient-heading"></th><th colspan="2" id="supplier-heading"></th></tr></thead>
+            <tbody id="paper-details"></tbody>
+          </table>
+          <p class="paper-intro" id="paper-intro"></p>
+          <table class="quote-table" aria-label="품목과 합계">
+            <colgroup><col style="width:5%"><col style="width:17%"><col style="width:9%"><col style="width:13%"><col style="width:17%"><col style="width:24%"><col style="width:15%"></colgroup>
+            <thead class="dark"><tr id="paper-item-head"></tr></thead>
+            <tbody id="paper-items"></tbody>
+            <tfoot id="paper-totals"></tfoot>
+          </table>
+          <table class="terms" aria-label="견적 조건">
+            <colgroup><col style="width:16%"><col style="width:84%"></colgroup>
+            <tbody id="paper-terms"></tbody>
+          </table>
+          <p class="signoff" id="signoff"></p>
+          <p class="education" id="education"></p>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+<template id="item-template">
+  <div class="item">
+    <div class="item-grid">
+      <select class="product" required><option value="">품목 선택</option></select>
+      <input class="quantity" type="number" inputmode="numeric" min="1" max="9007199254740991" step="1" required placeholder="0">
+      <output class="amount">—</output>
+      <button class="remove" type="button">×</button>
+    </div>
+    <p class="item-note" aria-live="polite"></p>
+  </div>
+</template>
+<script type="application/json" id="workbook-data">{"template":{"A1":"견 적 서","F1":"QUOTATION","A2":"문서번호 : Q2026-____","F2":"담당","G2":"팀장","H2":"임원","A4":"수신처","D4":"공급자","A5":"수    신","D5":"등록번호","E5":"123-45-67890 (가상)","A6":"참    조","D6":"상    호","E6":"한빛에너지솔루션(주)","A7":"견 적 일","D7":"대 표 자","E7":"이정훈","A8":"유효기간","C8":"견적일로부터 30일","D8":"주    소","E8":"서울특별시 중구 한빛로 12, 한빛타워 8층 (가상)","A9":"건    명","D9":"담 당 자","E9":"영업팀","A10":"담당영업","D10":"연 락 처","E10":"02-000-1234 · sales@hanbit-es.example","A12":"아래와 같이 견적합니다.   (단위: 원, VAT 별도 표기)","A13":"No","B13":"품명(자재명)","C13":"규격","D13":"수량","E13":"단가","F13":"공급가","G13":"비고","A22":"공급가 합계","A23":"부가가치세 (10%)","A24":"총 액 (VAT 포함)","A26":"결제조건","C26":"계약금 30% · 납품 후 70% (세금계산서 발행일 기준 30일 이내)","A27":"납품조건","C27":"수주일 기준 표준 리드타임 적용 · 진천공장 상차도 (운송비 별도)","A28":"납품장소","A29":"비    고","C29":"본 견적은 유효기간 내 발주 시 적용됩니다. 수량 변경 시 할인 구간이 달라질 수 있습니다.","A31":"한빛에너지솔루션(주)   영업팀      (인)","A32":"※ 교육용 가상 양식입니다. 실존 기업·실제 거래와 무관합니다."},"products":[["자재코드","자재명","제품군","단가","최소수량"],["30010001","PV-400M","태양광모듈",210000,10],["30010002","PV-450M","태양광모듈",235000,10],["30010003","PV-550B","태양광모듈",290000,10],["30010004","PV-600B","태양광모듈",320000,10],["30020001","IV-5K","인버터",1450000,1],["30020002","IV-30K","인버터",4800000,1],["30020003","IV-100K","인버터",12500000,1],["30030001","ES-10H","ESS",7900000,1],["30030002","ES-200C","ESS",98000000,1],["30040001","PM-MON","전력기기",1250000,1],["30040002","PM-JB12","전력기기",85000,5],["30040003","PM-MT100","전력기기",420000,1]],"staff":[["사번","이름","직급","담당지역","이메일"],["HB1001","김서연","팀장","서울","seoyeon.kim@hanbit-es.example"],["HB1002","박준호","과장","경기","junho.park@hanbit-es.example"],["HB1003","이하늘","대리","부산","haneul.lee@hanbit-es.example"],["HB1004","최민재","과장","대구","minjae.choi@hanbit-es.example"],["HB1005","정유진","대리","광주","yujin.jung@hanbit-es.example"],["HB1006","한도윤","사원","대전","doyoon.han@hanbit-es.example"]],"history":[["견적번호","견적일","담당사번","거래처코드","거래처명"],["Q2026-0001",46028,"HB1003","C1006","한별이엔지"],["Q2026-0002",46028,"HB1005","C1018","다온에너지"],["Q2026-0003",46028,"HB1005","C1018","다온에너지"],["Q2026-0004",46028,"HB1005","C1018","다온에너지"],["Q2026-0005",46029,"HB1005","C1018","다온에너지"],["Q2026-0006",46031,"HB1003","C1010","동해그리드"],["Q2026-0007",46031,"HB1001","C1016","보람건설"],["Q2026-0008",46034,"HB1004","C1013","영남EPC파트너스"],["Q2026-0009",46036,"HB1003","C1010","동해그리드"],["Q2026-0010",46037,"HB1006","C1012","누리솔라텍"],["Q2026-0011",46038,"HB1003","C1006","한별이엔지"],["Q2026-0012",46038,"HB1005","C1018","다온에너지"],["Q2026-0013",46041,"HB1004","C1013","영남EPC파트너스"],["Q2026-0014",46041,"HB1004","C1013","영남EPC파트너스"],["Q2026-0015",46042,"HB1002","C1002","서해솔라개발"],["Q2026-0016",46042,"HB1003","C1018","다온에너지"],["Q2026-0017",46044,"HB1006","C1013","영남EPC파트너스"],["Q2026-0018",46045,"HB1004","C1013","영남EPC파트너스"],["Q2026-0019",46048,"HB1006","C1018","다온에너지"],["Q2026-0020",46049,"HB1002","C1009","미래태양광유통"],["Q2026-0021",46049,"HB1004","C1011","새빛전력"],["Q2026-0022",46051,"HB1002","C1002","서해솔라개발"],["Q2026-0023",46051,"HB1002","C1002","서해솔라개발"],["Q2026-0024",46051,"HB1004","C1011","새빛전력"],["Q2026-0025",46055,"HB1003","C1010","동해그리드"],["Q2026-0026",46055,"HB1004","C1010","동해그리드"],["Q2026-0027",46055,"HB1001","C1011","새빛전력"],["Q2026-0028",46062,"HB1002","C1009","미래태양광유통"],["Q2026-0029",46064,"HB1005","C1011","새빛전력"],["Q2026-0030",46064,"HB1005","C1018","다온에너지"],["Q2026-0031",46065,"HB1003","C1017","스카이전력유통"],["Q2026-0032",46077,"HB1004","C1005","하늘전기"],["Q2026-0033",46077,"HB1002","C1009","미래태양광유통"],["Q2026-0034",46077,"HB1001","C1011","새빛전력"],["Q2026-0035",46078,"HB1002","C1005","하늘전기"],["Q2026-0036",46078,"HB1004","C1013","영남EPC파트너스"],["Q2026-0037",46079,"HB1002","C1002","서해솔라개발"],["Q2026-0038",46080,"HB1001","C1016","보람건설"],["Q2026-0039",46084,"HB1006","C1006","한별이엔지"],["Q2026-0040",46085,"HB1005","C1007","남도발전개발"],["Q2026-0041",46085,"HB1005","C1014","호남지역에너지센터"],["Q2026-0042",46086,"HB1001","C1016","보람건설"],["Q2026-0043",46087,"HB1001","C1001","그린파워EPC"],["Q2026-0044",46087,"HB1002","C1002","서해솔라개발"],["Q2026-0045",46087,"HB1001","C1003","대승건설ENG"],["Q2026-0046",46087,"HB1006","C1004","중부에너지공사"],["Q2026-0047",46090,"HB1005","C1013","영남EPC파트너스"],["Q2026-0048",46091,"HB1002","C1004","중부에너지공사"],["Q2026-0049",46092,"HB1001","C1003","대승건설ENG"],["Q2026-0050",46093,"HB1005","C1005","하늘전기"],["Q2026-0051",46093,"HB1004","C1011","새빛전력"],["Q2026-0052",46097,"HB1003","C1010","동해그리드"],["Q2026-0053",46097,"HB1002","C1015","태백솔라팜"],["Q2026-0054",46098,"HB1002","C1005","하늘전기"],["Q2026-0055",46098,"HB1003","C1017","스카이전력유통"],["Q2026-0056",46099,"HB1004","C1008","청솔에너지"],["Q2026-0057",46099,"HB1003","C1010","동해그리드"],["Q2026-0058",46100,"HB1002","C1001","그린파워EPC"],["Q2026-0059",46100,"HB1003","C1006","한별이엔지"],["Q2026-0060",46100,"HB1004","C1013","영남EPC파트너스"],["Q2026-0061",46101,"HB1004","C1008","청솔에너지"],["Q2026-0062",46101,"HB1005","C1018","다온에너지"],["Q2026-0063",46101,"HB1005","C1018","다온에너지"],["Q2026-0064",46104,"HB1004","C1013","영남EPC파트너스"],["Q2026-0065",46104,"HB1003","C1017","스카이전력유통"],["Q2026-0066",46111,"HB1001","C1007","남도발전개발"],["Q2026-0067",46112,"HB1001","C1003","대승건설ENG"],["Q2026-0068",46113,"HB1006","C1004","중부에너지공사"],["Q2026-0069",46113,"HB1002","C1009","미래태양광유통"],["Q2026-0070",46115,"HB1002","C1005","하늘전기"],["Q2026-0071",46115,"HB1003","C1010","동해그리드"],["Q2026-0072",46115,"HB1005","C1014","호남지역에너지센터"],["Q2026-0073",46115,"HB1002","C1015","태백솔라팜"],["Q2026-0074",46119,"HB1005","C1007","남도발전개발"],["Q2026-0075",46120,"HB1001","C1001","그린파워EPC"],["Q2026-0076",46121,"HB1004","C1013","영남EPC파트너스"],["Q2026-0077",46122,"HB1001","C1003","대승건설ENG"],["Q2026-0078",46122,"HB1006","C1012","누리솔라텍"],["Q2026-0079",46122,"HB1006","C1015","태백솔라팜"],["Q2026-0080",46126,"HB1005","C1018","다온에너지"],["Q2026-0081",46127,"HB1002","C1009","미래태양광유통"],["Q2026-0082",46128,"HB1001","C1001","그린파워EPC"],["Q2026-0083",46128,"HB1005","C1011","새빛전력"],["Q2026-0084",46128,"HB1004","C1011","새빛전력"],["Q2026-0085",46129,"HB1002","C1015","태백솔라팜"],["Q2026-0086",46132,"HB1006","C1004","중부에너지공사"],["Q2026-0087",46135,"HB1001","C1001","그린파워EPC"],["Q2026-0088",46141,"HB1006","C1004","중부에너지공사"],["Q2026-0089",46141,"HB1004","C1008","청솔에너지"],["Q2026-0090",46141,"HB1006","C1018","다온에너지"],["Q2026-0091",46143,"HB1005","C1005","하늘전기"],["Q2026-0092",46143,"HB1006","C1014","호남지역에너지센터"],["Q2026-0093",46146,"HB1006","C1009","미래태양광유통"],["Q2026-0094",46146,"HB1004","C1011","새빛전력"],["Q2026-0095",46148,"HB1002","C1002","서해솔라개발"],["Q2026-0096",46149,"HB1001","C1003","대승건설ENG"],["Q2026-0097",46149,"HB1003","C1017","스카이전력유통"],["Q2026-0098",46150,"HB1005","C1007","남도발전개발"],["Q2026-0099",46150,"HB1005","C1007","남도발전개발"],["Q2026-0100",46150,"HB1002","C1015","태백솔라팜"],["Q2026-0101",46150,"HB1001","C1016","보람건설"],["Q2026-0102",46153,"HB1004","C1013","영남EPC파트너스"],["Q2026-0103",46157,"HB1003","C1006","한별이엔지"],["Q2026-0104",46157,"HB1006","C1012","누리솔라텍"],["Q2026-0105",46157,"HB1005","C1018","다온에너지"],["Q2026-0106",46162,"HB1001","C1001","그린파워EPC"],["Q2026-0107",46162,"HB1003","C1010","동해그리드"],["Q2026-0108",46162,"HB1004","C1011","새빛전력"],["Q2026-0109",46162,"HB1006","C1012","누리솔라텍"],["Q2026-0110",46163,"HB1002","C1007","남도발전개발"],["Q2026-0111",46163,"HB1002","C1009","미래태양광유통"],["Q2026-0112",46168,"HB1004","C1011","새빛전력"],["Q2026-0113",46168,"HB1004","C1013","영남EPC파트너스"],["Q2026-0114",46170,"HB1003","C1006","한별이엔지"],["Q2026-0115",46174,"HB1003","C1010","동해그리드"],["Q2026-0116",46174,"HB1006","C1012","누리솔라텍"],["Q2026-0117",46176,"HB1003","C1006","한별이엔지"],["Q2026-0118",46176,"HB1002","C1015","태백솔라팜"],["Q2026-0119",46177,"HB1006","C1004","중부에너지공사"],["Q2026-0120",46177,"HB1005","C1007","남도발전개발"],["Q2026-0121",46178,"HB1006","C1002","서해솔라개발"],["Q2026-0122",46181,"HB1004","C1013","영남EPC파트너스"],["Q2026-0123",46181,"HB1004","C1013","영남EPC파트너스"],["Q2026-0124",46182,"HB1003","C1006","한별이엔지"],["Q2026-0125",46182,"HB1002","C1013","영남EPC파트너스"],["Q2026-0126",46183,"HB1003","C1006","한별이엔지"],["Q2026-0127",46183,"HB1004","C1008","청솔에너지"],["Q2026-0128",46184,"HB1003","C1007","남도발전개발"],["Q2026-0129",46185,"HB1004","C1008","청솔에너지"],["Q2026-0130",46185,"HB1004","C1013","영남EPC파트너스"],["Q2026-0131",46188,"HB1006","C1005","하늘전기"],["Q2026-0132",46188,"HB1004","C1008","청솔에너지"],["Q2026-0133",46189,"HB1004","C1011","새빛전력"],["Q2026-0134",46190,"HB1006","C1014","호남지역에너지센터"],["Q2026-0135",46192,"HB1002","C1005","하늘전기"],["Q2026-0136",46192,"HB1004","C1013","영남EPC파트너스"],["Q2026-0137",46195,"HB1004","C1008","청솔에너지"],["Q2026-0138",46195,"HB1001","C1016","보람건설"],["Q2026-0139",46196,"HB1006","C1013","영남EPC파트너스"],["Q2026-0140",46196,"HB1004","C1013","영남EPC파트너스"],["Q2026-0141",46196,"HB1001","C1015","태백솔라팜"],["Q2026-0142",46197,"HB1001","C1013","영남EPC파트너스"],["Q2026-0143",46197,"HB1002","C1015","태백솔라팜"],["Q2026-0144",46199,"HB1002","C1015","태백솔라팜"],["Q2026-0145",46204,"HB1002","C1002","서해솔라개발"],["Q2026-0146",46204,"HB1004","C1011","새빛전력"],["Q2026-0147",46209,"HB1001","C1001","그린파워EPC"],["Q2026-0148",46209,"HB1006","C1012","누리솔라텍"],["Q2026-0149",46210,"HB1001","C1001","그린파워EPC"],["Q2026-0150",46213,"HB1002","C1005","하늘전기"],["Q2026-0151",46217,"HB1003","C1010","동해그리드"],["Q2026-0152",46218,"HB1003","C1011","새빛전력"],["Q2026-0153",46218,"HB1005","C1014","호남지역에너지센터"],["Q2026-0154",46219,"HB1003","C1010","동해그리드"],["Q2026-0155",46220,"HB1003","C1006","한별이엔지"],["Q2026-0156",46220,"HB1006","C1012","누리솔라텍"],["Q2026-0157",46221,"HB1001","C1016","보람건설"],["Q2026-0158",46223,"HB1006","C1004","중부에너지공사"],["Q2026-0159",46223,"HB1002","C1015","태백솔라팜"],["Q2026-0160",46224,"HB1005","C1018","다온에너지"],["Q2026-0161",46225,"HB1006","C1007","남도발전개발"],["Q2026-0162",46226,"HB1006","C1012","누리솔라텍"],["Q2026-0163",46227,"HB1006","C1012","누리솔라텍"],["Q2026-0164",46230,"HB1004","C1011","새빛전력"],["Q2026-0165",46230,"HB1003","C1017","스카이전력유통"],["Q2026-0166",46231,"HB1004","C1011","새빛전력"],["Q2026-0167",46232,"HB1004","C1001","그린파워EPC"],["Q2026-0168",46237,"HB1004","C1008","청솔에너지"],["Q2026-0169",46237,"HB1003","C1010","동해그리드"],["Q2026-0170",46238,"HB1006","C1004","중부에너지공사"],["Q2026-0171",46239,"HB1005","C1007","남도발전개발"],["Q2026-0172",46240,"HB1006","C1004","중부에너지공사"],["Q2026-0173",46241,"HB1002","C1009","미래태양광유통"],["Q2026-0174",46244,"HB1003","C1003","대승건설ENG"],["Q2026-0175",46246,"HB1006","C1007","남도발전개발"],["Q2026-0176",46246,"HB1005","C1014","호남지역에너지센터"],["Q2026-0177",46247,"HB1002","C1002","서해솔라개발"],["Q2026-0178",46247,"HB1002","C1005","하늘전기"],["Q2026-0179",46247,"HB1002","C1005","하늘전기"],["Q2026-0180",46247,"HB1004","C1007","남도발전개발"],["Q2026-0181",46247,"HB1004","C1017","스카이전력유통"],["Q2026-0182",46248,"HB1006","C1012","누리솔라텍"],["Q2026-0183",46250,"HB1001","C1001","그린파워EPC"],["Q2026-0184",46252,"HB1001","C1003","대승건설ENG"],["Q2026-0185",46252,"HB1003","C1006","한별이엔지"],["Q2026-0186",46252,"HB1001","C1016","보람건설"],["Q2026-0187",46252,"HB1001","C1016","보람건설"],["Q2026-0188",46253,"HB1002","C1015","태백솔라팜"],["Q2026-0189",46257,"HB1001","C1003","대승건설ENG"],["Q2026-0190",46258,"HB1003","C1006","한별이엔지"],["Q2026-0191",46258,"HB1006","C1012","누리솔라텍"],["Q2026-0192",46259,"HB1002","C1005","하늘전기"],["Q2026-0193",46259,"HB1005","C1007","남도발전개발"],["Q2026-0194",46260,"HB1006","C1012","누리솔라텍"],["Q2026-0195",46260,"HB1005","C1014","호남지역에너지센터"],["Q2026-0196",46260,"HB1001","C1016","보람건설"],["Q2026-0197",46261,"HB1006","C1004","중부에너지공사"],["Q2026-0198",46262,"HB1005","C1014","호남지역에너지센터"],["Q2026-0199",46265,"HB1005","C1008","청솔에너지"],["Q2026-0200",46265,"HB1004","C1013","영남EPC파트너스"],["Q2026-0201",46265,"HB1004","C1013","영남EPC파트너스"],["Q2026-0202",46266,"HB1001","C1001","그린파워EPC"],["Q2026-0203",46266,"HB1006","C1005","하늘전기"],["Q2026-0204",46266,"HB1003","C1010","동해그리드"],["Q2026-0205",46266,"HB1005","C1018","다온에너지"],["Q2026-0206",46267,"HB1001","C1003","대승건설ENG"],["Q2026-0207",46268,"HB1006","C1004","중부에너지공사"],["Q2026-0208",46268,"HB1003","C1006","한별이엔지"],["Q2026-0209",46268,"HB1004","C1008","청솔에너지"],["Q2026-0210",46268,"HB1006","C1012","누리솔라텍"],["Q2026-0211",46269,"HB1003","C1010","동해그리드"],["Q2026-0212",46269,"HB1004","C1011","새빛전력"],["Q2026-0213",46269,"HB1004","C1013","영남EPC파트너스"],["Q2026-0214",46272,"HB1002","C1009","미래태양광유통"],["Q2026-0215",46272,"HB1006","C1012","누리솔라텍"],["Q2026-0216",46274,"HB1003","C1010","동해그리드"],["Q2026-0217",46274,"HB1006","C1012","누리솔라텍"],["Q2026-0218",46276,"HB1004","C1001","그린파워EPC"],["Q2026-0219",46276,"HB1001","C1003","대승건설ENG"],["Q2026-0220",46276,"HB1002","C1005","하늘전기"]]}</script>
+<script>
+"use strict";
+
+const byId = (id) => document.getElementById(id);
+const source = JSON.parse(byId("workbook-data").textContent);
+const template = source.template;
+const products = new Map(source.products.slice(1).map(([code, name, group, price, minimum]) =>
+  [String(code), { name, group, price, minimum }]));
+const staff = new Map(source.staff.slice(1).map(([id, name, rank, region, email]) =>
+  [id, { name, rank, region, email }]));
+const history = source.history.slice(1);
+const customers = new Map(history.map(([, , , code, name]) => [code, name]));
+const historyNumbers = history.map(([number]) => /^(Q\d+-)(\d+)$/.exec(number)).filter(Boolean);
+const latest = historyNumbers.reduce((max, entry) =>
+  entry[1] > max[1] || (entry[1] === max[1] && Number(entry[2]) > Number(max[2])) ? entry : max);
+const sequenceStart = Number(latest[2]);
+const numberFor = (sequence) => latest[1] + String(sequence).padStart(latest[2].length, "0");
+const storageKey = "hanbit-quotation-" + latest[1] + sequenceStart;
+const maxRows = 8;
+const format = new Intl.NumberFormat("ko-KR");
+const won = (hundredths) => {
+  const whole = hundredths / 100n;
+  const fraction = hundredths % 100n;
+  return format.format(whole) + (fraction ? "." + String(fraction).padStart(2, "0").replace(/0$/, "") : "");
+};
+const form = byId("quote-form");
+const items = byId("items");
+const printButton = byId("print-quote");
+const fields = ["customer", "staff", "date", "reference", "subject", "delivery"];
+let issued = null;
+let saving = false;
+let storageIssue = false;
+
+function readSaved() {
+  const raw = localStorage.getItem(storageKey);
+  if (raw === null) return null;
+  const record = JSON.parse(raw);
+  if (!Number.isSafeInteger(record.sequence) || record.sequence <= sequenceStart ||
+      !record.values || !Array.isArray(record.values.items)) throw new Error("저장 데이터 오류");
+  return record;
+}
+
+function showMessage(text) {
+  byId("message").textContent = text;
+  byId("message").hidden = !text;
+}
+
+function addOptions(select, options) {
+  for (const [value, label] of options) select.add(new Option(label, value));
+}
+
+addOptions(byId("customer"), [...customers].sort((a, b) => a[0].localeCompare(b[0]))
+  .map(([code, name]) => [code, name + " · " + code]));
+addOptions(byId("staff"), [...staff].map(([id, info]) => [id, info.name + " " + info.rank + " · " + info.region]));
+
+function setText(id, value) {
+  byId(id).textContent = value ?? "";
+}
+
+function cell(tag, value, className = "") {
+  const node = document.createElement(tag);
+  node.textContent = value ?? "";
+  node.className = className;
+  if (tag === "th") node.scope = "row";
+  return node;
+}
+
+for (const [id, key] of Object.entries({
+  company: "E6", "paper-title": "A1", "paper-english": "F1", "approval-one": "F2",
+  "approval-two": "G2", "approval-three": "H2", "recipient-heading": "A4", "supplier-heading": "D4",
+  "paper-intro": "A12", signoff: "A31", education: "A32"
+})) setText(id, template[key]);
+
+for (let n = 5; n <= 10; n++) {
+  const row = byId("paper-details").insertRow();
+  const value = cell("td", template["C" + n]);
+  value.id = "recipient-" + n;
+  row.append(cell("th", template["A" + n]), value, cell("th", template["D" + n]), cell("td", template["E" + n]));
+}
+for (const letter of "ABCDEFG") {
+  const heading = cell("th", template[letter + "13"]);
+  heading.scope = "col";
+  byId("paper-item-head").append(heading);
+}
+for (let n = 22; n <= 24; n++) {
+  const row = byId("paper-totals").insertRow();
+  const label = cell("th", template["A" + n]);
+  label.colSpan = 5;
+  row.append(label, cell("td", "", "number"), cell("td", ""));
+  if (n === 24) row.className = "grand";
+}
+for (let n = 26; n <= 29; n++) {
+  const row = byId("paper-terms").insertRow();
+  const value = cell("td", template["C" + n]);
+  if (n === 28) value.id = "paper-delivery";
+  row.append(cell("th", template["A" + n]), value);
+}
+for (let n = 1; n <= maxRows; n++) {
+  const row = byId("paper-items").insertRow();
+  row.append(cell("td", n), cell("td", "", "left"), cell("td"), cell("td", "", "number"),
+    cell("td", "", "number"), cell("td", "", "number"), cell("td"));
+}
+
+function addItem(code = "", quantity = "1", focus = false) {
+  const row = byId("item-template").content.firstElementChild.cloneNode(true);
+  const product = row.querySelector(".product");
+  addOptions(product, [...products].map(([id, item]) => [id, item.name + " · " + item.group]));
+  product.value = code;
+  row.querySelector(".quantity").value = quantity;
+  row.querySelector(".remove").addEventListener("click", () => {
+    const next = row.nextElementSibling || row.previousElementSibling;
+    row.remove();
+    update();
+    next.querySelector(".product").focus();
+  });
+  items.append(row);
+  if (focus) product.focus();
+}
+
+function localDate() {
+  const today = new Date();
+  return [today.getFullYear(), today.getMonth() + 1, today.getDate()]
+    .map((part) => String(part).padStart(2, "0")).join("-");
+}
+
+function snapshot() {
+  const values = Object.fromEntries(fields.map((id) => [id, byId(id).value.trim()]));
+  values.items = [...items.children]
+    .map((row) => [row.querySelector(".product").value, row.querySelector(".quantity").value])
+    .filter(([code]) => code);
+  return values;
+}
+
+function loadQuote(record) {
+  issued = record;
+  const values = record?.values ?? { date: localDate() };
+  for (const id of fields) byId(id).value = values[id] ?? "";
+  items.replaceChildren();
+  for (const [code, quantity] of values.items ?? [["", "1"]]) addItem(code, quantity);
+  update();
+}
+
+function update() {
+  let nextSequence = sequenceStart + 1;
+  try {
+    nextSequence = (readSaved()?.sequence ?? sequenceStart) + 1;
+    storageIssue = false;
+  } catch {
+    storageIssue = true;
+    showMessage("브라우저에서 발행 기록을 읽을 수 없습니다. 이 파일의 로컬 저장소를 확인해 주세요.");
+  }
+  const number = numberFor(issued?.sequence ?? nextSequence);
+  document.body.classList.toggle("issued", Boolean(issued));
+  byId("details-editor").disabled = Boolean(issued);
+  byId("items-editor").disabled = Boolean(issued);
+  printButton.disabled = saving || storageIssue;
+  printButton.textContent = issued ? "인쇄 / PDF" : "발행 · 인쇄 / PDF";
+  setText("number-label", issued ? "발행 견적번호" : "예정 견적번호");
+  setText("quote-number", storageIssue && !issued ? "—" : number);
+  setText("paper-number", template.A2.split(" : ")[0] + " : " + (storageIssue && !issued ? "—" : number));
+
+  const values = snapshot();
+  const representative = staff.get(values.staff);
+  setText("recipient-5", customers.get(values.customer));
+  setText("recipient-6", values.reference);
+  setText("recipient-7", values.date);
+  setText("recipient-9", values.subject);
+  setText("recipient-10", representative ? representative.name + " " + representative.rank : "");
+  setText("paper-delivery", values.delivery);
+
+  const rows = [...items.children];
+  const selected = new Set(values.items.map(([code]) => code));
+  const paperRows = byId("paper-items").rows;
+  const lines = [];
+  let subtotal = 0n;
+  let pricedItems = 0;
+  rows.forEach((row, index) => {
+    const productField = row.querySelector(".product");
+    const quantityField = row.querySelector(".quantity");
+    const remove = row.querySelector(".remove");
+    const code = productField.value;
+    const product = products.get(code);
+    const quantity = quantityField.valueAsNumber;
+    const validQuantity = quantityField.validity.valid && Number.isSafeInteger(quantity) && quantity >= 1;
+    const rate = quantity >= 100 ? 8 : quantity >= 50 ? 5 : quantity >= 10 ? 3 : 0;
+    const unit = product && validQuantity ? BigInt(product.price) * BigInt(100 - rate) : null;
+    const amount = unit === null ? null : unit * BigInt(quantity);
+    const belowMinimum = product && validQuantity && quantity < product.minimum;
+
+    productField.setAttribute("aria-label", (index + 1) + "번 품목");
+    quantityField.setAttribute("aria-label", (index + 1) + "번 품목 수량");
+    remove.setAttribute("aria-label", (index + 1) + "번 품목 삭제");
+    remove.disabled = rows.length === 1;
+    productField.required = rows.length === 1 || Boolean(code) || quantityField.value !== "1";
+    quantityField.required = Boolean(code);
+    for (const option of productField.options) option.disabled = option.value !== code && selected.has(option.value);
+
+    row.querySelector("output").textContent = amount === null ? "—" : won(amount);
+    const note = row.querySelector(".item-note");
+    const text = product ? [
+      "기준 단가 " + format.format(product.price) + "원",
+      rate && validQuantity ? rate + "% 할인" : "",
+      belowMinimum ? "최소수량 " + product.minimum + "개 미만" : ""
+    ].filter(Boolean).join(" · ") : "";
+    if (note.textContent !== text) note.textContent = text;
+    note.classList.toggle("warn", Boolean(belowMinimum));
+    if (product) lines.push({ product, quantity, rate, unit, amount });
+    if (amount !== null) {
+      subtotal += amount;
+      pricedItems++;
+    }
+  });
+
+  // Pack selected items into the printed rows even when draft rows were left blank.
+  document.querySelector(".paper").classList.toggle("large-quantities",
+    lines.some((line) => line.amount !== null && line.quantity >= 10000000));
+  for (let index = 0; index < maxRows; index++) {
+    const line = lines[index];
+    const priced = line && line.amount !== null;
+    const cells = paperRows[index].cells;
+    cells[1].textContent = line?.product.name ?? "";
+    cells[3].textContent = priced ? format.format(line.quantity) : "";
+    cells[4].textContent = priced ? won(line.unit) : "";
+    cells[5].textContent = priced ? won(line.amount) : "";
+    cells[6].textContent = priced && line.rate ? line.rate + "% 할인" : "";
+  }
+
+  // Prices are held in hundredths of a won. Apply VAT once to the full subtotal.
+  const vat = ((subtotal + 500n) / 1000n) * 100n;
+  [subtotal, vat, subtotal + vat].forEach((value, index) => {
+    byId("paper-totals").rows[index].cells[1].textContent = pricedItems ? won(value) : "";
+  });
+  byId("add-item").disabled = rows.length >= maxRows;
+  setText("item-count", "최대 " + maxRows + "줄 · " + selected.size + "개 품목 선택");
+}
+
+function openPrint() {
+  const previousTitle = document.title;
+  document.title = numberFor(issued.sequence) + " " + customers.get(issued.values.customer) + " 견적서";
+  window.addEventListener("afterprint", () => { document.title = previousTitle; }, { once: true });
+  window.print();
+}
+
+form.addEventListener("input", update);
+form.addEventListener("change", update);
+byId("add-item").addEventListener("click", () => {
+  if (items.children.length < maxRows) {
+    addItem("", "1", true);
+    update();
+  }
+});
+byId("new-quote").addEventListener("click", () => {
+  const draft = snapshot();
+  const hasInput = draft.customer || draft.staff || draft.reference || draft.subject || draft.delivery ||
+    draft.items.length || draft.date !== localDate();
+  if (!issued && hasInput && !window.confirm("작성 중인 견적을 지우고 새 견적을 시작할까요?")) return;
+  showMessage("");
+  loadQuote(null);
+  byId("customer").focus();
+});
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (saving || storageIssue) return;
+  if (issued) {
+    openPrint();
+    return;
+  }
+  const values = snapshot();
+  if (!values.items.length) {
+    showMessage("견적 품목을 한 개 이상 선택해 주세요.");
+    items.querySelector(".product").focus();
+    return;
+  }
+  saving = true;
+  printButton.disabled = true;
+  const save = () => {
+    const sequence = (readSaved()?.sequence ?? sequenceStart) + 1;
+    const record = { sequence, values };
+    localStorage.setItem(storageKey, JSON.stringify(record));
+    return record;
+  };
+  try {
+    issued = navigator.locks ? await navigator.locks.request(storageKey, save) : save();
+  } catch {
+    showMessage("견적번호를 저장할 수 없습니다. 브라우저의 로컬 저장소를 확인한 뒤 다시 발행해 주세요.");
+  } finally {
+    saving = false;
+    update();
+  }
+  if (issued) {
+    showMessage(numberFor(issued.sequence) + " 발행 완료. 인쇄 창에서 ‘PDF로 저장’ 또는 프린터를 선택하세요.");
+    openPrint();
+  }
+});
+window.addEventListener("storage", (event) => {
+  if (event.key === storageKey || event.key === null) update();
+});
+
+let previous = null;
+try { previous = readSaved(); } catch { /* update displays the storage error. */ }
+loadQuote(previous);
+</script>
+</body>
+</html>

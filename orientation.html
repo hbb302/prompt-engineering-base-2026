@@ -92,8 +92,8 @@ svg { display: block; max-width: 100%; height: auto; }
 }
 .sidebar-nav a.sub { padding-left: 40px; font-size: 12px; }
 .sidebar-nav a.nav-head {
-  color: var(--p2); font-weight: 700; font-size: 14px;
-  padding: 14px 20px 8px 22px;
+  color: var(--p2); font-weight: 700; font-size: 13px;
+  padding: 14px 8px 8px 22px;
   margin-top: 4px; letter-spacing: .2px;
   border-top: 1px solid rgba(255,255,255,0.08);
 }
@@ -174,7 +174,7 @@ svg { display: block; max-width: 100%; height: auto; }
 .tt-title { font-size: 12px; font-weight: 700; color: var(--bk); margin-top: 6px; line-height: 1.4; }
 .tt-data { font-size: 11px; color: var(--lt); margin-top: 4px; }
 
-/* ── Module (한 PART = 한 모듈) ── */
+/* ── Module (한 CHAPTER = 한 모듈) ── */
 .module {
   padding: 80px 60px;
   border-bottom: 1px solid var(--bd);
@@ -280,7 +280,7 @@ svg { display: block; max-width: 100%; height: auto; }
   margin: 0 auto;
 }
 
-/* ── 3요소 공식 시각화 (PART 02 핵심) ── */
+/* ── 3요소 공식 시각화 (CHAPTER 02 핵심) ── */
 .formula-grid {
   display: grid;
   grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1.1fr;
@@ -770,7 +770,7 @@ svg { display: block; max-width: 100%; height: auto; }
   padding-right: 40px;
 }
 
-/* 사이드바 하단 Page 2 이동 버튼 */
+/* 사이드바 아래 다음 PART 이동 버튼 */
 .sidebar-next-page {
   display: block;
   margin: 18px 14px 8px;
@@ -929,7 +929,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
   font-weight: 600;
 }
 
-/* ── PART 03·04: 근거 카드 (수치 + 출처 줄) ── */
+/* ── CHAPTER 03·04: 근거 카드 (수치 + 출처 줄) ── */
 .evidence {
   background: var(--w);
   border: 1px solid var(--bd);
@@ -981,7 +981,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
   display: inline-flex; align-items: center; justify-content: center;
 }
 
-/* ── PART 03: 실행 순서 목록 (장표의 번호와 맞춤) ── */
+/* ── CHAPTER 03: 실행 순서 목록 (장표의 번호와 맞춤) ── */
 .step-list {
   list-style: none;
   counter-reset: step;
@@ -1006,7 +1006,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 }
 .step-list li b { color: var(--bk); }
 
-/* ── PART 03·04: 소단원 끝 질문 (질문 사슬) ── */
+/* ── CHAPTER 03·04: 소단원 끝 질문 (질문 사슬) ── */
 .next-q {
   margin: 28px 0 0;
   max-width: 760px;
@@ -1016,7 +1016,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 .next-q::before { content: "\2192\00a0"; color: var(--p); }
 .next-q a { color: var(--p); text-decoration: underline; text-underline-offset: 3px; }
 
-/* ── PART 04: 같은 답, 두 모습 ── */
+/* ── CHAPTER 04: 같은 답, 두 모습 ── */
 .md-pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1052,8 +1052,40 @@ p code, li code, td code, .tip-box code, .warn-box code {
 }
 .md-raw .mk { color: var(--p); font-weight: 700; }
 .table-note { font-size: 13px; color: var(--md); margin: 12px 0 0; max-width: 760px; }
+/* ── CHAPTER 04: PDF 그대로 vs 마크다운 (2026-12-01) ── */
+.pdf-shot { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; border: 1px solid var(--bd); border-radius: 6px; background: var(--w); }
+.md-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+.md-trio .md-raw { font-size: 12px; line-height: 1.7; padding: 14px 16px; }
+.md-raw .x { background: #FFE3E3; color: #B71C1C; border-radius: 2px; }
+.md-raw.wide { white-space: pre; overflow-x: auto; word-break: normal; }
+.pdf-md-after { margin-top: 22px; }
+.table-note .note-src { display: block; margin-top: 6px; font-size: 12px; color: var(--lt); }
+@media (max-width: 900px) { .md-trio { grid-template-columns: 1fr; } }
+/* ── CHAPTER 04: 실측 막대 (2026-12-01) ── */
+.bar-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; font-size: 12.5px; color: var(--md); margin-bottom: 22px; }
+.bar-legend i.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+.sw.pdf, .bar-fill.pdf { background: #8A8A8A; }
+.sw.md, .bar-fill.md { background: #E2621A; }
+.bar-group { display: grid; grid-template-columns: 200px 1fr; gap: 12px 26px; align-items: center; padding: 18px 0; border-top: 1px solid var(--bd); }
+.bar-groups > .bar-group:first-child { border-top: none; padding-top: 0; }
+.bg-head b { display: block; font-size: 14px; color: var(--bk); line-height: 1.45; }
+.bg-head span { display: block; font-size: 12px; color: var(--md); margin-top: 4px; line-height: 1.5; }
+.bars { display: flex; flex-direction: column; gap: 5px; }
+.bar-row { display: grid; grid-template-columns: 70px 1fr 118px; align-items: center; gap: 10px; }
+.bar-name { font-size: 12px; color: var(--md); }
+.bar-row.md .bar-name { color: var(--bk); font-weight: 700; }
+.bar-track { display: block; height: 14px; background: #F2F2F2; border-radius: 0 4px 4px 0; }
+.bar-fill { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; }
+.bar-val { font-size: 13px; font-weight: 700; color: var(--bk); font-variant-numeric: tabular-nums; }
+.bar-val small { font-size: 11.5px; font-weight: 400; color: var(--lt); margin-left: 6px; }
+.visual-caption .cap-src { display: block; margin-top: 6px; font-size: 12px; color: var(--lt); }
+@media (max-width: 900px) {
+  .bar-group { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 64px 1fr 72px; }
+  .bar-val small { display: block; margin-left: 0; font-size: 10.5px; line-height: 1.3; }
+}
 .mock-doc.research::before { content: '심층 리서치 결과 예시 · 가상 데이터'; }
-/* ── PART 03·04 검토 반영 (2026-11-12) ── */
+/* ── CHAPTER 03·04 검토 반영 (2026-11-12) ── */
 .formula-grid.process .fc-no { font-size: 11.5px; letter-spacing: .3px; color: var(--pd); }
 .formula-grid.process .formula-card.fr .fc-no { color: var(--p2); }
 .visual + .step-list { margin-top: 28px; }
@@ -1431,7 +1463,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
   .hero { padding: 36px 18px; }
 }
 /* ══ 2026-11-16 개선안 — 회의 정리 카드 · 네 빈칸 · 기본원칙 입력창 · 결과 예시 (두산 교안에서 옮김) ══ */
-/* ── PART 00: 회의 정리 카드 ── */
+/* ── CHAPTER 00: 회의 정리 카드 ── */
 .brief {
   border: 1px solid var(--bd-2);
   border-radius: 8px;
@@ -1576,7 +1608,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 .flow3-out-body ul { list-style: none; font-size: 12.5px; color: var(--md); line-height: 1.75; }
 .flow3-out-body ul b { color: var(--bk); }
 
-/* ── PART 01: 빈칸 네 가지 ── */
+/* ── CHAPTER 01: 빈칸 네 가지 ── */
 .visual.gaps { background: #FFF5F5; border-color: #F5B5B5; }
 .visual.gaps .visual-title { color: #B71C1C; }
 .gaps-quote {
@@ -1591,7 +1623,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 .visual.gaps .info-card { border-left: 3px solid #E53935; }
 .visual.gaps .info-card h5 em { color: #B71C1C; }
 
-/* ── PART 02: 기본원칙 네 가지 ── */
+/* ── CHAPTER 02: 기본원칙 네 가지 ── */
 .principles {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1601,7 +1633,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 .principles .formula-card.f2 { border-top-color: var(--pd); }
 .principles .formula-card.f3 { border-top-color: var(--p); }
 
-/* ── PART 02: ChatGPT 입력창 목업 ── */
+/* ── CHAPTER 02: ChatGPT 입력창 목업 ── */
 .chat-mock {
   max-width: 760px; margin: 0 auto;
   background: var(--w);
@@ -1696,13 +1728,13 @@ p code, li code, td code, .tip-box code, .warn-box code {
   .cm-text { font-size: 14.5px; }
 }
 
-/* ── 페이지 이동 (OT · 1페이지 · 2페이지) ── */
+/* ── 파트 이동 (OT · PART 1 · 2 · 3) ── */
 .page-switch { padding: 14px 14px 13px; border-bottom: 1px solid rgba(255,255,255,0.1); }
 .page-switch .ps-top { display: flex; justify-content: space-between; align-items: center; margin: 0 6px 9px; }
 .page-switch .ps-cap { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--p2); text-transform: uppercase; }
 .page-switch .ps-home { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.55); text-decoration: none; }
 .page-switch .ps-home:hover { color: var(--p2); }
-.page-switch .ps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.page-switch .ps-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 .ps-btn {
   display: block; text-align: center; padding: 9px 2px 8px;
   border: 1px solid rgba(255,255,255,0.16); border-radius: 8px;
@@ -1715,7 +1747,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 .ps-btn.on { background: var(--p); border-color: var(--p); box-shadow: 0 4px 12px rgba(243,111,33,0.35); }
 .ps-btn.on .ps-no { color: #FFE3CC; }
 .ps-btn.on .ps-kw { color: #FFF; }
-/* ── /페이지 이동 ── */
+/* ── /파트 이동 ── */
 </style>
 </head>
 <body>
@@ -1729,12 +1761,13 @@ p code, li code, td code, .tip-box code, .warn-box code {
     <div class="sidebar-title">AI 실무 활용교육<br><em>오리엔테이션</em></div>
   </div>
   <!-- page-switch -->
-  <div class="page-switch" role="navigation" aria-label="페이지 이동">
-    <div class="ps-top"><span class="ps-cap">Pages</span><a class="ps-home" href="index.html">교안 홈</a></div>
+  <div class="page-switch" role="navigation" aria-label="파트 이동">
+    <div class="ps-top"><span class="ps-cap">Contents</span><a class="ps-home" href="index.html">교안 홈</a></div>
     <div class="ps-row">
       <a class="ps-btn on" aria-current="page" href="orientation.html"><span class="ps-no">OT</span><span class="ps-kw">개요</span></a>
-      <a class="ps-btn" href="prompt.html"><span class="ps-no">1페이지</span><span class="ps-kw">프롬프트</span></a>
-      <a class="ps-btn" href="excel.html"><span class="ps-no">2페이지</span><span class="ps-kw">자동화</span></a>
+      <a class="ps-btn" href="prompt.html"><span class="ps-no">PART 1</span><span class="ps-kw">프롬프트</span></a>
+      <a class="ps-btn" href="excel.html"><span class="ps-no">PART 2</span><span class="ps-kw">업무자동화</span></a>
+      <a class="ps-btn" href="vibecoding.html"><span class="ps-no">PART 3</span><span class="ps-kw">바이브코딩</span></a>
     </div>
   </div>
   <!-- /page-switch -->
@@ -1771,7 +1804,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
     <a href="#i5-6" class="sub">&#8226; 세 가지 습관</a>
   </div>
   <a class="sidebar-next-page" href="prompt.html">
-    <div class="snp-meta">Page 1</div>
+    <div class="snp-meta">PART 1</div>
     <div class="snp-label">프롬프트 엔지니어링으로 이동</div>
   </a>
   <div class="sidebar-footer">
@@ -1794,7 +1827,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
     <div class="hero-meta-item">대상 <span>회사 경력사원</span></div>
     <div class="hero-meta-item">구성 <span>5개 주제 · 장표 24장</span></div>
     <div class="hero-meta-item">도구 <span>ChatGPT</span></div>
-    <div class="hero-meta-item">다음 <span>Page 1 · 프롬프트 엔지니어링</span></div>
+    <div class="hero-meta-item">다음 <span>PART 1 · 프롬프트 엔지니어링</span></div>
   </div>
 </section>
 
@@ -2383,7 +2416,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
     <div class="slide-eyebrow">INTRO 03 · 오늘 배울 것</div>
     <h3 class="slide-title">개발이 아니라 <em>활용</em>을 배웁니다</h3>
     <figure class="slide-visual"><img src="교안_자료/도입_장표/31_배우는것.webp" alt="오늘 안 배우는 것: 머신러닝, 딥러닝, 코딩. 오늘 배우는 것: 내 업무에 AI 쓰는 법 — 자료 넣기, 시키기, 검수하기" width="2752" height="1536" decoding="async"></figure>
-    <p class="slide-caption">머신러닝 · 딥러닝 · 코딩은 다루지 않습니다. <b>내 자료를 넣고, 시키고, 검수하는 법</b>을 다룹니다.</p>
+    <p class="slide-caption">머신러닝 · 딥러닝 · 코딩 문법은 다루지 않습니다. <b>내 자료를 넣고, 시키고, 검수하는 법</b>을 다룹니다.</p>
   </div>
 
   <div class="slide" id="i3-2">
@@ -2701,7 +2734,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
 <div class="page-nav-bottom">
   <a class="next-page-btn" href="prompt.html">
-    <div class="next-page-meta">Page 1 · 프롬프트 엔지니어링</div>
+    <div class="next-page-meta">PART 1 · 프롬프트 엔지니어링</div>
     <div class="next-page-title">본 교육으로 이어가기</div>
     <div class="next-page-desc">세 가지 습관을 들고, 김대리의 미션 하나를 처음부터 끝까지 함께 완성합니다.</div>
   </a>
@@ -2768,7 +2801,7 @@ if(overlay){
   overlay.addEventListener('click', function(){ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
 }
 
-// 스크롤 스파이 — 현재 보고 있는 PART(nav-head)와 sub 항목을 동시에 하이라이트
+// 스크롤 스파이 — 현재 보고 있는 CHAPTER(nav-head)와 sub 항목을 동시에 하이라이트
 var sidebarLinks = Array.from(document.querySelectorAll('.sidebar-nav a[href^="#"]'));
 var linkMeta = [];
 var lastHead = null;

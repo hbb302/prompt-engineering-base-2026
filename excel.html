@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>AI 실무 활용교육 — 업무자동화[엑셀편] (Page 2 · 기본 교안)</title>
+<title>AI 실무 활용교육 — 업무자동화[엑셀편] (PART 2 · 기본 교안)</title>
 <style>
 @import url("https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/subsets/Paperlogy-dynamic-subset.css");
 :root {
@@ -83,7 +83,7 @@ svg { display: block; max-width: 100%; height: auto; }
 }
 .sidebar-back-page:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.4); }
 
-/* 페이지 하단 Page 1 복귀 CTA */
+/* 맨 아래 앞뒤 PART로 가는 단추 */
 .page-nav-bottom { display: flex; justify-content: center; padding: 0 50px 60px; }
 .prev-page-btn {
   display: block;
@@ -375,13 +375,114 @@ svg { display: block; max-width: 100%; height: auto; }
   .module { padding: 36px 16px; }
   .hero { padding: 36px 18px; }
 }
-/* ── 페이지 이동 (OT · 1페이지 · 2페이지) ── */
+.next-page-btn {
+  display: block;
+  background: linear-gradient(135deg, #2B1810 0%, #C24E12 60%, #F36F21 100%);
+  color: var(--w);
+  text-decoration: none;
+  padding: 28px 56px 26px 38px;
+  border-radius: 10px;
+  min-width: 420px;
+  max-width: 520px;
+  text-align: left;
+  box-shadow: 0 12px 32px rgba(243,111,33,.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.next-page-btn::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  transform: translateY(-50%);
+  font-size: 28px;
+  color: rgba(255,255,255,.4);
+  transition: transform 0.2s, color 0.2s;
+}
+.next-page-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(243,111,33,.36);
+}
+.next-page-btn:hover::after {
+  transform: translateY(-50%) translateX(4px);
+  color: var(--w);
+}
+.next-page-meta {
+  font-size: 11px;
+  color: #FFD9B3;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.next-page-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: -.01em;
+  padding-right: 40px;
+}
+.next-page-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,.85);
+  line-height: 1.6;
+  padding-right: 40px;
+}
+
+/* 사이드바 아래 다음 PART 이동 버튼 */
+.sidebar-next-page {
+  display: block;
+  margin: 18px 14px 8px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #C24E12, #F36F21);
+  color: var(--w);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 14px rgba(243,111,33,.32);
+  position: relative;
+}
+.sidebar-next-page:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(243,111,33,.45);
+}
+.sidebar-next-page::after {
+  content: "→";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: rgba(255,255,255,.7);
+}
+.snp-meta {
+  font-size: 10px;
+  color: #FFD9B3;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin-bottom: 3px;
+}
+.snp-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -.005em;
+}
+.page-nav-bottom { flex-wrap: wrap; gap: 20px; padding-top: 56px; }
+.prev-page-btn { background: linear-gradient(135deg, #333, #555); box-shadow: 0 12px 32px rgba(0,0,0,.18); }
+.prev-page-btn:hover { box-shadow: 0 18px 40px rgba(0,0,0,.26); }
+.prev-page-meta { color: rgba(255,255,255,.6); }
+.page-nav-bottom > a { flex: 1 1 400px; min-width: 0; }
+.sidebar-next-page + .sidebar-back-page { margin-top: 0; }
+@media (max-width: 900px) { .page-nav-bottom > a { flex-basis: 100%; max-width: 520px; } }
+
+/* ── 파트 이동 (OT · PART 1 · 2 · 3) ── */
 .page-switch { padding: 14px 14px 13px; border-bottom: 1px solid rgba(255,255,255,0.1); }
 .page-switch .ps-top { display: flex; justify-content: space-between; align-items: center; margin: 0 6px 9px; }
 .page-switch .ps-cap { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--p2); text-transform: uppercase; }
 .page-switch .ps-home { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.55); text-decoration: none; }
 .page-switch .ps-home:hover { color: var(--p2); }
-.page-switch .ps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.page-switch .ps-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 .ps-btn {
   display: block; text-align: center; padding: 9px 2px 8px;
   border: 1px solid rgba(255,255,255,0.16); border-radius: 8px;
@@ -394,7 +495,7 @@ svg { display: block; max-width: 100%; height: auto; }
 .ps-btn.on { background: var(--p); border-color: var(--p); box-shadow: 0 4px 12px rgba(243,111,33,0.35); }
 .ps-btn.on .ps-no { color: #FFE3CC; }
 .ps-btn.on .ps-kw { color: #FFF; }
-/* ── /페이지 이동 ── */
+/* ── /파트 이동 ── */
 </style>
 </head>
 <body>
@@ -404,26 +505,27 @@ svg { display: block; max-width: 100%; height: auto; }
 
 <nav class="sidebar" id="sidebar">
   <div class="sidebar-header">
-    <div class="sidebar-badge">HRD · 기본 교안 · PAGE 2</div>
+    <div class="sidebar-badge">HRD · 기본 교안 · PART 2</div>
     <div class="sidebar-title">AI 실무 활용교육<br><em>업무자동화[엑셀편]</em></div>
   </div>
   <!-- page-switch -->
-  <div class="page-switch" role="navigation" aria-label="페이지 이동">
-    <div class="ps-top"><span class="ps-cap">Pages</span><a class="ps-home" href="index.html">교안 홈</a></div>
+  <div class="page-switch" role="navigation" aria-label="파트 이동">
+    <div class="ps-top"><span class="ps-cap">Contents</span><a class="ps-home" href="index.html">교안 홈</a></div>
     <div class="ps-row">
       <a class="ps-btn" href="orientation.html"><span class="ps-no">OT</span><span class="ps-kw">개요</span></a>
-      <a class="ps-btn" href="prompt.html"><span class="ps-no">1페이지</span><span class="ps-kw">프롬프트</span></a>
-      <a class="ps-btn on" aria-current="page" href="excel.html"><span class="ps-no">2페이지</span><span class="ps-kw">자동화</span></a>
+      <a class="ps-btn" href="prompt.html"><span class="ps-no">PART 1</span><span class="ps-kw">프롬프트</span></a>
+      <a class="ps-btn on" aria-current="page" href="excel.html"><span class="ps-no">PART 2</span><span class="ps-kw">업무자동화</span></a>
+      <a class="ps-btn" href="vibecoding.html"><span class="ps-no">PART 3</span><span class="ps-kw">바이브코딩</span></a>
     </div>
   </div>
   <!-- /page-switch -->
   <div class="sidebar-nav">
-    <div class="nav-module">Page 1 · 프롬프트 엔지니어링</div>
-    <a href="prompt.html#p2">PART 02 · 프롬프트 기본원칙</a>
-    <a href="prompt.html#p3">PART 03 · 심층 리서치</a>
-    <a href="prompt.html#p5">PART 05 · 마스터프롬프트</a>
-    <a href="prompt.html#p8">PART 08 · 프로젝트 자산화</a>
-    <div class="nav-module" style="margin-top:8px;">Page 2 · 업무자동화[엑셀편]</div>
+    <div class="nav-module">PART 1 · 프롬프트 엔지니어링</div>
+    <a href="prompt.html#p2">CHAPTER 02 · 프롬프트 기본원칙</a>
+    <a href="prompt.html#p3">CHAPTER 03 · 심층 리서치</a>
+    <a href="prompt.html#p5">CHAPTER 05 · 마스터프롬프트</a>
+    <a href="prompt.html#p8">CHAPTER 08 · 프로젝트 자산화</a>
+    <div class="nav-module" style="margin-top:8px;">PART 2 · 업무자동화[엑셀편]</div>
     <a href="#s0">오늘의 지도</a>
     <a href="#s1">CASE 1 · 엑셀 함수</a>
     <a href="#s2">CASE 2 · 데이터 분석</a>
@@ -432,8 +534,12 @@ svg { display: block; max-width: 100%; height: auto; }
     <a href="#s5">CASE 5 · 보고 장표</a>
     <a href="#s6">마무리 · 과제 카드</a>
   </div>
+  <a class="sidebar-next-page" href="vibecoding.html">
+    <div class="snp-meta">PART 3</div>
+    <div class="snp-label">바이브코딩으로 이동</div>
+  </a>
   <a class="sidebar-back-page" href="prompt.html">
-    <div class="sbp-meta">Page 1</div>
+    <div class="sbp-meta">PART 1</div>
     <div class="sbp-label">프롬프트 엔지니어링으로 돌아가기</div>
   </a>
   <div class="sidebar-footer">
@@ -447,7 +553,7 @@ svg { display: block; max-width: 100%; height: auto; }
 
 <!-- HERO -->
 <section class="hero" id="hero">
-  <div class="hero-badge">AI 실무 활용교육 · PAGE 2 (기본 교안)</div>
+  <div class="hero-badge">AI 실무 활용교육 · PART 2 업무자동화 (기본 교안)</div>
   <h1>업무자동화<span style="color:var(--p2);">[엑셀편]</span></h1>
   <div class="hero-sub">
     엑셀 함수 한 줄부터 <b>스스로 도는 자동화 시스템</b>까지 — 반복 업무를 걷어내는
@@ -1291,14 +1397,14 @@ svg { display: block; max-width: 100%; height: auto; }
     <div class="sp-headline">다섯 도구 사이를 오가며<br>지휘한 것은 — 아직 <em>나</em>였습니다</div>
     <div class="sp-detail">파일을 내려받아 옮기고, 결과를 복사해 넘기고, 도구를 바꿔 열었습니다.
     만약 이 전체 — 명단 정리부터 분석·명세서·메일·보고 화면까지 — 를 <b>한 자리에서 알아서 처리하는 동료</b>가 있다면?
-    다음 여정의 주제는 그 동료, <b>AI 에이전트</b>입니다. 여러분의 실제 업무 하나를 자동화 시스템으로 만들고, 웹에 배포하는 것까지 갑니다.</div>
+    PART 3의 주제는 그 동료, <b>AI 에이전트</b>입니다. 작업 폴더를 맡겨 엑셀로 대시보드와 업무 웹앱을 만들고, 내 랜딩페이지를 신청 폼까지 붙여 주소로 공개합니다.</div>
   </div>
 
   <div class="breath"></div>
 
-  <h3 class="h-lead">자동화 과제 카드 — 다음 여정의 내 프로젝트 정하기</h3>
+  <h3 class="h-lead">자동화 과제 카드 — 직접 만들 내 프로젝트 정하기</h3>
   <p class="p-lead">오늘 배운 눈으로 <b>내 업무 하나</b>를 고릅니다. 아래 카드를 채워 보세요 —
-  이 카드가 다음 여정에서 <b>여러분이 직접 만들 자동화 프로젝트의 주제</b>가 됩니다.</p>
+  이 카드가 PART 3에서 배울 방법으로 <b>여러분이 직접 만들 자동화 프로젝트의 주제</b>가 됩니다.</p>
 
   <div class="prompt-block">
     <div class="prompt-header">
@@ -1342,12 +1448,17 @@ svg { display: block; max-width: 100%; height: auto; }
 </section>
 
 
-<!-- 이전 페이지 이동 CTA -->
+<!-- 앞뒤 PART 이동 CTA -->
 <div class="page-nav-bottom">
   <a class="prev-page-btn" href="prompt.html">
-    <div class="prev-page-meta">Page 1 · 프롬프트 엔지니어링</div>
+    <div class="prev-page-meta">PART 1 · 프롬프트 엔지니어링</div>
     <div class="prev-page-title">프롬프트 엔지니어링 다시 보기</div>
-    <div class="prev-page-desc">모든 자동화의 출발점은 좋은 프롬프트입니다. 개념이 흐릿해지면 언제든 Page 1로 돌아가세요.</div>
+    <div class="prev-page-desc">모든 자동화의 출발점은 좋은 프롬프트입니다. 개념이 흐릿해지면 언제든 PART 1로 돌아가세요.</div>
+  </a>
+  <a class="next-page-btn" href="vibecoding.html">
+    <div class="next-page-meta">PART 3 · 바이브코딩</div>
+    <div class="next-page-title">바이브코딩으로 이어가기</div>
+    <div class="next-page-desc">대시보드와 업무 웹앱, 내 랜딩페이지를 AI로 만들고 주소로 공개합니다.</div>
   </a>
 </div>
 

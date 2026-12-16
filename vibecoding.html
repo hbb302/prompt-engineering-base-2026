@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 실무 활용교육 — 바이브코딩 (PART 3 · 기본 교안)</title>
+<style>
+@import url("https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/subsets/Paperlogy-dynamic-subset.css");
+:root {
+  --p: #F36F21;
+  --p2: #FF8B45;
+  --pd: #C24E12;
+  --p-soft: #FFF3E6;
+  --p-soft-2: #FFE3CC;
+  --bk: #1A1A1A;
+  --dk: #333;
+  --md: #666;
+  --lt: #999;
+  --bd: #E5E5E5;
+  --bd-2: #CCC;
+  --bg: #F5F5F5;
+  --bg-2: #FAFAFA;
+  --w: #FFF;
+  --g: #2E7D32;
+  --g-bg: #F0F9F0;
+  --g-bd: #BFE3BF;
+  --r: #C62828;
+  --r-bg: #FFEBEE;
+  --sidebar-w: 250px;
+}
+:root {
+  --orange:#f36f21; --orange-dark:#b94a10; --orange-soft:#fff3e8;
+  --ink:#171717; --text:#3e3e3e; --muted:#707070; --line:#dedede;
+  --paper:#fff; --bg:#f4f4f4; --green:#207334; --green-soft:#eff9f1;
+  --red:#ae2b20; --red-soft:#fff1ef; --blue:#155fbe; --blue-soft:#ebf3ff;
+  --yellow:#845f00; --yellow-soft:#fff8dc;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; color:var(--text); background:var(--bg); font-family:"Paperlogy","Noto Sans KR","Malgun Gothic",system-ui,sans-serif; line-height:1.72; }
+button,input { font:inherit; }
+button { cursor:pointer; }
+a { color:var(--blue); }
+:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+.skip { position:fixed; left:12px; top:-70px; z-index:1100; padding:9px 12px; color:var(--ink); background:#fff; border:2px solid var(--ink); font-weight:900; }
+.skip:focus { top:12px; }
+.sidebar__goal { margin:14px; padding:14px; color:#ffe2ce; background:rgba(243,111,33,.15); border:1px solid rgba(243,111,33,.5); font-size:12px; }
+.sidebar__goal strong { display:block; color:#fff; }
+.page { max-width:980px; min-height:100vh; margin-left:calc(var(--sidebar-w) + 20px); background:var(--paper); }
+.hero { padding:80px 60px; color:#fff; background:linear-gradient(135deg,#2B1810,#C24E12 60%,#F36F21); }
+.hero__badge { display:inline-block; margin-bottom:28px; padding:5px 14px; color:rgba(255,255,255,.8); border:1px solid rgba(255,255,255,.35); font-size:11px; letter-spacing:1px; }
+.hero h1 { max-width:820px; margin:0; font-size:44px; font-weight:700; line-height:1.2; letter-spacing:-.02em; }
+.hero__lead { max-width:790px; margin:20px 0 0; color:#fff4eb; font-size:18px; }
+.hero__promise { margin-top:25px; padding:17px 19px; background:rgba(0,0,0,.22); border-left:4px solid #fff; font-size:16px; }
+.hero__promise b { color:#fff7a8; }
+.hero__meta { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:28px; background:rgba(255,255,255,.27); }
+.hero__meta div { padding:14px; background:rgba(44,20,8,.55); }
+.hero__meta span { display:block; color:#ffd7bd; font-size:11px; }
+.hero__meta strong { display:block; margin-top:3px; color:#fff; font-size:14px; }
+.start-link { display:inline-flex; margin-top:24px; padding:11px 16px; color:var(--orange-dark); background:#fff; text-decoration:none; font-weight:950; box-shadow:4px 4px 0 #ffbc90; }
+.journey { display:grid; grid-template-columns:repeat(7,1fr); border:1px solid var(--line); }
+.journey div { position:relative; padding:14px 7px; text-align:center; border-right:1px solid var(--line); }
+.journey div:last-child { border-right:0; }
+.journey div:not(:last-child)::after { content:"›"; position:absolute; right:-5px; top:18px; z-index:2; color:var(--orange-dark); background:#fff; font-size:18px; font-weight:900; }
+.journey span { display:block; color:var(--orange-dark); font-size:10px; font-weight:950; }
+.journey strong { display:block; margin-top:3px; color:var(--ink); font-size:12px; }
+.section { padding:68px 60px; border-bottom:1px solid var(--line); scroll-margin-top:12px; }
+.part { display:flex; gap:12px; align-items:center; margin-bottom:20px; }
+.part b { padding:5px 10px; color:#fff; background:var(--ink); font-size:11px; letter-spacing:.08em; }
+.part span { color:var(--orange-dark); font-size:13px; font-weight:850; }
+h2 { margin:0; color:var(--ink); font-size:clamp(28px,4vw,39px); line-height:1.18; letter-spacing:-.035em; }
+h3 { color:var(--ink); }
+.muted { color:var(--muted); }
+.steps { margin-top:24px; counter-reset:step; }
+.step { position:relative; min-height:64px; margin-bottom:10px; padding:14px 16px 14px 62px; background:#fff; border:1px solid var(--line); }
+.step::before { counter-increment:step; content:counter(step); position:absolute; left:16px; top:14px; width:31px; height:31px; display:grid; place-items:center; color:#fff; background:var(--ink); border-radius:50%; font-weight:950; }
+.step strong { color:var(--ink); }
+.step code,.inline-code { padding:2px 5px; color:#8b3709; background:var(--orange-soft); font:12px Consolas,"Malgun Gothic",monospace; }
+.click-path { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:18px; padding:16px; background:var(--bg); border:1px solid var(--line); }
+.click-path span { padding:6px 9px; color:var(--ink); background:#fff; border:1px solid var(--line); font-size:12px; font-weight:850; }
+.click-path b { color:var(--orange-dark); }
+.split { display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-top:22px; }
+.card { padding:21px; background:#fff; border:1px solid var(--line); }
+.card.good { border-top:4px solid var(--green); }
+.card.warn { border-top:4px solid #d29a00; }
+.card.bad { border-top:4px solid var(--red); }
+.card.blue { border-top:4px solid var(--blue); }
+.tag { display:inline-block; padding:3px 8px; font-size:10px; font-weight:950; }
+.good .tag { color:var(--green); background:var(--green-soft); }
+.warn .tag { color:var(--yellow); background:var(--yellow-soft); }
+.bad .tag { color:var(--red); background:var(--red-soft); }
+.blue .tag { color:var(--blue); background:var(--blue-soft); }
+.card h3 { margin:10px 0 7px; font-size:17px; }
+.card p { margin:5px 0; }
+.card li { margin:5px 0; }
+.prompt { position:relative; margin-top:22px; overflow:hidden; color:#edf0f5; background:#141822; border:1px solid #2d3546; border-radius:5px; }
+.prompt__head { padding:10px 14px; background:#202738; }
+.prompt__head span { color:#ffad75; font-size:11px; font-weight:950; }
+pre { margin:0; padding:19px; white-space:pre-wrap; overflow-wrap:anywhere; font:13px/1.78 "Paperlogy","Noto Sans KR",sans-serif; }
+.success { margin-top:20px; padding:18px; color:#185b27; background:var(--green-soft); border:1px solid #b9dfc1; border-left:5px solid var(--green); }
+.success h3 { margin:0 0 10px; color:var(--green); font-size:17px; }
+.checklist { display:grid; gap:7px; }
+.checklist label { display:flex; min-width:0; gap:8px; align-items:flex-start; overflow-wrap:anywhere; }
+.checklist code { overflow-wrap:anywhere; }
+.checklist input { flex:none; width:19px; height:19px; margin-top:3px; accent-color:var(--green); }
+.rescue { margin-top:18px; padding:17px; color:#624700; background:var(--yellow-soft); border-left:5px solid #d29a00; }
+.rescue strong { color:#624700; }
+.note { margin-top:18px; padding:17px; color:#104c97; background:var(--blue-soft); border-left:5px solid var(--blue); }
+.note strong { color:#104c97; }
+.id-guide { margin-top:10px; padding:11px 12px; overflow-wrap:anywhere; color:var(--ink); background:#fff; border:1px solid #bed8ff; font:12px/1.7 Consolas,"Malgun Gothic",monospace; }
+.id-guide mark { padding:2px 4px; color:var(--ink); background:#ffe38a; font-weight:900; }
+.danger { margin-top:18px; padding:17px; color:#8b2017; background:var(--red-soft); border-left:5px solid var(--red); }
+.danger strong { color:#8b2017; }
+@media (max-width:900px) {
+  .page { max-width:none; margin-left:0; }
+  .hero,.section { padding-inline:27px; }
+  .journey { grid-template-columns:repeat(2,1fr); }
+  .journey div::after { display:none; }
+  .journey div:last-child { grid-column:1/-1; }
+  .hero__meta,.split { grid-template-columns:1fr; }
+}
+@media print {
+  .sidebar,.hamburger,.page-nav-bottom { display:none !important; }
+  .page { max-width:none; margin:0; }
+  .hero,.section { padding:28px; }
+}
+
+/* ── 공개교육 흐름 (2026-12-16) ── */
+.hero__meta strong { font-size:15px; }
+.hero__meta--4 { grid-template-columns:repeat(4,1fr); }
+.journey div { padding:15px 6px; }
+.part b { letter-spacing:.06em; }
+
+/* 소단원 */
+.sub { display:flex; gap:12px; align-items:baseline; margin:64px 0 0; padding-top:24px; border-top:2px solid var(--ink); font-size:22px; line-height:1.35; letter-spacing:-.02em; scroll-margin-top:16px; }
+.sub span { flex:none; color:var(--orange-dark); font-size:15px; font-weight:900; letter-spacing:0; }
+h2 + .sub { margin-top:38px; }
+
+/* 실습 머리: 상황 · 만드는 것 · 이해할 것 */
+.case { margin-top:84px; border:1px solid var(--line); scroll-margin-top:16px; }
+.case__head { display:flex; gap:14px; align-items:center; padding:20px 24px; background:linear-gradient(100deg,#2B1810,#C24E12); }
+.case__head b { flex:none; padding:4px 13px; color:#8b3709; background:#fff; border-radius:999px; font-size:13px; font-weight:900; }
+.case__head h3 { margin:0; color:#fff; font-size:25px; line-height:1.3; letter-spacing:-.02em; }
+.case dl { margin:0; }
+.case dl > div { display:grid; grid-template-columns:118px minmax(0,1fr); border-top:1px solid var(--line); }
+.case dt { padding:15px 18px; color:var(--orange-dark); background:var(--bg-2); font-size:14px; font-weight:900; line-height:1.7; }
+.case dd { margin:0; padding:15px 20px; font-size:15px; line-height:1.7; }
+.case ul { display:grid; gap:4px; margin:0; padding:0; list-style:none; }
+.case li { position:relative; padding-left:18px; }
+.case li::before { content:""; position:absolute; left:2px; top:.68em; width:7px; height:7px; background:var(--orange); }
+.case dd b { color:var(--ink); }
+.case + .fig { margin-top:14px; }
+
+/* 소단원 오른쪽 위의 단계 표시: 막대가 하나씩 찬다 */
+.sub { position:relative; }
+.lv { --b1:#ddd3cc; --b2:#ddd3cc; --b3:#ddd3cc; --b4:#ddd3cc; --b5:#ddd3cc; position:absolute; right:0; top:-17px; display:flex; gap:8px; align-items:center; padding:5px 13px; color:var(--orange-dark); background:#fff; border:2px solid var(--ink); border-radius:999px; font-size:13px; font-style:normal; font-weight:900; line-height:1.4; letter-spacing:0; }
+.lv::before { content:""; width:29px; height:15px; background:linear-gradient(var(--b1),var(--b1)) 0 100%/5px 4px no-repeat, linear-gradient(var(--b2),var(--b2)) 6px 100%/5px 7px no-repeat, linear-gradient(var(--b3),var(--b3)) 12px 100%/5px 10px no-repeat, linear-gradient(var(--b4),var(--b4)) 18px 100%/5px 12px no-repeat, linear-gradient(var(--b5),var(--b5)) 24px 100%/5px 15px no-repeat; }
+.lv--1,.lv--2,.lv--3,.lv--4,.lv--5 { --b1:var(--orange); }
+.lv--2,.lv--3,.lv--4,.lv--5 { --b2:var(--orange); }
+.lv--3,.lv--4,.lv--5 { --b3:var(--orange); }
+.lv--4,.lv--5 { --b4:var(--orange); }
+.lv--5 { --b5:var(--orange); }
+.do { margin:16px 0 0; font-size:15.5px; }
+.do code, .tbl code, .wait code, .rescue p code, .note code, .dl-card code, .topic code, .readfile li code { padding:2px 5px; color:#8b3709; background:var(--orange-soft); font:12.5px Consolas,"Malgun Gothic",monospace; overflow-wrap:anywhere; }
+
+/* 표 */
+.tbl-wrap { margin-top:22px; overflow-x:auto; }
+.tbl { width:100%; border-collapse:collapse; font-size:14.5px; }
+.tbl th, .tbl td { padding:13px 14px; text-align:left; vertical-align:top; border:1px solid var(--line); line-height:1.62; }
+.tbl thead th { color:#fff; background:var(--ink); font-size:13px; font-weight:700; }
+.tbl tbody th { color:var(--ink); background:var(--bg-2); font-weight:800; white-space:nowrap; }
+.tbl tr.hl td, .tbl tr.hl th, .tbl td.hl { background:var(--orange-soft); }
+.tbl--num td, .tbl--num thead th:not(:first-child) { text-align:right; font-variant-numeric:tabular-nums; }
+.tbl--vs thead th:not(:first-child) { width:41%; }
+.nb { white-space:nowrap; }
+
+/* 프롬프트 */
+.prompt { margin-top:24px; }
+.prompt__head { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:11px 16px; }
+.prompt__head span { font-size:12.5px; }
+.to { flex:none; padding:3px 11px; color:#141822; background:#fff; border-radius:999px; font-size:11.5px; font-weight:900; }
+.to--gemini { color:#fff; background:#2f6fe0; }
+.to--claude { color:#fff; background:#c9623f; }
+.prompt pre { padding:22px 20px; font-size:14px; line-height:1.9; }
+.prompt .blank { padding:2px 6px; color:#141822; background:#ffd488; border-radius:3px; font-weight:700; }
+.prompt .call { color:#ffb681; font-weight:800; }
+.prompt .h { color:#ffb681; font-weight:800; }
+.prompt--ex { background:#2a2f3c; border-style:dashed; border-color:#5a6377; }
+.prompt--ex .prompt__head { background:#353c4d; }
+.prompt--ex .prompt__head span { color:#dfe4ee; }
+
+.ex { margin:10px 0 0; padding:0 2px; color:#5f5f5f; font-size:14px; line-height:1.7; }
+.ex b { margin-right:10px; color:var(--orange-dark); font-weight:800; }
+.say { display:block; margin-top:8px; padding:10px 14px; color:var(--ink); background:var(--bg-2); border-left:3px solid var(--orange); font-size:14px; font-weight:600; line-height:1.7; overflow-wrap:anywhere; }
+
+/* 만들어지는 동안 */
+.wait { display:flex; gap:14px; align-items:flex-start; margin-top:12px; padding:14px 16px; background:var(--bg-2); border:1px dashed var(--bd-2); }
+.wait b { flex:none; padding:3px 10px; color:#fff; background:var(--md); font-size:12px; font-weight:700; line-height:1.6; }
+.wait p { margin:0; font-size:14.5px; }
+
+/* 그림 · 영상 */
+.fig { margin:24px 0 0; border:1px solid var(--line); background:#fff; }
+.fig img, .fig video { display:block; width:100%; height:auto; }
+.fig figcaption { padding:11px 16px; color:#5f5f5f; border-top:1px solid var(--line); font-size:13px; line-height:1.6; }
+.fig--shot { background:#eceff1; }
+.fig--shot .fig__in { padding:16px 16px 0; }
+.fig--shot figcaption { background:#fff; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:24px; }
+.pair .fig { margin:0; }
+.pair .fig__tag { display:block; padding:9px 14px; color:#fff; background:var(--md); font-size:13px; font-weight:800; }
+.pair .fig--after .fig__tag { background:var(--orange-dark); }
+.pair--page { grid-template-columns:minmax(0,1fr) 206px; align-items:start; }
+.gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px; }
+.gallery--4 { grid-template-columns:repeat(2,1fr); }
+.gallery figure { margin:0; border:1px solid var(--line); background:#fff; }
+.gallery img { display:block; width:100%; height:auto; }
+.gallery figcaption { padding:12px 14px; border-top:1px solid var(--line); }
+.gallery figcaption span { display:block; color:var(--orange-dark); font-size:11.5px; font-weight:900; }
+.gallery figcaption strong { display:block; margin-top:2px; color:var(--ink); font-size:14.5px; line-height:1.45; }
+.phones { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
+.phones figure { margin:0; }
+.phones img { display:block; width:100%; height:auto; border:7px solid #1d1d1d; border-radius:20px; }
+.phones figcaption { margin-top:10px; color:var(--ink); font-size:14px; font-weight:800; text-align:center; }
+.phones figcaption small { display:block; color:var(--muted); font-size:12.5px; font-weight:400; }
+
+/* 자료 받기 */
+.dl-card { display:flex; align-items:center; justify-content:space-between; gap:22px; margin-top:22px; padding:22px 24px; border:1px solid var(--line); border-top:4px solid var(--orange); }
+.dl-card span { color:var(--orange-dark); font-size:11.5px; font-weight:800; letter-spacing:.05em; }
+.dl-card strong { display:block; margin-top:4px; color:var(--ink); font-size:18px; line-height:1.45; overflow-wrap:anywhere; }
+.dl-card p { margin:5px 0 0; color:#5f5f5f; font-size:13.5px; line-height:1.65; }
+.dl-card__btns { display:flex; flex:none; flex-direction:column; gap:8px; }
+.dl-btn { display:block; padding:11px 18px; color:#fff; background:var(--orange-dark); border:1px solid var(--orange-dark); font-size:14px; font-weight:700; text-align:center; text-decoration:none; }
+.dl-btn:hover { background:#913900; }
+.dl-btn--line { color:var(--orange-dark); background:#fff; }
+.dl-btn--line:hover { color:#fff; }
+
+/* 주제 고르기 */
+.topics { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:22px; }
+.topic { padding:20px 18px; border:1px solid var(--line); border-top:4px solid var(--orange); }
+.topic h4 { margin:0 0 12px; color:var(--ink); font-size:17px; line-height:1.4; }
+.topic dl { margin:0; }
+.topic dt { margin-top:11px; color:var(--orange-dark); font-size:12px; font-weight:900; }
+.topic dd { margin:1px 0 0; font-size:14px; line-height:1.6; }
+
+/* 파일 들여다보기 */
+.readfile { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); margin-top:22px; border:1px solid var(--line); }
+.readfile__code { padding:0 0 8px; color:#e9edf5; background:#151a24; }
+.readfile__code b.name { display:block; padding:10px 16px; color:#ffad75; background:#202738; font-size:12.5px; }
+.readfile__code pre { padding:16px; font:13px/1.85 Consolas,"Malgun Gothic",monospace; }
+.readfile__code i { display:inline-grid; place-items:center; width:20px; height:20px; margin-right:6px; color:#151a24; background:#ffb681; border-radius:50%; font:900 11.5px/1 "Paperlogy",sans-serif; vertical-align:1px; }
+.readfile ol { margin:0; padding:20px 20px 20px 22px; list-style:none; counter-reset:rf; }
+.readfile li { position:relative; padding:0 0 16px 32px; font-size:14px; line-height:1.65; counter-increment:rf; }
+.readfile li:last-child { padding-bottom:0; }
+.readfile li::before { content:counter(rf); position:absolute; left:0; top:2px; display:grid; place-items:center; width:21px; height:21px; color:#fff; background:var(--orange-dark); border-radius:50%; font-size:12px; font-weight:900; }
+.readfile li strong { display:block; color:var(--ink); }
+.docfile { margin-top:22px; border:1px solid var(--line); }
+.docfile > b { display:block; padding:10px 18px; color:var(--orange-dark); background:var(--bg-2); border-bottom:1px solid var(--line); font-size:12.5px; }
+.docfile > div { padding:20px 22px; font-size:14.5px; }
+.docfile p { margin:0 0 10px; }
+.docfile p:last-child { margin-bottom:0; }
+.docfile em { padding:1px 6px; color:#8b2017; background:var(--red-soft); font-style:normal; font-weight:700; }
+.docfile em + i { color:var(--muted); font-style:normal; }
+.docfile mark { padding:1px 6px; color:#185b27; background:#d9f2de; font-weight:700; }
+
+.tree { margin:22px 0 0; padding:20px 24px; color:#e9edf5; background:#151a24; font-size:14px; line-height:1.6; }
+.tree div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; padding:6px 0; border-bottom:1px solid #262e3f; }
+.tree div:last-child { border-bottom:0; }
+.tree dt { margin:0; overflow-wrap:anywhere; }
+.tree dt b { color:#ffad75; font-weight:800; }
+.tree dd { margin:0; color:#aeb8ca; }
+.tree .t1 dt { padding-left:20px; }
+.tree .t2 dt { padding-left:40px; }
+.success code { padding:1px 5px; background:#d9f2de; color:#185b27; font:700 .92em Consolas,"Malgun Gothic",monospace; }
+
+/* 구글 시트 모양 */
+.sheet { margin-top:22px; border:1px solid #c9d6cd; background:#fff; }
+.sheet__bar { display:flex; align-items:center; gap:14px; padding:9px 14px; background:#1e8e4f; color:#fff; font-size:13px; }
+.sheet__bar b { font-weight:800; }
+.sheet__bar span { padding:1px 10px; color:#1e8e4f; background:#fff; border-radius:3px; font-size:12px; font-weight:800; }
+.sheet .tbl-wrap { margin:0; }
+.sheet table { width:100%; min-width:640px; border-collapse:collapse; font-size:13px; }
+.sheet th, .sheet td { padding:8px 10px; border:1px solid #e1e6e3; text-align:left; white-space:nowrap; }
+.sheet thead th { color:var(--ink); background:#eef5f0; font-weight:800; }
+.sheet tbody th, .sheet thead th:first-child { width:34px; color:#8a938d; background:#f6f8f7; font-weight:400; text-align:center; }
+.sheet tr.new td { background:var(--orange-soft); }
+
+/* 막혔을 때 */
+.rescue p { margin:8px 0 0; }
+.rescue code.send { display:block; margin-top:8px; padding:12px 14px; color:#fff; background:#5e490c; white-space:pre-wrap; font:13px/1.75 "Paperlogy","Malgun Gothic",sans-serif; }
+.success { margin-top:30px; }
+.id-guide { font-size:13px; }
+
+@media (max-width:900px) {
+  .section { scroll-margin-top:60px; }
+  .sub { margin-top:52px; font-size:20px; scroll-margin-top:66px; }
+  .topics { grid-template-columns:1fr; }
+  .hero__meta--4 { grid-template-columns:1fr 1fr; }
+  .readfile { grid-template-columns:1fr; }
+}
+@media (max-width:700px) {
+  .gallery { grid-template-columns:1fr; }
+  .case { margin-top:68px; }
+  .case__head { padding:17px 18px; }
+  .case__head h3 { font-size:21px; }
+  .case dl > div { grid-template-columns:1fr; }
+  .case dt { padding:10px 18px 8px; }
+  .case dd { padding:12px 18px 15px; }
+  .pair { grid-template-columns:1fr; }
+  .pair--page { grid-template-columns:1fr; }
+  .pair--page .fig--phone { max-width:230px; margin-inline:auto; }
+  .phones { grid-template-columns:1fr; gap:26px; }
+  .phones figure { max-width:250px; margin-inline:auto; }
+  .dl-card { align-items:stretch; flex-direction:column; gap:16px; padding:20px; }
+  .wait { flex-direction:column; gap:8px; }
+  .tbl { font-size:14px; }
+  .tbl th, .tbl td { padding:11px 10px; }
+  .tbl--wide th, .tbl--wide td { padding:10px 8px; font-size:13.5px; }
+  .tbl--num { font-size:12.5px; }
+  .tbl--num th, .tbl--num td { padding:9px 6px; }
+  .tbl tbody th { white-space:normal; }
+  .tbl--stack, .tbl--stack tbody, .tbl--stack tr, .tbl--stack th, .tbl--stack td { display:block; }
+  .tbl--stack thead { display:none; }
+  .tbl--stack tr { border:1px solid var(--line); }
+  .tbl--stack tr + tr { margin-top:10px; }
+  .tbl--stack tbody th { border:0; border-bottom:1px solid var(--line); }
+  .tbl--stack tbody td { border:0; }
+  .tbl--stack td[data-h] { position:relative; padding:7px 10px 7px 86px; }
+  .tbl--stack td[data-h]::before { content:attr(data-h); position:absolute; left:10px; color:var(--orange-dark); font-size:13px; font-weight:700; }
+  .tree { padding:16px; font-size:13px; }
+  .tree div { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:10px; }
+  .tree .t1 dt { padding-left:12px; }
+  .tree .t2 dt { padding-left:24px; }
+}
+@media (max-width:580px) {
+  .section { padding-inline:21px; }
+  .hero { padding-inline:24px; }
+  .hero__meta--4 { grid-template-columns:1fr; }
+  .prompt pre { padding:18px 15px; font-size:13.5px; }
+  .prompt__head { padding:10px 14px; }
+  .step { padding-left:56px; }
+}
+@media print {
+  .fig, .prompt, .dl-card, .topics, .readfile, .phones { break-inside:avoid; }
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  position: fixed; top: 0; left: 0;
+  width: var(--sidebar-w); height: 100vh;
+  background: var(--bk); overflow-y: auto; z-index: 1000;
+  transition: transform 0.3s ease;
+}
+.sidebar-header { padding: 24px 20px 18px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.sidebar-badge {
+  display: inline-block; border: 1px solid var(--p2);
+  padding: 3px 10px; font-size: 10px; color: var(--p2);
+  letter-spacing: 1.5px; font-weight: 700; margin-bottom: 8px;
+}
+.sidebar-title { font-size: 15px; color: var(--w); font-weight: 700; line-height: 1.4; }
+.sidebar-title em { font-style: normal; color: var(--p2); }
+.sidebar-nav { padding: 12px 0; }
+.sidebar-nav .nav-module {
+  padding: 10px 20px 6px; font-size: 10px; font-weight: 700;
+  color: var(--p2); letter-spacing: 1px; text-transform: uppercase;
+}
+.sidebar-nav a {
+  display: block; padding: 7px 20px 7px 28px; font-size: 13px;
+  color: rgba(255,255,255,0.55); text-decoration: none;
+  transition: all 0.2s; border-left: 2px solid transparent;
+}
+.sidebar-nav a:hover { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); }
+.sidebar-nav a.active {
+  color: var(--w); background: rgba(243,111,33,0.18);
+  border-left-color: var(--p2); font-weight: 600;
+}
+.sidebar-back-page {
+  display: block;
+  margin: 18px 14px 8px;
+  padding: 14px 16px 14px 36px;
+  background: linear-gradient(135deg, #333, #555);
+  color: var(--w);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  position: relative;
+}
+.sidebar-back-page:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+
+/* 맨 아래 앞뒤 PART로 가는 단추 */
+.page-nav-bottom { display: flex; justify-content: center; padding: 0 50px 60px; }
+.prev-page-btn {
+  display: block;
+  background: linear-gradient(135deg, #2B1810 0%, #C24E12 60%, #F36F21 100%);
+  color: var(--w);
+  text-decoration: none;
+  padding: 28px 38px 26px 60px;
+  border-radius: 10px;
+  min-width: 420px;
+  max-width: 520px;
+  text-align: left;
+  box-shadow: 0 12px 32px rgba(243,111,33,.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.prev-page-btn::before {
+  content: "←";
+  position: absolute;
+  top: 50%;
+  left: 22px;
+  transform: translateY(-50%);
+  font-size: 28px;
+  color: rgba(255,255,255,.4);
+  transition: transform 0.2s, color 0.2s;
+}
+.prev-page-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(243,111,33,.36); }
+.prev-page-btn:hover::before { transform: translateY(-50%) translateX(-4px); color: var(--w); }
+.prev-page-meta { font-size: 11px; color: #FFD9B3; font-weight: 700; letter-spacing: 1.2px; margin-bottom: 8px; text-transform: uppercase; }
+.prev-page-title { font-size: 22px; font-weight: 700; margin-bottom: 8px; letter-spacing: -.01em; }
+.prev-page-desc { font-size: 13px; color: rgba(255,255,255,.85); line-height: 1.6; }
+@media (max-width: 760px) {
+  .page-nav-bottom { padding: 0 22px 32px; }
+  .prev-page-btn { min-width: 0; width: 100%; }
+}
+.sidebar-back-page::before {
+  content: "←"; position: absolute; left: 14px; top: 50%;
+  transform: translateY(-50%); font-size: 16px; color: rgba(255,255,255,.7);
+}
+.sbp-meta { font-size: 10px; color: rgba(255,255,255,.55); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.sbp-label { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+.sidebar-footer {
+  padding: 16px 20px; border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 11px; color: rgba(255,255,255,0.35);
+}
+.hamburger {
+  display: none; position: fixed; top: 14px; left: 14px;
+  z-index: 1100; background: var(--bk); color: var(--w); border: none;
+  padding: 10px 12px; font-size: 20px; cursor: pointer; border-radius: 4px;
+}
+.sidebar-overlay {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.45); z-index: 999;
+}
+.sidebar-overlay.show { display: block; }
+.sidebar-nav a.sub-link { padding-left: 40px; font-size: 12px; }
+.sidebar-nav a.nav-head {
+  color: var(--p2); font-weight: 700; font-size: 13px;
+  padding: 14px 8px 8px 22px;
+  margin-top: 4px; letter-spacing: .2px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.sidebar-nav a.nav-head:hover { color: #FFB880; background: transparent; }
+.sidebar-nav a.nav-head.active {
+  color: #FFB880; background: rgba(243,111,33,0.14);
+  border-left-color: var(--p2);
+}
+
+/* ── Footer ── */
+.footer {
+  background: var(--bg-2); border-top: 1px solid var(--bd); padding: 28px 60px;
+  display: flex; justify-content: space-between; font-size: 12px; color: var(--md); flex-wrap: wrap; gap: 8px;
+}
+.footer span { color: var(--bk); font-weight: 700; }
+
+/* ── 기본교안 틀에 맞춘 보정 ── */
+.page { word-break: keep-all; overflow-wrap: break-word; }
+.page-nav-bottom { padding-top: 60px; }
+.footer p { margin: 0; }
+@media (max-width: 1100px) and (min-width: 901px) {
+  .page { max-width: 100%; margin-left: var(--sidebar-w); }
+  .hero { padding: 60px 40px; }
+  .hero h1 { font-size: 36px; }
+  .section { padding-inline: 40px; }
+}
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); width: 86%; max-width: 320px; }
+  .sidebar.open { transform: translateX(0); }
+  .hamburger { display: block; }
+  .hero { padding-block: 64px 48px; }
+  .hero h1 { font-size: 30px; line-height: 1.25; }
+  .footer { padding: 24px 22px; flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+.step .id-guide { margin-top:10px; border-color:var(--line); background:var(--bg-2); }
+
+/* 폴더 · 파일 이름은 줄 끝에서 갈라지지 않게 한다. 긴 경로만 예외 */
+.step code, .do code, .tbl code, .wait code, .rescue p code, .note code, .success code { white-space:nowrap; }
+.step code.path, .do code.path, .tbl code.path, .wait code.path, .rescue p code.path, .note code.path, .success code.path { white-space:normal; overflow-wrap:anywhere; }
+/* ── 파트 이동 (OT · PART 1 · 2 · 3) ── */
+.page-switch { padding: 14px 14px 13px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.page-switch .ps-top { display: flex; justify-content: space-between; align-items: center; margin: 0 6px 9px; }
+.page-switch .ps-cap { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--p2); text-transform: uppercase; }
+.page-switch .ps-home { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.55); text-decoration: none; }
+.page-switch .ps-home:hover { color: var(--p2); }
+.page-switch .ps-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.ps-btn {
+  display: block; text-align: center; padding: 9px 2px 8px;
+  border: 1px solid rgba(255,255,255,0.16); border-radius: 8px;
+  background: rgba(255,255,255,0.04); text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+.ps-btn .ps-no { display: block; font-size: 10px; font-weight: 700; letter-spacing: .3px; color: rgba(255,255,255,0.5); }
+.ps-btn .ps-kw { display: block; font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,0.88); margin-top: 3px; letter-spacing: -.01em; }
+.ps-btn:hover { border-color: var(--p2); background: rgba(243,111,33,0.14); }
+.ps-btn.on { background: var(--p); border-color: var(--p); box-shadow: 0 4px 12px rgba(243,111,33,0.35); }
+.ps-btn.on .ps-no { color: #FFE3CC; }
+.ps-btn.on .ps-kw { color: #FFF; }
+/* ── /파트 이동 ── */
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<button class="hamburger" id="hamburgerBtn" aria-label="메뉴">&#9776;</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-badge">HRD · 기본 교안 · PART 3</div>
+    <div class="sidebar-title">AI 실무 활용교육<br><em>바이브코딩</em></div>
+  </div>
+  <!-- page-switch -->
+  <div class="page-switch" role="navigation" aria-label="파트 이동">
+    <div class="ps-top"><span class="ps-cap">Contents</span><a class="ps-home" href="index.html">교안 홈</a></div>
+    <div class="ps-row">
+      <a class="ps-btn" href="orientation.html"><span class="ps-no">OT</span><span class="ps-kw">개요</span></a>
+      <a class="ps-btn" href="prompt.html"><span class="ps-no">PART 1</span><span class="ps-kw">프롬프트</span></a>
+      <a class="ps-btn" href="excel.html"><span class="ps-no">PART 2</span><span class="ps-kw">업무자동화</span></a>
+      <a class="ps-btn on" aria-current="page" href="vibecoding.html"><span class="ps-no">PART 3</span><span class="ps-kw">바이브코딩</span></a>
+    </div>
+  </div>
+  <!-- /page-switch -->
+  <div class="sidebar-nav">
+    <div class="nav-module">PART 3 · 바이브코딩</div>
+    <a href="#folder" class="nav-head">STEP 0. 작업 폴더</a>
+    <a href="#dashboard" class="nav-head">STEP 1. 대시보드 · 업무 웹앱</a>
+    <a href="#q-case" class="sub-link">&#8226; 실습 1 품질검사 대시보드</a>
+    <a href="#b-case" class="sub-link">&#8226; 실습 2 영업관리 웹앱</a>
+    <a href="#d-sum" class="sub-link">&#8226; Agent가 한 일</a>
+    <a href="#skill" class="nav-head">STEP 2. 스킬 · 랜딩페이지</a>
+    <a href="#s-topic" class="sub-link">&#8226; 주제와 목적 · 기획</a>
+    <a href="#s-what" class="sub-link">&#8226; 스킬이란</a>
+    <a href="#s-make" class="sub-link">&#8226; 레퍼런스로 스킬 만들기</a>
+    <a href="#s-page" class="sub-link">&#8226; 스킬로 랜딩페이지 만들기</a>
+    <a href="#s-again" class="sub-link">&#8226; 같은 스킬로 대시보드 바꾸기</a>
+    <a href="#video" class="nav-head">STEP 3. 플러그인 · 루프 영상</a>
+    <a href="#v-plugin" class="sub-link">&#8226; 클로드코드에 코덱스 붙이기</a>
+    <a href="#v-plan" class="sub-link">&#8226; 기획 · 레퍼런스</a>
+    <a href="#v-cut" class="sub-link">&#8226; 컷 디자인 · 영상 디자인</a>
+    <a href="#db" class="nav-head">STEP 4. 신청 DB</a>
+    <a href="#db-form" class="sub-link">&#8226; 신청 폼과 저장 코드</a>
+    <a href="#db-sheet" class="sub-link">&#8226; 구글 시트에 연결</a>
+    <a href="#db-supabase" class="sub-link">&#8226; 수파베이스</a>
+    <a href="#github" class="nav-head">STEP 5. GitHub</a>
+    <a href="#gh-map" class="sub-link">&#8226; 페이지가 공개되는 길</a>
+    <a href="#gh-what" class="sub-link">&#8226; GitHub가 하는 일</a>
+    <a href="#gh-push" class="sub-link">&#8226; Codex로 올리기</a>
+    <a href="#vercel" class="nav-head">STEP 6. Vercel</a>
+    <a href="#vc-what" class="sub-link">&#8226; Vercel이 하는 일</a>
+    <a href="#vc-url" class="sub-link">&#8226; 내 주소 만들기</a>
+    <a href="#vc-pages" class="sub-link">&#8226; 공지문 · 행사 안내문 · 행사 폼</a>
+    <a href="#vc-qr" class="sub-link">&#8226; QR 넣고 다시 올리기</a>
+    <a href="#next" class="nav-head">내 업무에 옮기기</a>
+  </div>
+  <div class="sidebar__goal"><strong>남는 것</strong>엑셀로 만든 대시보드와 웹앱<br>휴대폰으로 열리는 내 주소<br>신청이 쌓이는 구글 시트<br>다시 쓰는 디자인 스킬</div>
+  <a class="sidebar-back-page" href="excel.html">
+    <div class="sbp-meta">PART 2</div>
+    <div class="sbp-label">업무자동화로 돌아가기</div>
+  </a>
+  <div class="sidebar-footer">
+    <div style="font-size:15px; color:#fff; font-weight:700; margin-bottom:8px;">&copy; 한국GPT협회</div>
+    <div>02-562-1552</div>
+    <div>GPT@Rnbdp.com</div>
+  </div>
+</nav>
+
+<main class="page" id="main">
+  <header class="hero">
+    <div class="hero__badge">AI 실무 활용교육 · PART 3 바이브코딩 (기본 교안)</div>
+    <h1>업무 도구 만들고<br>웹페이지 공개하기</h1>
+    <p class="hero__lead">엑셀은 대시보드와 업무 웹앱으로, 내 주제는 랜딩페이지와 신청 폼으로 만듭니다.</p>
+    <div class="hero__meta hero__meta--4">
+      <div><span>내 업무 도구</span><strong>엑셀로 만든 대시보드와 웹앱</strong></div>
+      <div><span>내 주소</span><strong>휴대폰으로 열리는 랜딩페이지</strong></div>
+      <div><span>내 시트</span><strong>신청이 쌓이는 구글 시트</strong></div>
+      <div><span>내 스킬</span><strong>다시 쓰는 디자인 규칙</strong></div>
+    </div>
+    <a class="start-link" href="#folder">작업 폴더 만들기 ↓</a>
+  </header>
+
+  <div class="journey" aria-label="만드는 순서">
+    <div><span>STEP 0</span><strong>작업 폴더</strong></div>
+    <div><span>STEP 1</span><strong>대시보드 · 웹앱</strong></div>
+    <div><span>STEP 2</span><strong>스킬 · 랜딩페이지</strong></div>
+    <div><span>STEP 3</span><strong>플러그인 · 루프 영상</strong></div>
+    <div><span>STEP 4</span><strong>신청 DB</strong></div>
+    <div><span>STEP 5</span><strong>GitHub</strong></div>
+    <div><span>STEP 6</span><strong>Vercel</strong></div>
+  </div>
+
+  <!-- STEP 0 -->
+  <section class="section" id="folder">
+    <div class="part"><b>STEP 0</b><span>작업 폴더</span></div>
+    <h2>폴더를 만들고<br>Codex로 엽니다</h2>
+
+    <div class="gallery gallery--4">
+      <figure>
+        <img width="1000" height="625" src="바이브코딩_자료/화면/완성_품질대시보드.webp" alt="검사 건수, 불합격 건수, 불합격률과 라인별 차트가 있는 품질검사 대시보드 화면">
+        <figcaption><span>STEP 1</span><strong>엑셀을 따라 바뀌는 대시보드</strong></figcaption>
+      </figure>
+      <figure>
+        <img width="1000" height="625" src="바이브코딩_자료/화면/완성_영업관리.webp" alt="견적서, 납기, 목표매출 탭이 있는 영업관리 웹앱 화면">
+        <figcaption><span>STEP 1</span><strong>견적서 · 납기 · 목표매출 웹앱</strong></figcaption>
+      </figure>
+      <figure>
+        <img width="1000" height="625" src="바이브코딩_자료/화면/완성_랜딩페이지.webp" alt="주황 선이 스툴 윤곽을 그리는 영상 옆에 제목과 신청 버튼이 놓인 랜딩페이지 첫 화면">
+        <figcaption><span>STEP 2 · 3 · 4</span><strong>영상과 신청 폼이 있는 랜딩페이지</strong></figcaption>
+      </figure>
+      <figure>
+        <img width="1400" height="875" src="바이브코딩_자료/화면/완성_행사안내.webp" alt="QR 코드가 들어 있는 행사 안내문 화면">
+        <figcaption><span>STEP 5 · 6</span><strong>QR이 들어 있는 행사 안내문</strong></figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub"><span>0-1</span>준비물 확인</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>준비물</th><th>쓰는 곳</th><th>없을 때</th></tr></thead>
+        <tbody>
+          <tr><th>ChatGPT 앱 · 유료 계정</th><td>Codex, 사진 만들기</td><td>꼭 필요합니다 <a class="nb" href="https://chatgpt.com/download" target="_blank" rel="noopener">앱 받기</a></td></tr>
+          <tr><th>크롬</th><td>만든 화면 열기</td><td>꼭 필요합니다</td></tr>
+          <tr><th>엑셀</th><td>실습 자료 보기, 검사 결과 고치기</td><td>Codex에 고쳐 달라고 보냅니다 <span class="nb">(1-3)</span></td></tr>
+          <tr><th>구글 개인 계정</th><td>신청 시트</td><td>꼭 필요합니다</td></tr>
+          <tr><th>GitHub 계정</th><td>파일 올리기</td><td><a href="https://github.com/signup" target="_blank" rel="noopener">구글 계정으로 가입</a></td></tr>
+          <tr><th>Vercel 계정</th><td>내 주소 만들기</td><td><a href="https://vercel.com/signup" target="_blank" rel="noopener">GitHub 계정으로 가입</a>, 요금제를 물으면 Hobby</td></tr>
+          <tr><th>클로드코드 · 유료 계정</th><td>루프 영상</td><td>Codex에서 같은 문장으로 만듭니다 <span class="nb">(3-6)</span></td></tr>
+          <tr><th>Node.js</th><td>코덱스 연결</td><td><a href="https://nodejs.org/ko/download" target="_blank" rel="noopener">nodejs.org</a>에서 LTS 설치</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub"><span>0-2</span>폴더 만들고 열기</h3>
+    <div class="steps">
+      <div class="step">바탕 화면에 <code>품질대시보드</code>, <code>영업관리</code>, <code>my-class</code> 폴더를 만듭니다.</div>
+      <div class="step">ChatGPT 앱에서 <strong>Codex</strong>를 고르고, <strong>새 프로젝트 → 기존 폴더 사용</strong>으로 <code>품질대시보드</code>를 엽니다.<br>“이 폴더를 신뢰할까요?”가 나오면 <strong>폴더 신뢰</strong>를 누릅니다.</div>
+      <div class="step">입력창 아래 권한을 <strong>승인 요청</strong>으로 둡니다.<br>작업 중에 허락을 물으면 내용을 읽고 <strong>허용</strong>을 누릅니다.</div>
+    </div>
+
+    <h3 class="sub"><span>0-3</span>파일이 쌓이는 자리</h3>
+    <dl class="tree">
+      <div><dt><b>품질대시보드</b></dt><dd>STEP 1 실습 1</dd></div>
+      <div class="t1"><dt>품질검사_데이터.xlsx</dt><dd>내려받는 자료</dd></div>
+      <div class="t1"><dt>데이터설명.md · 품질대시보드.html</dt><dd>만드는 파일</dd></div>
+      <div><dt><b>영업관리</b></dt><dd>STEP 1 실습 2</dd></div>
+      <div class="t1"><dt>견적 · 납기 · 목표매출_실습자료.xlsx</dt><dd>내려받는 자료</dd></div>
+      <div class="t1"><dt>영업관리.html</dt><dd>만드는 파일</dd></div>
+      <div><dt><b>my-class</b></dt><dd>STEP 2 ~ 6</dd></div>
+      <div class="t1"><dt>기획.md</dt><dd>STEP 2</dd></div>
+      <div class="t1"><dt>디자인_레퍼런스.html</dt><dd>내려받는 자료</dd></div>
+      <div class="t1"><dt>.agents / skills / my-design</dt><dd>STEP 2 디자인 스킬</dd></div>
+      <div class="t1"><dt>품질대시보드.html</dt><dd>STEP 2에서 복사해 넣기</dd></div>
+      <div class="t1"><dt>video</dt><dd>STEP 3 영상 기획과 컷 이미지</dd></div>
+      <div class="t1"><dt>Code.gs</dt><dd>STEP 4 시트에 붙여 넣을 코드</dd></div>
+      <div class="t1"><dt><b>public</b></dt><dd>공개하는 폴더</dd></div>
+      <div class="t2"><dt>index.html</dt><dd>랜딩페이지</dd></div>
+      <div class="t2"><dt>notice.html · event.html · event-form.html</dt><dd>공지문 · 행사 안내문 · 행사 폼</dd></div>
+      <div class="t2"><dt>media</dt><dd>사진과 영상</dd></div>
+    </dl>
+  </section>
+
+  <!-- STEP 1 -->
+  <section class="section" id="dashboard">
+    <div class="part"><b>STEP 1</b><span>대시보드 · 업무 웹앱</span></div>
+    <h2>엑셀 파일로<br>대시보드와 웹앱을 만듭니다</h2>
+    <figure class="fig">
+      <img width="1800" height="1005" src="바이브코딩_자료/장표/심화_단계.webp" alt="읽기, 보기, 연결, 규칙, 확장으로 올라가는 다섯 계단. 앞의 셋은 품질검사 대시보드, 뒤의 둘은 영업관리 웹앱">
+    </figure>
+
+    <!-- 실습 1 -->
+    <div class="case" id="q-case">
+      <div class="case__head"><b>실습 1</b><h3>품질검사 대시보드</h3></div>
+      <dl>
+        <div><dt>상황</dt><dd>출하검사 기록 8,000건. “지난주 B라인은 왜 이래?”를 물을 때마다 엑셀을 다시 집계합니다.</dd></div>
+        <div><dt>의미</dt><dd>되풀이하던 집계가 화면 하나로 바뀝니다.</dd></div>
+        <div><dt>이해할 것</dt><dd><ul><li>Agent(여기서는 Codex)는 내 폴더의 파일을 <b>직접 읽는다</b></li><li>알아낸 것과 만든 것을 <b>파일로 남긴다</b></li><li>만든 파일을 <b>이어서 고친다</b></li></ul></dd></div>
+      </dl>
+    </div>
+    <figure class="fig">
+      <img width="1800" height="1005" src="바이브코딩_자료/장표/품질_핵심.webp" alt="8,000줄 엑셀을 물을 때마다 다시 집계하던 일이, 라인과 기간을 고르면 바로 답이 나오는 대시보드로 바뀌는 그림">
+    </figure>
+
+    <h3 class="sub" id="q-read"><span>1-1</span>엑셀부터 읽히기<em class="lv lv--1">읽기</em></h3>
+    <div class="dl-card">
+      <div>
+        <span>실습 자료 · XLSX</span>
+        <strong>품질검사_데이터.xlsx</strong>
+        <p>연습용으로 만든 태양광 부품 출하검사 8,000건<br>검사일시 · 라인 · 자재명 · 검사자 · 판정 · 불량유형</p>
+      </div>
+      <div class="dl-card__btns"><a class="dl-btn" href="바이브코딩_자료/실습자료/품질검사_데이터.xlsx" download>엑셀 받기</a></div>
+    </div>
+    <div class="steps">
+      <div class="step">받은 엑셀을 열어 <code>라인</code>, <code>판정</code>, <code>불량유형</code> 열을 찾아봅니다.</div>
+      <div class="step">엑셀 창을 닫고 파일을 <code>품질대시보드</code> 폴더에 넣습니다.</div>
+      <div class="step">Codex 왼쪽 목록에서 <code>품질대시보드</code> 옆 <strong>새 채팅</strong>을 누르고 PROMPT 1을 보냅니다.</div>
+    </div>
+    <div class="prompt" id="prompt-1">
+      <div class="prompt__head"><span>PROMPT 1</span><b class="to">Codex</b></div>
+<pre><b class="h"># 과업</b>
+출하검사에서 불합격이 늘어난 라인과 주요 불량유형을 찾으려고 해.
+대시보드를 만들기 전에 품질검사_데이터.xlsx부터 파악해줘.
+
+- 어떤 기록인지, 한 행이 무엇을 뜻하는지 쉽게 설명해줘.
+- 라인별 현황, 주간 변화, 불량유형을 보려면 어떤 항목을 써야 하는지 골라줘.
+- 날짜나 빈칸처럼 집계할 때 조심할 점을 찾아줘.
+
+정리한 내용은 데이터설명.md로 저장하고, 대시보드는 아직 만들지 마.</pre>
+    </div>
+    <div class="wait"><b>만들어지는 동안</b><p>대화창에 지나가는 작업 기록에서 Agent가 엑셀을 여는 줄을 찾아봅니다.</p></div>
+    <div class="docfile">
+      <b>데이터설명.md · 실제 결과의 일부</b>
+      <div>
+        <p><strong>한 행</strong> 검사 1건</p>
+        <p><strong>불합격률</strong> 불합격 건수 ÷ 전체 검사 건수</p>
+        <p><strong>조심할 점</strong> 불합격인데 불량유형이 빈 것이 5건 있다 · 8월 31일에 시작하는 주는 하루치만 있다</p>
+        <p><strong>달라진 것</strong> B라인 불합격이 한 주 사이 6건에서 <mark>27건</mark>으로 늘었고, 그중 25건이 <mark>출력미달</mark>이다</p>
+      </div>
+    </div>
+
+    <h3 class="sub" id="q-dash"><span>1-2</span>대시보드 만들기<em class="lv lv--2">보기</em></h3>
+    <p class="do">같은 채팅에 이어서 보냅니다.</p>
+    <div class="prompt" id="prompt-2">
+      <div class="prompt__head"><span>PROMPT 2</span><b class="to">Codex</b></div>
+<pre><b class="h"># 과업</b>
+어느 라인의 어떤 불량부터 살펴볼지 바로 알 수 있는 대시보드가 필요해.
+데이터설명.md를 참고해서 품질검사_데이터.xlsx로 만들어줘.
+
+<b class="h">## 화면</b>
+- 라인, 자재명, 시작일, 종료일을 고르면 숫자와 차트가 함께 바뀌게 해줘.
+- 맨 위에 검사 건수, 불합격 건수, 불합격률, 불합격률이 가장 높은 라인을 크게 보여줘.
+- 차트는 라인별 불합격률, 불량유형 TOP5, 라인별 주간 불합격률 추이로 해줘.
+- 검사자별 현황은 표로 보여줘.
+
+<b class="h">## 집계 기준</b>
+- 불합격률은 검사 건수에서 불합격이 차지하는 비율이고, 소수 첫째 자리까지 보여줘.
+- 불량유형이 빈 불합격은 '미기재'로 묶어줘.
+- 한 주는 월요일부터 일요일까지로 해줘.
+
+<b class="h">## 사용 방식</b>
+- 품질대시보드.html 파일 하나로 만들고, 화면에서 엑셀을 골라 불러오게 해줘.
+- 인터넷 연결 없이 열리고, 자료가 밖으로 나가지 않게 해줘.
+- 흰 배경에 주황색을 포인트로 써줘.</pre>
+    </div>
+    <div class="wait"><b>만들어지는 동안</b><p><code>데이터설명.md</code>를 <strong>오른쪽 클릭 → 메모장에서 편집</strong>으로 열어 조심할 점을 읽습니다. GitHub 계정이 없으면 <a href="https://github.com/signup" target="_blank" rel="noopener">지금 가입합니다</a>.</p></div>
+    <figure class="fig fig--shot">
+      <div class="fig__in"><img width="1600" height="1193" src="바이브코딩_자료/화면/품질대시보드.webp" alt="품질검사 대시보드. 검사 8,000건, 불합격 354건, 불합격률 4.4퍼센트, 불합격률이 가장 높은 라인 B와 차트 세 개"></div>
+      <figcaption>PROMPT 2의 실제 결과. 색과 배치는 사람마다 다르게 나옵니다.</figcaption>
+    </figure>
+    <div class="steps">
+      <div class="step"><code>품질대시보드.html</code>을 <strong>오른쪽 클릭 → 연결 프로그램 → Chrome</strong>으로 열고, 화면에서 엑셀을 고릅니다.<br>맥은 <strong>다음으로 열기 → Chrome</strong>입니다.</div>
+      <div class="step">주간 추이에서 갑자기 뛴 라인과 주를 찾아 고르고, 가장 많은 불량유형을 봅니다.</div>
+      <div class="step">아래 표대로 골라 숫자를 맞춰 봅니다.</div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl tbl--num">
+        <thead><tr><th>고른 것</th><th>검사</th><th>불합격</th><th>불합격률</th></tr></thead>
+        <tbody>
+          <tr><th>전체</th><td>8,000건</td><td>354건</td><td>4.4%</td></tr>
+          <tr><th>B라인</th><td>2,101건</td><td>111건</td><td>5.3%</td></tr>
+          <tr class="hl"><th>B라인 · 8월 24일 ~ 30일</th><td>154건</td><td>27건</td><td>17.5%</td></tr>
+          <tr><th>B라인 · PV-550B · 8월 24일 ~ 30일</th><td>65건</td><td>10건</td><td>15.4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ex"><b>찾은 답</b>B라인 · 8월 24일 ~ 30일 · 출력미달 25건</p>
+    <div class="rescue"><strong>숫자가 다를 때</strong><code class="send">엑셀을 다시 계산해서 품질대시보드.html의 숫자가 왜 다른지 찾아 고쳐줘.
+전체는 검사 8,000건, 불합격 354건, 불합격률 4.4%여야 해.</code></div>
+
+    <h3 class="sub" id="q-live"><span>1-3</span>엑셀을 저장하면 화면도 바뀌게 하기<em class="lv lv--3">연결</em></h3>
+    <p class="do">같은 채팅에 이어서 보냅니다.</p>
+    <p class="ex"><b>1-2가 안 끝났으면</b>작업을 멈추고 <a href="바이브코딩_자료/이어하기/1-2/품질대시보드.html" download>품질대시보드.html</a>을 받아 폴더에 넣은 뒤, 같은 프로젝트의 새 채팅에 보냅니다.</p>
+    <div class="prompt" id="prompt-3">
+      <div class="prompt__head"><span>PROMPT 3</span><b class="to">Codex</b></div>
+<pre><b class="h"># 과업</b>
+검사 결과는 계속 엑셀에 입력할 거야.
+엑셀을 저장하면 품질대시보드.html의 화면도 따라 바뀌게 해줘.
+
+- 크롬에서 엑셀을 한 번 고르면 3초마다 바뀌었는지 확인해줘.
+- 바뀌면 숫자와 차트를 새로 고치고, 내가 고른 라인과 기간은 그대로 둬.
+- 연결한 파일 이름과 마지막 갱신 시각을 보여줘.
+- 엑셀이 저장 중이라 읽히지 않으면 다음 번에 다시 해줘.
+- 나머지 화면과 집계 기준은 그대로 둬.</pre>
+    </div>
+    <div class="wait"><b>만들어지는 동안</b><p><code>품질대시보드</code> 폴더의 엑셀을 엽니다. 위에 노란 줄이 나오면 <strong>편집 사용</strong>을 누르고, <code>N2</code> 칸을 찾아 둡니다. 첫 번째 검사의 판정입니다.</p></div>
+    <div class="steps">
+      <div class="step">크롬에서 <code>품질대시보드.html</code>을 새로고침하고 엑셀을 다시 고릅니다.</div>
+      <div class="step">불합격이 354건인지 봅니다.</div>
+      <div class="step">엑셀에서 <code>N2</code> 칸의 ‘합격’을 ‘불합격’으로 바꾸고 저장합니다. 화면이 <strong>355건</strong>으로 바뀌는지 봅니다.</div>
+      <div class="step">엑셀에서 <strong>Ctrl + Z</strong>로 되돌리고 다시 저장합니다.</div>
+    </div>
+    <p class="ex"><b>엑셀이 없으면</b>3번 대신 Codex에 보냅니다.<span class="say">품질검사_데이터.xlsx에서 N2 칸의 합격을 불합격으로 바꿔서 저장해줘.</span></p>
+    <div class="pair">
+      <figure class="fig">
+        <span class="fig__tag">엑셀을 고치기 전</span>
+        <img width="1200" height="431" src="바이브코딩_자료/화면/자동갱신_전.webp" alt="불합격 354건이 보이는 대시보드 윗부분">
+      </figure>
+      <figure class="fig fig--after">
+        <span class="fig__tag">엑셀을 저장한 뒤</span>
+        <img width="1200" height="431" src="바이브코딩_자료/화면/자동갱신_후.webp" alt="불합격이 355건으로 바뀌고 마지막 갱신 시각이 새로 찍힌 대시보드 윗부분">
+      </figure>
+    </div>
+    <div class="rescue"><strong>화면이 바뀌지 않을 때</strong>
+      <p>① 크롬으로 열었는지 ② <code>품질대시보드</code> 폴더 안의 엑셀을 골랐는지 ③ 그 파일을 저장했는지 봅니다.</p></div>
+
+    <!-- 실습 2 -->
+    <div class="case" id="b-case">
+      <div class="case__head"><b>실습 2</b><h3>영업관리 웹앱</h3></div>
+      <dl>
+        <div><dt>상황</dt><dd>견적은 엑셀 양식에 쓰고, 납기는 달력으로 세고, 실적은 또 다른 엑셀에서 더합니다.</dd></div>
+        <div><dt>의미</dt><dd>머릿속에 있던 우리 팀 기준이 매일 쓰는 업무 도구가 됩니다.</dd></div>
+        <div><dt>이해할 것</dt><dd><ul><li>엑셀에 없는 우리 팀 기준은 <b>내가 말로 알려 준다</b></li><li>쓰던 기능은 두고 <b>하나씩 더한다</b></li><li>기준 한 줄이 <b>결과를 바꾼다</b></li></ul></dd></div>
+      </dl>
+    </div>
+    <figure class="fig">
+      <img width="1800" height="1005" src="바이브코딩_자료/장표/영업_핵심.webp" alt="견적, 납기, 목표매출 엑셀에 100개부터는 8퍼센트 할인이라는 우리 팀 기준을 더해 탭이 세 개인 업무 도구를 만드는 그림">
+    </figure>
+
+    <h3 class="sub" id="b-quote"><span>1-4</span>견적서 만들기<em class="lv lv--4">규칙</em></h3>
+    <div class="dl-card">
+      <div>
+        <span>실습 자료 · XLSX</span>
+        <strong>견적_실습자료.xlsx</strong>
+        <p>연습용으로 만든 가상 회사의 견적서 양식 · 제품단가표 · 담당자 · 견적이력</p>
+      </div>
+      <div class="dl-card__btns"><a class="dl-btn" href="바이브코딩_자료/실습자료/견적_실습자료.xlsx" download>엑셀 받기</a></div>
+    </div>
+    <div class="steps">
+      <div class="step">받은 파일을 <code>영업관리</code> 폴더에 넣습니다.</div>
+      <div class="step">Codex에서 <strong>새 프로젝트 → 기존 폴더 사용</strong>으로 <code>영업관리</code>를 열고 PROMPT 4를 보냅니다.</div>
+    </div>
+    <div class="prompt" id="prompt-4">
+      <div class="prompt__head"><span>PROMPT 4</span><b class="to">Codex</b></div>
+<pre><b class="h"># 과업</b>
+거래처가 품목과 수량을 알려 주면 견적서를 써서 PDF로 보내야 해.
+견적_실습자료.xlsx로 견적서 쓰는 웹앱을 만들어줘.
+
+<b class="h">## 우리 팀의 견적 기준</b>
+- 할인은 품목마다 수량으로 정해. 10개부터 3%, 50개부터 5%, 100개부터 8%야.
+- 부가세는 할인한 금액을 모두 더해서 10%로 계산하고, 원 미만은 반올림해.
+- 최소수량보다 적으면 알려만 주고 계산은 그대로 해줘.
+- 견적번호는 견적이력의 가장 큰 번호 다음부터 붙여줘.
+
+<b class="h">## 화면</b>
+- 거래처와 담당자를 고르고, 품목과 수량을 여러 줄 넣게 해줘.
+- 엑셀의 견적서 양식대로 보여 주고, A4 한 장으로 인쇄하거나 PDF로 저장하게 해줘.
+- 납기 탭과 목표매출 탭을 나중에 더할 거니까 견적서를 첫 번째 탭으로 둬.
+
+<b class="h">## 사용 방식</b>
+- 영업관리.html 파일 하나로 만들고, 엑셀 자료를 안에 담아 열면 바로 쓰게 해줘.
+- 인터넷 연결 없이 열리고, 자료가 밖으로 나가지 않게 해줘.
+- 흰 배경에 주황색을 포인트로 써줘.</pre>
+    </div>
+    <div class="wait"><b>만들어지는 동안</b><p><code>견적_실습자료.xlsx</code>의 <strong>제품단가표</strong> 시트를 열어 봅니다. 단가만 있고 할인 기준은 없습니다.</p></div>
+    <figure class="fig fig--shot">
+      <div class="fig__in"><img width="1600" height="1111" src="바이브코딩_자료/화면/영업관리_견적서.webp" alt="거래처와 품목을 넣는 입력란 옆에 견적서가 보이는 화면. 총액 39,622,000원"></div>
+      <figcaption>PROMPT 4의 실제 결과</figcaption>
+    </figure>
+    <div class="steps">
+      <div class="step"><code>영업관리.html</code>을 크롬으로 열고 아래 표대로 넣어 봅니다.</div>
+      <div class="step">엑셀의 <strong>견적서</strong> 시트와 칸이 같은지 봅니다.</div>
+      <div class="step">인쇄 단추를 눌러 A4 한 장인지 봅니다.</div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>넣는 것</th><th>나와야 하는 값</th></tr></thead>
+        <tbody>
+          <tr><th>PV-450M 99개</th><td>5% 할인, 공급가 22,101,750원</td></tr>
+          <tr><th>PV-450M 100개</th><td>8% 할인, 공급가 21,620,000원</td></tr>
+          <tr class="hl"><th>PV-450M 100개 + IV-30K 3개</th><td>공급가 36,020,000원 · 부가세 3,602,000원 · 총액 <strong>39,622,000원</strong></td></tr>
+          <tr><th>새 견적번호</th><td>Q2026-0221</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub" id="b-due"><span>1-5</span>납기 탭 더하기<em class="lv lv--5">확장</em></h3>
+    <div class="dl-card">
+      <div>
+        <span>실습 자료 · XLSX</span>
+        <strong>납기_실습자료.xlsx</strong>
+        <p>연습용으로 만든 수주 90건 · 자재별 리드타임(수주부터 납품까지 걸리는 날) · 공휴일</p>
+      </div>
+      <div class="dl-card__btns"><a class="dl-btn" href="바이브코딩_자료/실습자료/납기_실습자료.xlsx" download>엑셀 받기</a></div>
+    </div>
+    <p class="do">받은 파일을 <code>영업관리</code> 폴더에 넣고, 같은 채팅에 이어서 보냅니다.</p>
+    <p class="ex"><b>1-4가 안 끝났으면</b>작업을 멈추고 <a href="바이브코딩_자료/이어하기/1-4/영업관리.html" download>영업관리.html</a>을 받아 폴더에 넣은 뒤, 같은 프로젝트의 새 채팅에 보냅니다.</p>
+    <div class="prompt" id="prompt-5">
+      <div class="prompt__head"><span>PROMPT 5</span><b class="to">Codex</b></div>
+<pre><b class="h"># 과업</b>
+거래처에 예상 납기일을 알려 주고, 급한 주문부터 챙기고 싶어.
+납기_실습자료.xlsx를 읽고 영업관리.html에 납기 탭을 더해줘.
+
+<b class="h">## 우리 팀의 납기 기준</b>
+- 수주일 다음 날부터 표준리드타임일만큼 세어줘.
+- 태양광모듈, 인버터, ESS는 주말과 공휴일을 빼고, 전력기기는 넣고 세어줘.
+- 긴급 주문은 태양광모듈 3일, 인버터 2일, ESS 5일, 전력기기 2일을 줄여줘.
+- 납기일이 지났거나 진행상태가 지연이면 '지연', 기준일부터 3일 뒤까지면 '임박'이야. 납품완료는 빼줘.
+
+<b class="h">## 화면</b>
+- 자재와 수주일, 긴급 여부를 넣으면 예상 납기일을 보여줘.
+- 지연과 임박이 몇 건인지 크게 보여 주고, 그 주문을 목록 맨 위에 모아줘.
+- 기준일은 오늘로 두고, 내가 바꿀 수 있게 해줘.
+- 견적서 탭은 그대로 둬.</pre>
+    </div>
+    <div class="wait"><b>만들어지는 동안</b><p><a href="#b-goal">1-6</a>의 1번과 2번을 미리 하고, PROMPT 6의 빈칸 두 줄을 메모장에 적어 둡니다.</p></div>
+    <figure class="fig fig--shot">
+      <div class="fig__in"><img width="1600" height="956" src="바이브코딩_자료/화면/영업관리_납기.webp" alt="예상 납기일 계산과 지연 4건, 임박 5건이 보이는 납기 탭 화면"></div>
+      <figcaption>PROMPT 5의 실제 결과</figcaption>
+    </figure>
+    <div class="steps">
+      <div class="step"><code>영업관리.html</code>을 새로고침하고 <strong>납기</strong> 탭을 누릅니다.</div>
+      <div class="step">기준일을 <code>2026-09-16</code>으로 바꿔 <strong>지연 4건, 임박 5건</strong>인지 봅니다.</div>
+      <div class="step">수주일에 <code>2026-09-09</code>를 넣고 아래 표와 맞춰 봅니다.</div>
+      <div class="step"><strong>견적서</strong> 탭을 눌러 그대로인지 봅니다.</div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl tbl--num">
+        <thead><tr><th>자재</th><th>일반</th><th>긴급</th></tr></thead>
+        <tbody>
+          <tr><th>PV-450M</th><td>10월 1일</td><td>9월 28일</td></tr>
+          <tr><th>IV-30K</th><td>9월 23일</td><td>9월 21일</td></tr>
+          <tr><th>PM-MON</th><td>9월 16일</td><td>9월 14일</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub" id="b-goal"><span>1-6</span>목표매출 탭 더하기<em class="lv lv--5">확장</em></h3>
+    <div class="dl-card">
+      <div>
+        <span>실습 자료 · XLSX</span>
+        <strong>목표매출_실습자료.xlsx</strong>
+        <p>연습용으로 만든 팀원 6명의 월 목표 · 견적 220건</p>
+      </div>
+      <div class="dl-card__btns"><a class="dl-btn" href="바이브코딩_자료/실습자료/목표매출_실습자료.xlsx" download>엑셀 받기</a></div>
+    </div>
+    <div class="steps">
+      <div class="step">받은 파일의 <strong>견적실적</strong> 시트에서 <code>상태</code>, <code>견적일</code>, <code>수주일</code> 열을 봅니다.</div>
+      <div class="step">엑셀 창을 닫고 파일을 <code>영업관리</code> 폴더에 넣습니다.</div>
+      <div class="step">빈칸 두 줄을 우리 팀 기준으로 채워, 같은 채팅에 이어서 보냅니다.</div>
+    </div>
+    <p class="ex"><b>1-5가 안 끝났으면</b>작업을 멈추고 <a href="바이브코딩_자료/이어하기/1-5/영업관리.html" download>영업관리.html</a>을 받아 폴더에 넣은 뒤, 같은 프로젝트의 새 채팅에 보냅니다.</p>
+    <div class="prompt" id="prompt-6">
+      <div class="prompt__head"><span>PROMPT 6</span><b class="to">Codex</b></div>
+<pre><b class="h"># 과업</b>
+이번 달 목표를 얼마나 채웠는지 팀원별로 보고 싶어.
+목표매출_실습자료.xlsx를 읽고 영업관리.html에 목표매출 탭을 더해줘.
+
+<b class="h">## 우리 팀의 실적 기준</b>
+- <span class="blank">[어떤 견적을 실적으로 볼지]</span>
+- <span class="blank">[어느 달의 실적으로 넣을지]</span>
+
+<b class="h">## 화면</b>
+- 월을 고르면 팀원별 목표, 수주 금액, 달성률을 막대와 함께 보여줘.
+- 맨 위에 팀 전체의 목표, 수주 금액, 달성률을 크게 보여줘.
+- 처음에는 실적이 있는 가장 최근 달을 보여줘.
+- 견적서 탭과 납기 탭은 그대로 둬.</pre>
+    </div>
+    <p class="ex"><b>빈칸 예</b>상태가 수주인 견적만 실적으로 봐줘 / 견적일이 아니라 수주일이 있는 달에 넣어줘</p>
+    <figure class="fig fig--shot">
+      <div class="fig__in"><img width="1600" height="956" src="바이브코딩_자료/화면/영업관리_목표매출.webp" alt="9월 팀 목표 3억 2천만 원, 수주 2억 2,541만 6,400원, 달성률 70.4퍼센트와 팀원별 막대가 보이는 목표매출 탭 화면"></div>
+      <figcaption>PROMPT 6의 실제 결과</figcaption>
+    </figure>
+    <div class="steps">
+      <div class="step"><code>영업관리.html</code>을 새로고침하고 <strong>목표매출</strong> 탭에서 <strong>9월</strong>을 고릅니다.</div>
+      <div class="step">아래 표에서 내 기준의 칸을 찾아 맞춰 봅니다.</div>
+      <div class="step">기준을 다른 칸으로 바꿔 보내고, 달성률이 표대로 바뀌는지 봅니다.<span class="say">수주일 말고 견적일이 있는 달에 넣어줘.</span></div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl tbl--num">
+        <thead><tr><th>9월 달성률</th><th>수주일이 있는 달</th><th>견적일이 있는 달</th></tr></thead>
+        <tbody>
+          <tr><th>수주된 것만</th><td class="hl"><strong>70.4%</strong><br>225,416,400원</td><td><strong>32.0%</strong><br>102,386,400원</td></tr>
+          <tr><th>실주만 뺀 견적</th><td><strong>70.4%</strong><br>225,416,400원</td><td><strong>72.9%</strong><br>233,265,800원</td></tr>
+          <tr><th>보낸 견적 모두</th><td><strong>70.4%</strong><br>225,416,400원</td><td><strong>93.1%</strong><br>297,803,300원</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub" id="d-sum"><span>1-7</span>Agent가 한 일</h3>
+    <div class="tbl-wrap">
+      <table class="tbl tbl--stack">
+        <thead><tr><th>단계</th><th>내가 준 것</th><th>Agent가 한 일</th></tr></thead>
+        <tbody>
+          <tr><th>1 읽기</th><td data-h="내가 준 것">엑셀 파일</td><td data-h="한 일">8,000줄을 읽고 조심할 점까지 설명 파일로 남김</td></tr>
+          <tr><th>2 보기</th><td data-h="내가 준 것">보고 싶은 화면</td><td data-h="한 일">설치 없이 열리는 파일 하나로 만듦</td></tr>
+          <tr><th>3 연결</th><td data-h="내가 준 것">바라는 동작 한 가지</td><td data-h="한 일">만든 화면을 두고 엑셀과 이음</td></tr>
+          <tr><th>4 규칙</th><td data-h="내가 준 것">엑셀에 없는 우리 팀 기준</td><td data-h="한 일">그 기준대로 계산해 견적서를 채움</td></tr>
+          <tr><th>5 확장</th><td data-h="내가 준 것">새 엑셀과 새 기준</td><td data-h="한 일">쓰던 탭을 두고 기능을 더함</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="success">
+      <h3>STEP 1 확인</h3>
+      <div class="checklist">
+        <label><input type="checkbox" data-check>대시보드에서 엑셀을 고르면 숫자와 차트가 나온다.</label>
+        <label><input type="checkbox" data-check>엑셀을 저장하면 불합격 건수가 따라 바뀐다.</label>
+        <label><input type="checkbox" data-check>견적서 총액이 39,622,000원이고 A4 한 장으로 인쇄된다.</label>
+        <label><input type="checkbox" data-check>납기와 목표매출을 더한 뒤에도 견적서가 그대로 열린다.</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="section" id="skill">
+    <div class="part"><b>STEP 2</b><span>스킬 · 랜딩페이지</span></div>
+    <h2>레퍼런스를 스킬로 만들고<br>내 랜딩페이지에 씁니다</h2>
+
+    <h3 class="sub" id="s-topic"><span>2-1</span>주제와 목적 정하기</h3>
+    <p class="do">하나를 골라 메모장에 내 것으로 바꿔 적습니다.</p>
+    <div class="topics">
+      <article class="topic">
+        <h4>클래스 모집</h4>
+        <dl>
+          <dt>주제</dt><dd>주말 목공 클래스 토요목공</dd>
+          <dt>볼 사람</dt><dd>손으로 만드는 취미를 찾는 직장인</dd>
+          <dt>목적</dt><dd>클래스 신청하기</dd>
+          <dt>고를 것 세 가지</dt><dd>원목 도마, 우드 스툴, 숟가락 깎기</dd>
+          <dt>포인트 색</dt><dd>붉은 주황</dd>
+        </dl>
+      </article>
+      <article class="topic">
+        <h4>내 가게 알리기</h4>
+        <dl>
+          <dt>주제</dt><dd>동네 빵집 아침반죽</dd>
+          <dt>볼 사람</dt><dd>출근길에 빵을 사는 동네 사람</dd>
+          <dt>목적</dt><dd>아침 빵 예약하기</dd>
+          <dt>고를 것 세 가지</dt><dd>식빵, 바게트, 스콘</dd>
+          <dt>포인트 색</dt><dd>버터 노랑</dd>
+        </dl>
+      </article>
+      <article class="topic">
+        <h4>나를 소개하기</h4>
+        <dl>
+          <dt>주제</dt><dd>행사 사진을 찍는 프리랜서</dd>
+          <dt>볼 사람</dt><dd>사진가를 찾는 행사 담당자</dd>
+          <dt>목적</dt><dd>촬영 문의하기</dd>
+          <dt>고를 것 세 가지</dt><dd>기업 행사, 결혼식, 돌잔치</dd>
+          <dt>포인트 색</dt><dd>짙은 파랑</dd>
+        </dl>
+      </article>
+    </div>
+
+    <h3 class="sub" id="s-plan"><span>2-2</span>레퍼런스 찾아 기획하기</h3>
+    <p class="do">Codex에서 <strong>새 프로젝트 → 기존 폴더 사용</strong>으로 <code>my-class</code>를 열고 보냅니다.</p>
+    <div class="prompt" id="prompt-7">
+      <div class="prompt__head"><span>PROMPT 7</span><b class="to">Codex</b></div>
+<pre>개인 랜딩페이지를 기획해줘.
+
+주제: <span class="blank">[무엇을 알리는 페이지인지]</span>
+볼 사람: <span class="blank">[누가 보는지]</span>
+목적: <span class="blank">[다 보고 나서 무엇을 하길 바라는지]</span>
+고를 것: <span class="blank">[고를 것 세 가지]</span>
+
+비슷한 페이지 5개를 웹에서 찾아 무엇을 어떤 순서로 보여 주는지 비교하고,
+내 페이지에 넣을 구성과 첫 화면 문구를 기획.md로 정리해줘.
+내가 말하지 않은 가격, 경력, 후기는 만들지 말고 [확인 필요]로 남겨줘.</pre>
+    </div>
+    <div class="steps">
+      <div class="step"><code>기획.md</code>를 <strong>오른쪽 클릭 → 메모장에서 편집</strong>으로 열어 첫 화면 문구와 순서를 읽습니다.</div>
+      <div class="step"><code>[확인 필요]</code>에 들어갈 내 정보를 같은 채팅에 보냅니다.<span class="say">원목 도마는 3시간, 65,000원이야. 나머지 [확인 필요]는 지워줘.</span></div>
+    </div>
+    <div class="docfile">
+      <b>기획.md · 실제 결과의 일부</b>
+      <div>
+        <p><strong>첫 화면</strong> 이번 주말, 내 손으로 나무를 다듬는 시간 · 버튼 「클래스 신청하기」</p>
+        <p><strong>순서</strong> 첫 화면 → 세 가지 클래스 → 참여 안내 → 클래스 신청</p>
+        <p><strong>원목 도마</strong> 소요 시간 <em>[확인 필요]</em> · 가격 <em>[확인 필요]</em> <i>→</i> 소요 시간 <mark>3시간</mark> · 가격 <mark>65,000원</mark></p>
+      </div>
+    </div>
+
+    <h3 class="sub" id="s-what"><span>2-3</span>스킬이란</h3>
+    <figure class="fig">
+      <img width="1800" height="1005" src="바이브코딩_자료/장표/스킬.webp" alt="레퍼런스 하나로 스킬 하나를 만들고, 그 스킬로 랜딩페이지와 대시보드와 공지문을 같은 디자인으로 만드는 그림">
+    </figure>
+    <div class="tbl-wrap">
+      <table class="tbl tbl--vs tbl--wide">
+        <thead><tr><th></th><th>프롬프트</th><th>스킬</th></tr></thead>
+        <tbody>
+          <tr><th>무엇</th><td>이번 한 번 하는 부탁</td><td>이름을 붙여 저장한 작업 설명서</td></tr>
+          <tr><th>어디에</th><td>채팅 안</td><td>폴더 안의 <code>SKILL.md</code> 파일</td></tr>
+          <tr><th>다시 쓸 때</th><td>처음부터 다시 적기</td><td><code>$이름</code>으로 부르기</td></tr>
+          <tr><th>고칠 때</th><td>매번 다시 말하기</td><td>파일을 한 번 고치면 다음부터 적용</td></tr>
+          <tr><th>처음부터 있는 것</th><td>없음</td><td><code>$skill-creator</code> 스킬 만들기<br><code>$imagegen</code> 사진 만들기</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub" id="s-make"><span>2-4</span>레퍼런스로 스킬 만들기</h3>
+    <div class="dl-card">
+      <div>
+        <span>샘플 레퍼런스 · HTML</span>
+        <strong>디자인_레퍼런스.html</strong>
+        <p>연습용으로 만든 가상의 카약 클래스 페이지</p>
+      </div>
+      <div class="dl-card__btns">
+        <a class="dl-btn" href="바이브코딩_자료/실습자료/디자인_레퍼런스.html" download>레퍼런스 받기</a>
+        <a class="dl-btn dl-btn--line" href="바이브코딩_자료/실습자료/디자인_레퍼런스.html" target="_blank" rel="noopener">화면 보기</a>
+      </div>
+    </div>
+    <figure class="fig fig--shot">
+      <div class="fig__in"><img width="1600" height="1000" src="바이브코딩_자료/화면/레퍼런스.webp" alt="짙은 청록 바탕에 굵은 제목과 알약 모양 버튼이 있는 카약 클래스 샘플 페이지"></div>
+    </figure>
+    <div class="steps">
+      <div class="step">받은 파일을 <code>my-class</code> 폴더에 넣습니다.</div>
+      <div class="step">PROMPT 8을 보냅니다. 저장해도 되는지 물으면 <strong>허용</strong>을 누릅니다.</div>
+    </div>
+    <div class="prompt" id="prompt-8">
+      <div class="prompt__head"><span>PROMPT 8</span><b class="to">Codex</b></div>
+<pre><b class="call">$skill-creator</b> 디자인_레퍼런스.html을 분석해서 내 디자인 스킬을 만들어줘.
+
+- 이름은 my-design, 저장 위치는 이 폴더의 .agents/skills로 해줘.
+- 색, 글자, 여백, 버튼, 카드, 첫 화면 구성을 규칙으로 정리해줘.
+- 포인트 색은 이 색으로 바꿔줘: <span class="blank">[포인트 색]</span>
+- 레퍼런스의 문구, 사진, 브랜드 이름은 넣지 마.</pre>
+    </div>
+    <div class="wait"><b>만들어지는 동안</b><p><strong>화면 보기</strong>로 레퍼런스를 열어 첫 화면 색, 제목 자리, 버튼 모양을 봅니다.</p></div>
+    <div class="rescue"><strong>my-design 폴더가 .agents 밖에 생겼을 때</strong><code class="send">my-design 폴더를 이 폴더의 .agents/skills 안으로 옮겨줘.</code></div>
+
+    <h3 class="sub" id="s-read"><span>2-5</span>스킬 파일 열어 보기</h3>
+    <p class="do"><code class="path">my-class → .agents → skills → my-design</code> 폴더의 <code>SKILL.md</code>를 메모장으로 엽니다.<br>맥은 Finder에서 <strong>Command + Shift + .</strong>(마침표)를 누르면 <code>.agents</code>가 보입니다.</p>
+    <div class="readfile">
+      <div class="readfile__code">
+        <b class="name">SKILL.md · 실제 결과의 일부</b>
+<pre>---
+<i>1</i>name: my-design
+<i>2</i>description: 사용자가 $my-design을 호출하거나
+   내 디자인 스타일을 적용해 달라고 할 때 …
+---
+<i>3</i>## 색상
+   첫 화면과 강조 카드 #0B2025
+   포인트 면 #C04C2C
+   ## 버튼
+   알약형, 높이 최소 54px, 굵기 700
+   ## 첫 화면
+   왼쪽 아래에 큰 제목, 짧은 설명,
+   행동 버튼을 순서대로 놓는다</pre>
+      </div>
+      <ol>
+        <li><strong>부르는 이름</strong>채팅에 <code>$my-design</code>이라고 적습니다.</li>
+        <li><strong>언제 쓰는지</strong>이름을 부르지 않아도 이 문장을 보고 꺼내 씁니다.</li>
+        <li><strong>지킬 규칙</strong>레퍼런스에서 가져온 색, 버튼, 첫 화면 배치입니다.</li>
+      </ol>
+    </div>
+
+    <h3 class="sub" id="s-page"><span>2-6</span>스킬로 랜딩페이지 만들기</h3>
+    <p class="do">왼쪽 목록에서 <code>my-class</code> 옆 <strong>새 채팅</strong>을 누르고 보냅니다.</p>
+    <div class="prompt" id="prompt-9">
+      <div class="prompt__head"><span>PROMPT 9</span><b class="to">Codex</b></div>
+<pre><b class="call">$my-design</b> 기획.md대로 랜딩페이지를 만들어줘.
+
+- public 폴더에 index.html로 저장해줘.
+- 첫 화면 배경은 나중에 영상을 넣을 자리로 두고, 지금은 어울리는 색으로 채워줘.
+- 휴대폰에서도 잘 보이게 해줘.</pre>
+    </div>
+    <div class="wait"><b>만들어지는 동안</b><p><code>SKILL.md</code>에서 첫 화면과 버튼 규칙을 읽어 둡니다. 완성된 페이지가 그대로 나왔는지 맞춰 봅니다.</p></div>
+    <div class="pair pair--page">
+      <figure class="fig">
+        <img width="1300" height="3340" src="바이브코딩_자료/화면/랜딩페이지.webp" alt="토요목공 랜딩페이지. 짙은 청록 첫 화면과 세 가지 클래스 카드">
+        <figcaption>PROMPT 9의 실제 결과 · PC</figcaption>
+      </figure>
+      <figure class="fig fig--phone">
+        <img width="560" height="4047" src="바이브코딩_자료/화면/랜딩페이지_폰.webp" alt="같은 랜딩페이지를 휴대폰 폭으로 본 화면">
+        <figcaption>휴대폰</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub" id="s-again"><span>2-7</span>같은 스킬로 대시보드 바꾸기</h3>
+    <p class="do">STEP 1에서 만든 <code>품질대시보드.html</code>을 복사해 <code>my-class</code> 폴더에 넣고, 같은 채팅에 보냅니다.</p>
+    <p class="ex"><b>1-3이 안 끝났으면</b><a href="바이브코딩_자료/이어하기/1-3/품질대시보드.html" download>품질대시보드.html</a>을 받아 넣습니다.</p>
+    <div class="prompt" id="prompt-10">
+      <div class="prompt__head"><span>PROMPT 10</span><b class="to">Codex</b></div>
+<pre><b class="call">$my-design</b> 품질대시보드.html의 디자인을 바꿔줘.
+숫자와 기능은 그대로 둬.</pre>
+    </div>
+    <div class="wait"><b>만들어지는 동안</b><p><code>public/index.html</code>을 더블클릭해 열고, 창을 휴대폰만큼 좁혀 봅니다. 잘린 글자나 버튼은 캡처해 두었다가 “이 부분을 고쳐줘”라고 보냅니다.</p></div>
+    <p class="do"><code>my-class</code> 폴더의 <code>품질대시보드.html</code>을 열고 <code>품질대시보드</code> 폴더의 엑셀을 고릅니다. 색만 바뀌고 불합격은 354건 그대로인지 봅니다.</p>
+    <div class="pair">
+      <figure class="fig">
+        <span class="fig__tag">스킬을 부르기 전</span>
+        <img width="1200" height="800" src="바이브코딩_자료/화면/스킬_전.webp" alt="흰 바탕에 주황색 포인트를 쓴 처음 품질검사 대시보드">
+      </figure>
+      <figure class="fig fig--after">
+        <span class="fig__tag">$my-design을 부른 뒤</span>
+        <img width="1200" height="800" src="바이브코딩_자료/화면/스킬_후.webp" alt="랜딩페이지와 같은 짙은 청록과 붉은 주황으로 바뀐 품질검사 대시보드. 숫자는 그대로">
+      </figure>
+    </div>
+
+    <h3 class="sub" id="s-use"><span>2-8</span>스킬 고치기 · 새로 만들기</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>할 일</th><th>보내는 말</th></tr></thead>
+        <tbody>
+          <tr><th>고치기</th><td>my-design 스킬에서 제목을 한 단계 작게 바꿔줘</td></tr>
+          <tr><th>새로 만들기</th><td>$skill-creator 지난주 주간보고.docx의 구성으로 주간보고 스킬을 만들어줘</td></tr>
+          <tr><th>모든 폴더에서 쓰기</th><td>my-design 스킬을 내 개인 스킬 폴더에도 복사해줘</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="success">
+      <h3>STEP 2 확인</h3>
+      <div class="checklist">
+        <label><input type="checkbox" data-check>기획.md에 [확인 필요]가 남아 있지 않다.</label>
+        <label><input type="checkbox" data-check><span><code class="path">.agents/skills/my-design/SKILL.md</code>가 있다.</span></label>
+        <label><input type="checkbox" data-check>랜딩페이지와 대시보드가 같은 색과 글자를 쓴다.</label>
+        <label><input type="checkbox" data-check>브라우저 창을 좁혀도 글자와 버튼이 잘리지 않는다.</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="section" id="video">
+    <div class="part"><b>STEP 3</b><span>플러그인 · 루프 영상</span></div>
+    <h2>클로드코드가 기획하고<br>코덱스가 루프 영상을 디자인합니다</h2>
+
+    <figure class="fig">
+      <img width="1800" height="1005" src="바이브코딩_자료/장표/루프영상_흐름.webp" alt="기획, 레퍼런스, 컷 디자인, 영상 디자인을 거쳐 첫 화면 루프 영상이 되는 그림. 기획과 레퍼런스는 클로드코드, 컷과 영상은 코덱스가 맡는다">
+    </figure>
+
+    <h3 class="sub" id="v-plugin"><span>3-1</span>클로드코드에 코덱스 붙이기</h3>
+    <div class="tbl-wrap">
+      <table class="tbl tbl--vs tbl--wide">
+        <thead><tr><th></th><th>스킬</th><th>플러그인</th></tr></thead>
+        <tbody>
+          <tr><th>무엇</th><td>작업 설명서 하나</td><td>여러 스킬과 도구를 묶은 설치 꾸러미</td></tr>
+          <tr><th>부르기</th><td><code>$my-design</code></td><td><code>/codex:rescue</code></td></tr>
+          <tr><th>오늘 쓰는 곳</th><td>페이지 디자인</td><td>클로드코드에서 코덱스에 일 맡기기</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="steps">
+      <div class="step">PowerShell을 열고 한 줄씩 보냅니다. 마지막 줄에서 ChatGPT 유료 계정으로 로그인합니다.<span class="say">npm install -g @openai/codex</span><span class="say">claude plugin marketplace add openai/codex-plugin-cc</span><span class="say">claude plugin install codex@openai-codex</span><span class="say">codex login</span></div>
+      <div class="step">클로드코드에서 <code>my-class</code> 폴더를 열고 새 대화를 시작합니다.</div>
+      <div class="step">연결됐는지 확인합니다.<span class="say">/codex:setup</span></div>
+    </div>
+
+    <h3 class="sub" id="v-plan"><span>3-2</span>영상 기획하기</h3>
+    <div class="prompt" id="prompt-11">
+      <div class="prompt__head"><span>PROMPT 11</span><b class="to to--claude">클로드코드</b></div>
+<pre>기획.md와 public/index.html을 보고, 첫 화면 배경에 넣을 10초 루프 영상을 기획해줘.
+컷 이미지 몇 장을 만들고 그 위에 모션그래픽을 얹어 움직이게 할 거야.
+
+video/영상기획.md로 저장하고, 영상은 아직 만들지 마.</pre>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>컷</th><th>보이는 것</th><th>다음 컷으로 넘어가는 모션</th></tr></thead>
+        <tbody>
+          <tr><th>1 나무판</th><td>나무판에 얹은 손</td><td>나뭇결 한 줄이 휘어 도마 윤곽이 됩니다</td></tr>
+          <tr><th>2 도마</th><td>원목 도마</td><td>도마 윤곽이 스툴 좌판이 됩니다</td></tr>
+          <tr><th>3 스툴</th><td>우드 스툴</td><td>좌판 윤곽이 길어져 숟가락이 됩니다</td></tr>
+          <tr><th>4 숟가락</th><td>나무 숟가락과 대팻밥</td><td>윤곽이 풀려 다시 나뭇결 한 줄이 됩니다</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ex"><b>실제 결과</b>영상기획.md의 컷 구성</p>
+
+    <h3 class="sub" id="v-ref"><span>3-3</span>레퍼런스 찾기</h3>
+    <div class="prompt" id="prompt-12">
+      <div class="prompt__head"><span>PROMPT 12</span><b class="to to--claude">클로드코드</b></div>
+<pre>video/영상기획.md에 어울리는 모션그래픽 레퍼런스를 웹에서 다섯 개 찾아줘.
+주소와 빌릴 점을 표로 보여줘.
+
+내가 고르면 빌릴 점을 영상기획.md에 반영해줘.</pre>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl tbl--stack">
+        <thead><tr><th>레퍼런스</th><th>어떤 영상</th><th>빌릴 점</th></tr></thead>
+        <tbody>
+          <tr class="hl"><th>1 <a href="https://www.designboom.com/art/single-line-moving-animation-series-loooop-studio-tribute-wildlife-moving-nature-stephane-leopold-dft-03-23-2025/" target="_blank" rel="noopener">Moving Nature</a></th><td data-h="어떤 영상">선 한 줄이 휘어 동물이 되는 애니메이션</td><td data-h="빌릴 점">선을 끊지 않고 모양만 바꾸기</td></tr>
+          <tr class="hl"><th>2 <a href="https://tympanus.net/Development/SVGDrawingAnimation/index.html" target="_blank" rel="noopener">SVG Drawing</a></th><td data-h="어떤 영상">윤곽이 그려진 자리에 사진이 나타나는 화면</td><td data-h="빌릴 점">선을 먼저, 사진은 그다음</td></tr>
+          <tr><th>3 <a href="https://www.hermanmiller.com/stories/why-magazine/108-years-in-108-seconds/" target="_blank" rel="noopener">Herman Miller</a></th><td data-h="어떤 영상">의자가 한자리에서 차례로 바뀌는 영상</td><td data-h="빌릴 점">위치를 고정하고 물건만 바꾸기</td></tr>
+          <tr><th>4 <a href="https://www.thisiscolossal.com/2017/06/woodswimmer-stop-motion-film/" target="_blank" rel="noopener">WoodSwimmer</a></th><td data-h="어떤 영상">나뭇결이 물처럼 흐르는 영상</td><td data-h="빌릴 점">결이 가운데에서 퍼지는 움직임</td></tr>
+          <tr class="hl"><th>5 <a href="https://maverickframe.com/success-stories/nova-sphere-website-background-film/" target="_blank" rel="noopener">Nova Sphere</a></th><td data-h="어떤 영상">어두운 바탕의 12초 웹사이트 배경 영상</td><td data-h="빌릴 점">빛이 물건을 천천히 훑고 지나가기</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ex"><b>실제 결과</b>PROMPT 12의 답</p>
+    <div class="steps">
+      <div class="step">주소를 열어 움직임을 보고, 번호로 고릅니다.<span class="say">1, 2, 5번으로 할게.</span></div>
+    </div>
+
+    <h3 class="sub" id="v-cut"><span>3-4</span>코덱스로 컷 디자인하기</h3>
+    <div class="prompt" id="prompt-13">
+      <div class="prompt__head"><span>PROMPT 13</span><b class="to to--claude">클로드코드</b></div>
+<pre><b class="call">/codex:rescue</b> video/영상기획.md대로 컷 이미지를 생성해줘.
+모든 컷이 한 영상처럼 이어져 보이게 맞추고, video/cuts 폴더에 저장해줘.</pre>
+    </div>
+    <figure class="fig">
+      <img width="1600" height="908" src="바이브코딩_자료/화면/루프영상_컷.webp" alt="같은 배경과 빛으로 만든 컷 이미지 네 장. 나무판에 얹은 손, 도마, 스툴, 숟가락">
+      <figcaption>PROMPT 13의 실제 결과</figcaption>
+    </figure>
+    <div class="steps">
+      <div class="step">마음에 안 드는 컷은 번호로 말합니다.<span class="say">/codex:rescue 3번 컷만 더 어둡게 다시 만들어줘.</span></div>
+    </div>
+
+    <h3 class="sub" id="v-make"><span>3-5</span>코덱스로 영상 디자인하기</h3>
+    <div class="prompt" id="prompt-14">
+      <div class="prompt__head"><span>PROMPT 14</span><b class="to to--claude">클로드코드</b></div>
+<pre><b class="call">/codex:rescue</b> video/영상기획.md와 video/cuts의 컷으로 10초 루프 영상을 만들어줘.
+Remotion으로 모션그래픽을 얹고, 끝과 처음이 이어지게 해줘.
+
+public/media/hero.mp4로 저장하고 index.html 첫 화면 배경에 넣어줘.</pre>
+    </div>
+    <div class="wait"><b>만들어지는 동안</b><p><a href="#db-sheet">4-2</a>의 1번과 2번을 미리 합니다.</p></div>
+    <figure class="fig">
+      <video width="1280" height="720" src="바이브코딩_자료/영상/loop.mp4" poster="바이브코딩_자료/영상/loop.webp" muted loop playsinline preload="metadata" aria-label="완성된 첫 화면. 주황 선이 도마, 스툴, 숟가락 윤곽으로 바뀌며 컷이 이어지고 왼쪽에 제목과 버튼이 있다"></video>
+      <figcaption>PROMPT 14에 아래 한마디를 더한 실제 결과</figcaption>
+    </figure>
+    <div class="steps">
+      <div class="step">말로 다듬습니다.<span class="say">/codex:rescue 선을 더 굵고 밝게 하고, 컷이 바뀌는 속도를 조금 느리게 해줘.</span></div>
+    </div>
+    <div class="note"><strong>이용 조건</strong> Remotion은 코드로 영상을 만드는 도구입니다. 개인과 3인 이하 회사는 무료, 4인 이상 회사는 <a href="https://www.remotion.dev/docs/license" target="_blank" rel="noopener">유료 라이선스</a>가 필요합니다.</div>
+
+    <h3 class="sub" id="v-skip"><span>3-6</span>막힌 곳이 있을 때</h3>
+    <div class="tbl-wrap">
+      <table class="tbl tbl--stack">
+        <thead><tr><th>막힌 곳</th><th>이렇게 합니다</th></tr></thead>
+        <tbody>
+          <tr><th>클로드코드가 없을 때</th><td>ChatGPT 앱 Codex에서 <code>my-class</code>를 열고 PROMPT 11부터 차례로 보냅니다. <code>/codex:rescue</code>는 지웁니다.</td></tr>
+          <tr><th>코덱스가 영상 파일을 못 만들 때</th><td>클로드코드에 이어서 보냅니다.<span class="say">코덱스가 video 폴더에 만든 작업을 이어받아 public/media/hero.mp4로 뽑아줘.</span></td></tr>
+          <tr><th>영상 없이 넘어갈 때</th><td>컷 한 장을 배경으로 씁니다.<span class="say">video/cuts의 첫 번째 컷을 index.html 첫 화면 배경에 넣어줘.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="success">
+      <h3>STEP 3 확인</h3>
+      <div class="checklist">
+        <label><input type="checkbox" data-check>첫 화면을 열면 영상이 저절로 재생되고 되풀이된다.</label>
+        <label><input type="checkbox" data-check>끝에서 처음으로 넘어갈 때 튀지 않는다.</label>
+        <label><input type="checkbox" data-check>왼쪽 제목이 영상 위에서 잘 읽힌다.</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="section" id="db">
+    <div class="part"><b>STEP 4</b><span>신청 DB</span></div>
+    <h2>신청 폼을<br>구글 시트에 연결합니다</h2>
+
+    <h3 class="sub" id="db-form"><span>4-1</span>신청 폼과 저장 코드 만들기</h3>
+    <figure class="fig">
+      <img width="1800" height="1005" src="바이브코딩_자료/장표/신청_시트.webp" alt="신청 폼에서 보낸 내용이 앱스 스크립트를 거쳐 구글 시트에 한 줄로 쌓이는 그림">
+    </figure>
+    <div class="prompt" id="prompt-15">
+      <div class="prompt__head"><span>PROMPT 15</span><b class="to">Codex</b></div>
+<pre>index.html 맨 아래에 신청 폼을 두고, 신청이 내 구글 시트에 쌓이게 준비해줘.
+
+- 받을 것: 이름, 연락처, 이메일, 선택(<span class="blank">[고를 것 세 가지]</span> 중 하나), 개인정보 수집 동의
+- 시트에 남길 것: 접수시각, 폼 이름, 이름, 연락처, 이메일, 선택
+- 시트에 붙여 넣을 코드는 Code.gs로 만들고, setup을 실행하면 신청 탭이 생기게 해줘.
+- 행사 폼도 같은 코드를 쓸 거니까, 폼 이름과 선택은 폼이 보낸 값 그대로 저장해줘.
+- 보내면 그 자리에서 "신청이 접수되었습니다"를 보여줘. 파일을 더블클릭해 열었을 때도 똑같이 되게 해줘.</pre>
+    </div>
+    <div class="wait"><b>만들어지는 동안</b><p><a href="#gh-repo">5-4</a>에서 저장소를 미리 만들고 그 탭을 열어 둡니다.</p></div>
+
+    <h3 class="sub" id="db-sheet"><span>4-2</span>시트에 코드 넣기</h3>
+    <div class="steps">
+      <div class="step"><a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>에서 빈 구글 시트를 만들고 이름을 <code>신청 현황</code>으로 바꿉니다.</div>
+      <div class="step">시트에서 <strong>확장 프로그램 → Apps Script</strong>를 엽니다.</div>
+      <div class="step"><code>my-class/Code.gs</code>를 메모장으로 열어 모두 복사합니다. Apps Script에 원래 있던 코드를 지우고 붙여 넣은 뒤 저장합니다.</div>
+      <div class="step">위쪽 함수 목록에서 <code>setup</code>을 고르고 <strong>실행</strong>을 누릅니다.</div>
+      <div class="step"><strong>권한 검토 → 내 계정 → 고급 → (프로젝트 이름)으로 이동 → 허용</strong>(또는 <strong>계속</strong>)을 차례로 누릅니다. 확인란이 나오면 모두 고릅니다.<br>“Google에서 확인하지 않은 앱” 화면은 내가 만든 코드일 때만 넘어갑니다.</div>
+      <div class="step">시트로 돌아가 <code>신청</code> 탭과 제목 줄이 생겼는지 봅니다.</div>
+    </div>
+
+    <h3 class="sub" id="db-deploy"><span>4-3</span>웹 앱 주소 만들기</h3>
+    <div class="steps">
+      <div class="step">Apps Script 오른쪽 위 <strong>배포 → 새 배포</strong>를 누르고, <strong>유형 선택</strong> 옆 톱니바퀴에서 <strong>웹 앱</strong>을 고릅니다.</div>
+      <div class="step">실행은 <strong>나</strong>, 액세스 권한은 <strong>모든 사용자</strong>로 바꾸고 <strong>배포</strong>를 누릅니다.<br>‘Google 계정이 있는 모든 사용자’가 아닙니다.</div>
+      <div class="step"><code>/exec</code>로 끝나는 <strong>웹 앱 URL</strong>을 복사합니다.<div class="id-guide">https://script.google.com/macros/s/AKfycb…/<mark>exec</mark></div></div>
+    </div>
+
+    <h3 class="sub" id="db-connect"><span>4-4</span>폼과 시트 연결하기</h3>
+    <div class="prompt" id="prompt-16">
+      <div class="prompt__head"><span>PROMPT 16</span><b class="to">Codex</b></div>
+<pre>신청 폼을 이 주소에 연결해줘.
+<span class="blank">[복사한 웹 앱 URL]</span>
+
+Code.gs는 그대로 둬.</pre>
+    </div>
+    <div class="steps">
+      <div class="step"><code>index.html</code>을 열어 테스트 신청을 하나 보냅니다.<br>이름 <code>테스트</code>, 연락처 <code>010-0000-0000</code>, 이메일 <code>test@example.com</code></div>
+      <div class="step">구글 시트에 새 줄이 생겼는지 봅니다.</div>
+    </div>
+    <div class="sheet" role="img" aria-label="구글 시트의 신청 탭">
+      <div class="sheet__bar"><b>신청 현황</b><span>신청</span></div>
+      <div class="tbl-wrap"><table><thead><tr><th></th><th>접수시각</th><th>폼 이름</th><th>이름</th><th>연락처</th><th>이메일</th><th>선택</th></tr></thead><tbody>
+        <tr class=new><th>2</th><td>2026-12-17 14:20:05</td><td>토요목공 클래스 신청</td><td>테스트</td><td>010-0000-0000</td><td>test@example.com</td><td>원목 도마</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="danger"><strong>실습 중에는 실제 개인정보를 넣지 않습니다.</strong> 진짜 신청을 받기 전에는 수집 항목 · 목적 · 보유 기간 · 거부할 권리를 폼에 적습니다.</div>
+    <div class="rescue"><strong>새 줄이 생기지 않을 때</strong>
+      <p>① 주소가 <code>/exec</code>로 끝나는지 ② 액세스 권한이 모든 사용자인지 ③ 코드를 고친 뒤 <strong>배포 관리 → 수정 → 새 버전</strong>으로 다시 배포했는지 ④ 크롬에 구글 계정이 하나만 로그인돼 있는지 봅니다.</p>
+      <code class="send">신청을 보냈는데 시트에 새 줄이 생기지 않아.
+index.html의 폼과 Code.gs가 주고받는 항목이 같은지 확인하고, 고칠 곳 하나만 알려줘.</code></div>
+
+    <div class="success">
+      <h3>STEP 4 확인</h3>
+      <div class="checklist">
+        <label><input type="checkbox" data-check>화면이 바뀌지 않고 “신청이 접수되었습니다”가 나온다.</label>
+        <label><input type="checkbox" data-check>시트에 접수시각과 함께 새 줄이 생긴다.</label>
+        <label><input type="checkbox" data-check>이름을 비우면 신청이 보내지지 않는다.</label>
+        <label><input type="checkbox" data-check>시트의 공유 설정은 ‘제한됨’ 그대로다.</label>
+      </div>
+    </div>
+
+    <h3 class="sub" id="db-supabase"><span>4-5</span>신청자도 봐야 할 때, 수파베이스</h3>
+    <figure class="fig">
+      <img width="1800" height="1005" src="바이브코딩_자료/장표/수파베이스.webp" alt="구글 시트는 신청을 받아 내가 보고, 수파베이스는 로그인해서 각자 자기 것을 보는 그림">
+    </figure>
+    <div class="tbl-wrap">
+      <table class="tbl tbl--vs tbl--wide">
+        <thead><tr><th></th><th>구글 시트 + 앱스 스크립트</th><th>수파베이스(Supabase)</th></tr></thead>
+        <tbody>
+          <tr><th>무엇</th><td>신청이 쌓이는 표</td><td>로그인, 권한, 파일 보관까지 되는 온라인 데이터베이스</td></tr>
+          <tr><th>맞는 일</th><td>신청 접수, 설문, 문의</td><td>내 예약 확인과 취소, 회원 전용 페이지, 사진 올리기</td></tr>
+          <tr><th>비용</th><td>구글 계정으로 무료</td><td>무료로 프로젝트 2개, 유료는 <a href="https://supabase.com/pricing" target="_blank" rel="noopener">월 25달러부터</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prompt prompt--ex">
+      <div class="prompt__head"><span>수파베이스로 바꿀 때 보내는 말</span></div>
+<pre>신청자가 이메일로 로그인해서 자기 신청만 보고 취소할 수 있게 해줘.
+신청 정보는 수파베이스에 저장하고, 다른 사람의 신청은 보이지 않게 해줘.</pre>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="section" id="github">
+    <div class="part"><b>STEP 5</b><span>GitHub</span></div>
+    <h2>내 컴퓨터에 있는 페이지를<br>GitHub에 올립니다</h2>
+
+    <h3 class="sub" id="gh-map"><span>5-1</span>페이지가 공개되는 길</h3>
+    <p class="do"><code>public/index.html</code>을 크롬으로 열고 주소창을 봅니다. 맨 앞에 <strong>파일</strong>이라고 나오면 <strong>내 컴퓨터에만 있는 파일</strong>입니다.</p>
+    <figure class="fig">
+      <img width="1800" height="1005" src="바이브코딩_자료/장표/로컬과_공개.webp" alt="왼쪽은 주소창이 파일로 시작하는 내 컴퓨터에만 있는 파일, 오른쪽은 https 주소가 있어 누구나 휴대폰으로 여는 페이지">
+    </figure>
+    <figure class="fig">
+      <img width="1800" height="909" src="바이브코딩_자료/장표/배포_구조.webp" alt="내 컴퓨터에서 만들고, GitHub에 올려 보관하고, Vercel이 자동으로 받아 주소를 붙여 공개하면, 방문자가 주소나 QR로 들어오는 네 단계 그림. 고쳐서 다시 올리면 주소는 그대로이고 화면만 바뀐다">
+    </figure>
+
+    <h3 class="sub" id="gh-what"><span>5-2</span>GitHub가 하는 일</h3>
+    <figure class="fig">
+      <img width="1800" height="1005" src="바이브코딩_자료/장표/깃허브.webp" alt="GitHub가 하는 세 가지 일. 보관, 기록, 연결">
+    </figure>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>화면에 나오는 말</th><th>뜻</th></tr></thead>
+        <tbody>
+          <tr><th>Repository</th><td>저장소. 파일과 바뀐 기록을 함께 담는 온라인 폴더</td></tr>
+          <tr><th>Commit</th><td>무엇을 바꿨는지 메모를 붙여 남긴 기록 한 건</td></tr>
+          <tr><th>Push</th><td>내 컴퓨터의 기록을 GitHub로 보내기</td></tr>
+          <tr><th>main</th><td>저장소의 기본 자리. Vercel은 여기에 올라온 것을 공개합니다</td></tr>
+          <tr><th>Public</th><td>누구나 볼 수 있는 저장소. 올리는 순간부터 보입니다</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub" id="gh-check"><span>5-3</span>올리기 전 확인</h3>
+    <div class="success">
+      <h3>누구나 보게 될 <code>public</code> 폴더를 열어 봅니다</h3>
+      <div class="checklist">
+        <label><input type="checkbox" data-check>비밀번호와 API 키가 없다. 4-4에서 넣은 웹 앱 URL은 있어도 됩니다.</label>
+        <label><input type="checkbox" data-check>신청 명단과 엑셀 파일이 없다.</label>
+        <label><input type="checkbox" data-check>허락받지 않은 사진과 다른 회사의 로고가 없다.</label>
+      </div>
+    </div>
+
+    <h3 class="sub" id="gh-repo"><span>5-4</span>저장소 만들기</h3>
+    <div class="steps">
+      <div class="step"><a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>를 열고 Repository name에 <code>my-class</code>를 적습니다.<br>크롬이 번역한 화면이면 원본 언어로 되돌립니다.</div>
+      <div class="step"><strong>Public</strong>인지 보고 <strong>Create repository</strong>를 누릅니다. 다른 항목은 그대로 둡니다.</div>
+      <div class="step">화면에 나온 <code>.git</code>으로 끝나는 주소를 복사합니다.<div class="id-guide">https://github.com/<mark>내아이디</mark>/my-class.git</div></div>
+    </div>
+
+    <h3 class="sub" id="gh-push"><span>5-5</span>Codex로 올리기</h3>
+    <p class="do"><code>my-class</code>의 채팅에 보냅니다.</p>
+    <div class="prompt" id="prompt-17">
+      <div class="prompt__head"><span>PROMPT 17</span><b class="to">Codex</b></div>
+<pre>이 폴더를 내 GitHub 저장소에 연결하고, public 폴더만 main에 올려줘.
+
+저장소 주소: <span class="blank">[복사한 저장소 주소]</span>
+
+- 나머지 파일은 다음에도 올라가지 않게 해줘.
+- 로그인이 필요하면 내가 할 일을 알려줘.</pre>
+    </div>
+    <div class="steps">
+      <div class="step">로그인 창이 뜨면 <strong>Sign in with your browser</strong>를 누르고 GitHub에서 허용합니다.</div>
+      <div class="step">저장소 화면을 새로고침합니다. <code>public</code> 폴더만 보이면 됩니다.</div>
+      <div class="step">파일 목록 위의 <strong>Commit</strong> 숫자(예: 1 Commit)를 눌러 방금 남은 기록을 봅니다.</div>
+    </div>
+    <div class="rescue"><strong>다른 파일이 보일 때</strong><code class="send">public 폴더만 남기고 저장소에서 지워줘.</code>
+      <p>이름이나 연락처가 든 파일이 올라갔으면 저장소 <strong>Settings</strong> 맨 아래 <strong>Delete this repository</strong>로 지우고 5-4부터 다시 합니다. 파일만 지우면 지난 기록에 남습니다.</p></div>
+    <div class="rescue"><strong>올리기가 막힐 때</strong>
+      <p>저장소 첫 화면의 <strong>uploading an existing file</strong>을 누르고, <code>public</code> 폴더를 끌어다 놓은 뒤 <strong>Commit changes</strong>를 누릅니다.</p></div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="section" id="vercel">
+    <div class="part"><b>STEP 6</b><span>Vercel</span></div>
+    <h2>주소를 만들고<br>공지문과 행사 폼을 더합니다</h2>
+
+    <h3 class="sub" id="vc-what"><span>6-1</span>Vercel이 하는 일</h3>
+    <figure class="fig">
+      <img width="1800" height="1005" src="바이브코딩_자료/장표/버셀.webp" alt="Vercel이 하는 세 가지 일. GitHub에서 파일 가져오기, 주소 붙이기, 다시 올리면 자동으로 바꾸기">
+    </figure>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>화면에 나오는 말</th><th>뜻</th></tr></thead>
+        <tbody>
+          <tr><th>Import</th><td>공개할 GitHub 저장소 고르기</td></tr>
+          <tr><th>Deploy</th><td>배포. 파일에 주소를 붙여 인터넷에 공개하기</td></tr>
+          <tr><th>Domains</th><td>내 페이지의 주소</td></tr>
+          <tr><th>Ready</th><td>공개가 끝났다는 표시</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub" id="vc-url"><span>6-2</span>내 주소 만들기</h3>
+    <div class="steps">
+      <div class="step"><a href="https://vercel.com/new" target="_blank" rel="noopener">vercel.com/new</a>에서 <strong>Continue with GitHub</strong>를 누르고, GitHub 화면이 나오면 <strong>Authorize Vercel</strong>을 누릅니다.</div>
+      <div class="step">처음이면 <strong>Install</strong>을 누르고, <strong>Only select repositories</strong>에서 <code>my-class</code>를 골라 다시 <strong>Install</strong>을 누릅니다.</div>
+      <div class="step">저장소 목록에서 <code>my-class</code> 옆 <strong>Import</strong>를 누릅니다.</div>
+      <div class="step">Framework Preset이 <strong>Other</strong>인지 보고 <strong>Deploy</strong>를 누릅니다.</div>
+      <div class="step"><strong>Continue to Dashboard</strong>를 누르고 <strong>Domains</strong>에 적힌 <code>.vercel.app</code> 주소를 복사합니다.<br><code>my-class</code> 뒤에 다른 글자가 붙어 있으면 그것까지가 내 주소입니다.</div>
+    </div>
+    <div class="rescue"><strong>막혔을 때</strong>
+      <p><strong>저장소가 목록에 없다</strong> — 목록 아래 <strong>Adjust GitHub App Permissions</strong>(목록이 비었으면 <strong>Configure GitHub App</strong>)에서 <code>my-class</code>를 추가하고 <strong>Save</strong>를 누릅니다.<br>
+      <strong>주소를 열면 404가 나온다</strong> — GitHub 저장소의 <code>public</code> 폴더 안에 <code>index.html</code>이 있는지 봅니다.<br>
+      <strong>휴대폰에서 Vercel 로그인 화면이 나온다</strong> — <strong>Domains</strong>에 적힌 주소로 다시 엽니다.</p></div>
+    <div class="note"><strong>이용 조건</strong> Vercel 무료 요금제(Hobby)는 개인 · 비상업용입니다. 유료 클래스 모집처럼 영업에 쓸 때는 <a href="https://vercel.com/docs/plans/hobby" target="_blank" rel="noopener">Pro 요금제</a>를 씁니다.</div>
+
+    <h3 class="sub" id="vc-phone"><span>6-3</span>휴대폰으로 열기</h3>
+    <div class="steps">
+      <div class="step">내 주소를 휴대폰으로 보내 엽니다.</div>
+      <div class="step">첫 화면 영상이 재생되는지 봅니다.</div>
+      <div class="step">휴대폰에서 이름 <code>테스트</code>, 연락처 <code>010-0000-0000</code>으로 신청하고, 구글 시트에 새 줄이 생겼는지 봅니다.</div>
+    </div>
+
+    <h3 class="sub" id="vc-pages"><span>6-4</span>공지문 · 행사 안내문 · 행사 폼 만들기</h3>
+    <div class="prompt" id="prompt-18">
+      <div class="prompt__head"><span>PROMPT 18</span><b class="to">Codex</b></div>
+<pre><b class="call">$my-design</b> public 폴더에 페이지 세 개를 더 만들어줘.
+
+- notice.html 공지문: <span class="blank">[알릴 내용]</span>
+- event.html 행사 안내문: <span class="blank">[행사 이름, 날짜와 시간, 장소, 내용]</span>
+- event-form.html 행사 폼: 이름, 연락처, 이메일, 참석 시간, 개인정보 수집 동의
+
+행사 폼은 index.html의 신청 폼과 같은 주소로 보내고, 폼 이름은 "행사"로 남겨줘.
+index.html에서 세 페이지로 갈 수 있게 연결해줘.
+Code.gs는 그대로 둬.</pre>
+    </div>
+    <p class="ex"><b>알릴 내용 예</b>1월 둘째 주 토요일은 작업실 공사로 쉽니다. 그 주 신청자는 셋째 주로 옮겨 드립니다</p>
+    <p class="ex"><b>행사 예</b>오픈 작업실, 1월 23일 토요일 오후 2시와 4시, 토요목공 작업실, 대패 체험과 작품 전시</p>
+    <div class="wait"><b>만들어지는 동안</b><p>6-3에서 연 페이지를 휴대폰으로 둘러보며 고칠 곳을 적어 둡니다.</p></div>
+    <div class="phones">
+      <figure><img width="560" height="1214" src="바이브코딩_자료/화면/공지문.webp" alt="휴무를 알리는 공지문 휴대폰 화면"><figcaption>공지문<small>notice.html</small></figcaption></figure>
+      <figure><img width="560" height="1214" src="바이브코딩_자료/화면/행사안내문.webp" alt="행사 이름과 날짜, 시간, 장소가 있는 행사 안내문 휴대폰 화면"><figcaption>행사 안내문<small>event.html</small></figcaption></figure>
+      <figure><img width="560" height="1214" src="바이브코딩_자료/화면/행사폼.webp" alt="이름, 연락처, 이메일, 참석 시간을 고르는 행사 폼 휴대폰 화면"><figcaption>행사 폼<small>event-form.html</small></figcaption></figure>
+    </div>
+
+    <p class="do">세 페이지를 더블클릭해 열고 날짜, 시간, 장소가 맞는지 봅니다.</p>
+
+    <h3 class="sub" id="vc-qr"><span>6-5</span>QR 넣고 다시 올리기</h3>
+    <div class="prompt" id="prompt-19">
+      <div class="prompt__head"><span>PROMPT 19</span><b class="to">Codex</b></div>
+<pre>행사 안내문에 행사 폼으로 가는 QR 코드를 넣고, 바뀐 것을 GitHub main에 올려줘.
+
+내 사이트 주소: <span class="blank">[https://내주소.vercel.app]</span></pre>
+    </div>
+    <div class="wait"><b>만들어지는 동안</b><p><a href="#next">마무리</a> 표에서 내 업무로 바꿀 것을 하나 골라 적어 둡니다.</p></div>
+    <figure class="fig">
+      <img width="1400" height="875" src="바이브코딩_자료/화면/완성_행사안내.webp" alt="행사 신청하기 버튼 옆에 QR 코드가 들어간 오픈 작업실 행사 안내문">
+      <figcaption>PROMPT 19의 실제 결과</figcaption>
+    </figure>
+    <div class="steps">
+      <div class="step">Vercel 왼쪽 메뉴의 <strong>Deployments</strong>에 새 줄이 저절로 생깁니다. <strong>Ready</strong>가 되면 내 주소를 새로고침해 행사 안내문을 엽니다.</div>
+      <div class="step">옆 사람이 QR을 찍어 이름 <code>테스트</code>, 연락처 <code>010-0000-0000</code>으로 신청합니다.</div>
+      <div class="step">구글 시트에서 폼 이름이 <code>행사</code>인 새 줄을 찾습니다.</div>
+    </div>
+    <div class="rescue"><strong>5-5에서 폴더를 끌어다 놓았을 때</strong>
+      <p>저장소의 <strong>Add file → Upload files</strong>에 <code>public</code> 폴더를 다시 끌어다 놓고 <strong>Commit changes</strong>를 누릅니다.</p></div>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>다음에 고칠 때</th><th>할 일</th></tr></thead>
+        <tbody>
+          <tr><th>페이지</th><td>Codex에 고칠 내용을 보내고 “바뀐 것을 GitHub main에 올려줘”라고 합니다. 주소는 그대로입니다.</td></tr>
+          <tr><th>Code.gs</th><td>Apps Script에 붙여 넣고 <strong>배포 관리 → 수정 → 새 버전</strong>으로 배포합니다. 웹 앱 URL은 그대로입니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="success">
+      <h3>STEP 6 확인</h3>
+      <div class="checklist">
+        <label><input type="checkbox" data-check>휴대폰에서 내 주소가 열린다.</label>
+        <label><input type="checkbox" data-check>공지문, 행사 안내문, 행사 폼으로 갈 수 있다.</label>
+        <label><input type="checkbox" data-check>QR을 찍으면 행사 폼이 열린다.</label>
+        <label><input type="checkbox" data-check>클래스 신청과 행사 신청이 같은 시트에 폼 이름으로 나뉘어 쌓인다.</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 마무리 -->
+  <section class="section" id="next">
+    <div class="part"><b>마무리</b><span>내 업무에 옮기기</span></div>
+    <h2>재료를 바꿔<br>내 업무에 씁니다</h2>
+    <div class="tbl-wrap">
+      <table class="tbl tbl--stack">
+        <thead><tr><th>오늘 만든 것</th><th>넣을 재료</th><th>바꿀 말</th><th>프롬프트</th></tr></thead>
+        <tbody>
+          <tr><th>대시보드</th><td data-h="넣을 재료">매출표, 설문 결과, 재고표</td><td data-h="바꿀 말">파일 이름, 보고 싶은 숫자와 차트</td><td data-h="프롬프트"><a href="#prompt-1">1</a> · <a href="#prompt-2">2</a> · <a href="#prompt-3">3</a></td></tr>
+          <tr><th>업무 웹앱</th><td data-h="넣을 재료">신청서 양식, 근무표, 정산 기준</td><td data-h="바꿀 말">파일 이름, 우리 팀 기준</td><td data-h="프롬프트"><a href="#prompt-4">4</a> · <a href="#prompt-5">5</a> · <a href="#prompt-6">6</a></td></tr>
+          <tr><th>디자인 스킬</th><td data-h="넣을 재료">우리 회사 홈페이지, 자주 쓰는 안내문</td><td data-h="바꿀 말">파일 이름, 스킬 이름, 포인트 색</td><td data-h="프롬프트"><a href="#prompt-8">8</a></td></tr>
+          <tr><th>랜딩페이지와 신청 폼</th><td data-h="넣을 재료">교육 신청, 방문 예약, 상담 문의</td><td data-h="바꿀 말">주제, 볼 사람, 목적, 고를 것</td><td data-h="프롬프트"><a href="#prompt-7">7</a> · <a href="#prompt-9">9</a> · <a href="#prompt-15">15</a> · <a href="#prompt-16">16</a> · <a href="#prompt-17">17</a></td></tr>
+          <tr><th>첫 화면 영상</th><td data-h="넣을 재료">제품 소개, 매장 소개, 채용 안내</td><td data-h="바꿀 말">기획 파일 이름, 영상 길이</td><td data-h="프롬프트"><a href="#prompt-11">11</a> · <a href="#prompt-12">12</a> · <a href="#prompt-13">13</a> · <a href="#prompt-14">14</a></td></tr>
+          <tr><th>공지문과 행사 안내문</th><td data-h="넣을 재료">사내 공지, 설명회, 채용 안내</td><td data-h="바꿀 말">알릴 내용, 행사 이름과 날짜</td><td data-h="프롬프트"><a href="#prompt-18">18</a> · <a href="#prompt-19">19</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 앞 PART 이동 CTA -->
+  <div class="page-nav-bottom">
+    <a class="prev-page-btn" href="excel.html">
+      <div class="prev-page-meta">PART 2 · 업무자동화[엑셀편]</div>
+      <div class="prev-page-title">업무자동화[엑셀편] 다시 보기</div>
+      <div class="prev-page-desc">엑셀 함수 · 데이터 분석 · VBA 매크로 · 앱스 스크립트 · 보고 장표</div>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p><span>한국GPT협회</span> &nbsp; AI 실무 활용교육 · 바이브코딩 (기본 교안) &nbsp;|&nbsp; 발행 2026</p>
+    <p>대표전화 02-562-1552 &nbsp;|&nbsp; 이메일 GPT@Rnbdp.com</p>
+  </footer>
+</main>
+
+<script>
+var hamburger = document.getElementById('hamburgerBtn');
+var sidebar = document.getElementById('sidebar');
+var overlay = document.getElementById('sidebarOverlay');
+if(hamburger){
+  hamburger.addEventListener('click', function(){ sidebar.classList.toggle('open'); overlay.classList.toggle('show'); });
+}
+if(overlay){
+  overlay.addEventListener('click', function(){ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+}
+
+/* 스크롤 스파이 */
+var sidebarLinks = Array.from(document.querySelectorAll('.sidebar-nav a[href^="#"]'));
+var linkMeta = [];
+sidebarLinks.forEach(function(a){
+  var el = document.querySelector(a.getAttribute('href'));
+  if(el){ linkMeta.push({ link: a, el: el }); }
+});
+function onScroll(){
+  var y = window.scrollY + 140;
+  var current = null;
+  for(var i=0; i<linkMeta.length; i++){
+    if(linkMeta[i].el.offsetTop <= y) current = linkMeta[i];
+  }
+  sidebarLinks.forEach(function(a){ a.classList.remove('active'); });
+  if(current){
+    current.link.classList.add('active');
+    var sb = document.getElementById('sidebar');
+    if(sb){
+      var lr = current.link.getBoundingClientRect();
+      var sr = sb.getBoundingClientRect();
+      if(lr.top < sr.top + 80 || lr.bottom > sr.bottom - 80){
+        current.link.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+      }
+    }
+  }
+}
+document.addEventListener('scroll', onScroll, {passive:true});
+window.addEventListener('resize', onScroll);
+onScroll();
+
+/* 휴대폰에서 목차를 누르면 메뉴를 닫는다 */
+sidebarLinks.forEach(function (a) {
+  a.addEventListener('click', function () { sidebar.classList.remove('open'); overlay.classList.remove('show'); });
+});
+
+/* 영상: 화면에 보일 때만 재생하고, 누르면 멈추거나 다시 움직인다 */
+(function () {
+  var videos = Array.from(document.querySelectorAll('.fig video'));
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  videos.forEach(function (v) {
+    v.muted = true;
+    v.addEventListener('click', function () {
+      if (v.paused) { v.dataset.hold = ''; v.play().catch(function () {}); }
+      else { v.dataset.hold = '1'; v.pause(); }
+    });
+    if (still) { v.controls = true; }
+  });
+  if (still || !('IntersectionObserver' in window)) {
+    if (!still) { videos.forEach(function (v) { v.play().catch(function () {}); }); }
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && !e.target.dataset.hold) { e.target.play().catch(function () {}); }
+      else if (!e.isIntersecting) { e.target.pause(); }
+    });
+  }, { threshold: 0.25 });
+  videos.forEach(function (v) { io.observe(v); });
+})();
+
+/* 체크 표시 저장 */
+(function () {
+  var storageKey = 'kgpt-part3-checks-2026-12b';
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch (error) {}
+  document.querySelectorAll('[data-check]').forEach(function (box, index) {
+    box.checked = Boolean(saved[index]);
+    box.addEventListener('change', function () {
+      saved[index] = box.checked;
+      try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (error) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>

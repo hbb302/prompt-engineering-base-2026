@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>AI 실무 활용교육 — 프롬프트 엔지니어링 (Page 1 · 기본 교안)</title>
+<title>AI 실무 활용교육 — 프롬프트 엔지니어링 (PART 1 · 기본 교안)</title>
 <style>
 @import url("https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/subsets/Paperlogy-dynamic-subset.css");
 :root {
@@ -92,8 +92,8 @@ svg { display: block; max-width: 100%; height: auto; }
 }
 .sidebar-nav a.sub { padding-left: 40px; font-size: 12px; }
 .sidebar-nav a.nav-head {
-  color: var(--p2); font-weight: 700; font-size: 14px;
-  padding: 14px 20px 8px 22px;
+  color: var(--p2); font-weight: 700; font-size: 13px;
+  padding: 14px 8px 8px 22px;
   margin-top: 4px; letter-spacing: .2px;
   border-top: 1px solid rgba(255,255,255,0.08);
 }
@@ -174,7 +174,7 @@ svg { display: block; max-width: 100%; height: auto; }
 .tt-title { font-size: 12px; font-weight: 700; color: var(--bk); margin-top: 6px; line-height: 1.4; }
 .tt-data { font-size: 11px; color: var(--lt); margin-top: 4px; }
 
-/* ── Module (한 PART = 한 모듈) ── */
+/* ── Module (한 CHAPTER = 한 모듈) ── */
 .module {
   padding: 80px 60px;
   border-bottom: 1px solid var(--bd);
@@ -280,7 +280,7 @@ svg { display: block; max-width: 100%; height: auto; }
   margin: 0 auto;
 }
 
-/* ── 3요소 공식 시각화 (PART 02 핵심) ── */
+/* ── 3요소 공식 시각화 (CHAPTER 02 핵심) ── */
 .formula-grid {
   display: grid;
   grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1.1fr;
@@ -770,7 +770,7 @@ svg { display: block; max-width: 100%; height: auto; }
   padding-right: 40px;
 }
 
-/* 사이드바 하단 Page 2 이동 버튼 */
+/* 사이드바 아래 다음 PART 이동 버튼 */
 .sidebar-next-page {
   display: block;
   margin: 18px 14px 8px;
@@ -929,7 +929,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
   font-weight: 600;
 }
 
-/* ── PART 03·04: 근거 카드 (수치 + 출처 줄) ── */
+/* ── CHAPTER 03·04: 근거 카드 (수치 + 출처 줄) ── */
 .evidence {
   background: var(--w);
   border: 1px solid var(--bd);
@@ -981,7 +981,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
   display: inline-flex; align-items: center; justify-content: center;
 }
 
-/* ── PART 03: 실행 순서 목록 (장표의 번호와 맞춤) ── */
+/* ── CHAPTER 03: 실행 순서 목록 (장표의 번호와 맞춤) ── */
 .step-list {
   list-style: none;
   counter-reset: step;
@@ -1006,7 +1006,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 }
 .step-list li b { color: var(--bk); }
 
-/* ── PART 03·04: 소단원 끝 질문 (질문 사슬) ── */
+/* ── CHAPTER 03·04: 소단원 끝 질문 (질문 사슬) ── */
 .next-q {
   margin: 28px 0 0;
   max-width: 760px;
@@ -1016,7 +1016,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 .next-q::before { content: "\2192\00a0"; color: var(--p); }
 .next-q a { color: var(--p); text-decoration: underline; text-underline-offset: 3px; }
 
-/* ── PART 04: 같은 답, 두 모습 ── */
+/* ── CHAPTER 04: 같은 답, 두 모습 ── */
 .md-pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1052,7 +1052,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 }
 .md-raw .mk { color: var(--p); font-weight: 700; }
 .table-note { font-size: 13px; color: var(--md); margin: 12px 0 0; max-width: 760px; }
-/* ── PART 04: PDF 그대로 vs 마크다운 (2026-12-01) ── */
+/* ── CHAPTER 04: PDF 그대로 vs 마크다운 (2026-12-01) ── */
 .pdf-shot { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; border: 1px solid var(--bd); border-radius: 6px; background: var(--w); }
 .md-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
 .md-trio .md-raw { font-size: 12px; line-height: 1.7; padding: 14px 16px; }
@@ -1061,7 +1061,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 .pdf-md-after { margin-top: 22px; }
 .table-note .note-src { display: block; margin-top: 6px; font-size: 12px; color: var(--lt); }
 @media (max-width: 900px) { .md-trio { grid-template-columns: 1fr; } }
-/* ── PART 04: 실측 막대 (2026-12-01) ── */
+/* ── CHAPTER 04: 실측 막대 (2026-12-01) ── */
 .bar-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; font-size: 12.5px; color: var(--md); margin-bottom: 22px; }
 .bar-legend i.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
 .sw.pdf, .bar-fill.pdf { background: #8A8A8A; }
@@ -1085,7 +1085,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
   .bar-val small { display: block; margin-left: 0; font-size: 10.5px; line-height: 1.3; }
 }
 .mock-doc.research::before { content: '심층 리서치 결과 예시 · 가상 데이터'; }
-/* ── PART 03·04 검토 반영 (2026-11-12) ── */
+/* ── CHAPTER 03·04 검토 반영 (2026-11-12) ── */
 .formula-grid.process .fc-no { font-size: 11.5px; letter-spacing: .3px; color: var(--pd); }
 .formula-grid.process .formula-card.fr .fc-no { color: var(--p2); }
 .visual + .step-list { margin-top: 28px; }
@@ -1222,7 +1222,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
   .hero { padding: 36px 18px; }
 }
 /* ══ 2026-11-16 개선안 — 회의 정리 카드 · 네 빈칸 · 기본원칙 입력창 · 결과 예시 (두산 교안에서 옮김) ══ */
-/* ── PART 00: 회의 정리 카드 ── */
+/* ── CHAPTER 00: 회의 정리 카드 ── */
 .brief {
   border: 1px solid var(--bd-2);
   border-radius: 8px;
@@ -1367,7 +1367,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 .flow3-out-body ul { list-style: none; font-size: 12.5px; color: var(--md); line-height: 1.75; }
 .flow3-out-body ul b { color: var(--bk); }
 
-/* ── PART 01: 빈칸 네 가지 ── */
+/* ── CHAPTER 01: 빈칸 네 가지 ── */
 .visual.gaps { background: #FFF5F5; border-color: #F5B5B5; }
 .visual.gaps .visual-title { color: #B71C1C; }
 .gaps-quote {
@@ -1382,7 +1382,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 .visual.gaps .info-card { border-left: 3px solid #E53935; }
 .visual.gaps .info-card h5 em { color: #B71C1C; }
 
-/* ── PART 02: 기본원칙 네 가지 ── */
+/* ── CHAPTER 02: 기본원칙 네 가지 ── */
 .principles {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1392,7 +1392,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 .principles .formula-card.f2 { border-top-color: var(--pd); }
 .principles .formula-card.f3 { border-top-color: var(--p); }
 
-/* ── PART 02: ChatGPT 입력창 목업 ── */
+/* ── CHAPTER 02: ChatGPT 입력창 목업 ── */
 .chat-mock {
   max-width: 760px; margin: 0 auto;
   background: var(--w);
@@ -1487,13 +1487,13 @@ p code, li code, td code, .tip-box code, .warn-box code {
   .cm-text { font-size: 14.5px; }
 }
 
-/* ── 페이지 이동 (OT · 1페이지 · 2페이지) ── */
+/* ── 파트 이동 (OT · PART 1 · 2 · 3) ── */
 .page-switch { padding: 14px 14px 13px; border-bottom: 1px solid rgba(255,255,255,0.1); }
 .page-switch .ps-top { display: flex; justify-content: space-between; align-items: center; margin: 0 6px 9px; }
 .page-switch .ps-cap { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--p2); text-transform: uppercase; }
 .page-switch .ps-home { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.55); text-decoration: none; }
 .page-switch .ps-home:hover { color: var(--p2); }
-.page-switch .ps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.page-switch .ps-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 .ps-btn {
   display: block; text-align: center; padding: 9px 2px 8px;
   border: 1px solid rgba(255,255,255,0.16); border-radius: 8px;
@@ -1506,7 +1506,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 .ps-btn.on { background: var(--p); border-color: var(--p); box-shadow: 0 4px 12px rgba(243,111,33,0.35); }
 .ps-btn.on .ps-no { color: #FFE3CC; }
 .ps-btn.on .ps-kw { color: #FFF; }
-/* ── /페이지 이동 ── */
+/* ── /파트 이동 ── */
 </style>
 </head>
 <body>
@@ -1516,65 +1516,66 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
 <nav class="sidebar" id="sidebar">
   <div class="sidebar-header">
-    <div class="sidebar-badge">HRD · 기본 교안 · PAGE 1</div>
+    <div class="sidebar-badge">HRD · 기본 교안 · PART 1</div>
     <div class="sidebar-title">AI 실무 활용교육<br><em>프롬프트 엔지니어링</em></div>
   </div>
   <!-- page-switch -->
-  <div class="page-switch" role="navigation" aria-label="페이지 이동">
-    <div class="ps-top"><span class="ps-cap">Pages</span><a class="ps-home" href="index.html">교안 홈</a></div>
+  <div class="page-switch" role="navigation" aria-label="파트 이동">
+    <div class="ps-top"><span class="ps-cap">Contents</span><a class="ps-home" href="index.html">교안 홈</a></div>
     <div class="ps-row">
       <a class="ps-btn" href="orientation.html"><span class="ps-no">OT</span><span class="ps-kw">개요</span></a>
-      <a class="ps-btn on" aria-current="page" href="prompt.html"><span class="ps-no">1페이지</span><span class="ps-kw">프롬프트</span></a>
-      <a class="ps-btn" href="excel.html"><span class="ps-no">2페이지</span><span class="ps-kw">자동화</span></a>
+      <a class="ps-btn on" aria-current="page" href="prompt.html"><span class="ps-no">PART 1</span><span class="ps-kw">프롬프트</span></a>
+      <a class="ps-btn" href="excel.html"><span class="ps-no">PART 2</span><span class="ps-kw">업무자동화</span></a>
+      <a class="ps-btn" href="vibecoding.html"><span class="ps-no">PART 3</span><span class="ps-kw">바이브코딩</span></a>
     </div>
   </div>
   <!-- /page-switch -->
   <div class="sidebar-nav">
     <div class="nav-module">Overview</div>
     <a href="#hero">교육 개요</a>
-    <a href="#timetable">9개 파트 한눈에</a>
-    <a href="#p0" class="nav-head">PART 00 · 케이스</a>
+    <a href="#timetable">9개 챕터 한눈에</a>
+    <a href="#p0" class="nav-head">CHAPTER 00 · 케이스</a>
     <a href="#p0-scenario" class="sub">&#8226; 김대리의 미션</a>
     <a href="#p0-preview" class="sub">&#8226; 산출물 미리보기</a>
-    <a href="#p1" class="nav-head">PART 01 · 첫 시도</a>
+    <a href="#p1" class="nav-head">CHAPTER 01 · 첫 시도</a>
     <a href="#p1-trial" class="sub">&#8226; 평범한 입력의 한계</a>
-    <a href="#p2" class="nav-head">PART 02 · 프롬프트 기본원칙</a>
+    <a href="#p2" class="nav-head">CHAPTER 02 · 프롬프트 기본원칙</a>
     <a href="#p2-formula" class="sub">&#8226; 기본원칙 네 가지</a>
     <a href="#p2-context" class="sub">&#8226; 같은 AI, 다른 입력</a>
     <a href="#p2-compare" class="sub">&#8226; 실습 · 1차 구성안</a>
-    <a href="#p3" class="nav-head">PART 03 · 심층 리서치</a>
+    <a href="#p3" class="nav-head">CHAPTER 03 · 심층 리서치</a>
     <a href="#p3-deep" class="sub">&#8226; 조사를 맡기는 기능</a>
     <a href="#p3-find" class="sub">&#8226; 의뢰서 · 계획 확인</a>
     <a href="#p3-museum" class="sub">&#8226; 결과를 믿기 전에</a>
     <a href="#p3-check" class="sub">&#8226; 결과 검수</a>
-    <a href="#p4" class="nav-head">PART 04 · 자료 통합</a>
+    <a href="#p4" class="nav-head">CHAPTER 04 · 자료 통합</a>
     <a href="#p4-md" class="sub">&#8226; 마크다운이란</a>
     <a href="#p4-why" class="sub">&#8226; 왜 구조를 표시하나</a>
     <a href="#p4-pdf" class="sub">&#8226; PDF 그대로 vs 마크다운</a>
     <a href="#p4-use" class="sub">&#8226; 읽고 · 시키고 · 고친다</a>
     <a href="#p4-research" class="sub">&#8226; 실습 · 마크다운 정리</a>
     <a href="#p4-pack" class="sub">&#8226; 자료 패키지</a>
-    <a href="#p5" class="nav-head">PART 05 · 마스터프롬프트</a>
+    <a href="#p5" class="nav-head">CHAPTER 05 · 마스터프롬프트</a>
     <a href="#p5-why" class="sub">&#8226; 왜 마스터프롬프트인가</a>
     <a href="#p5-request" class="sub">&#8226; 실습 · 마스터프롬프트 요청</a>
     <a href="#p5-result" class="sub">&#8226; AI 보강 + 완성본</a>
-    <a href="#p6" class="nav-head">PART 06 · 보고서 작성</a>
+    <a href="#p6" class="nav-head">CHAPTER 06 · 보고서 작성</a>
     <a href="#p6-rule" class="sub">&#8226; 근거 규칙 세 가지</a>
     <a href="#p6-write" class="sub">&#8226; 실습 · 보고서 쓰기</a>
     <a href="#p6-check" class="sub">&#8226; 근거 대조</a>
     <a href="#p6-finish" class="sub">&#8226; 마무리</a>
-    <a href="#p7" class="nav-head">PART 07 · 내 스타일 마스터</a>
+    <a href="#p7" class="nav-head">CHAPTER 07 · 내 스타일 마스터</a>
     <a href="#p7-extract" class="sub">&#8226; 채팅 안 내 스타일</a>
     <a href="#p7-style" class="sub">&#8226; 실습 · 스타일 추출</a>
     <a href="#p7-apply" class="sub">&#8226; 적용 시나리오</a>
-    <a href="#p8" class="nav-head">PART 08 · 프로젝트 자산화</a>
+    <a href="#p8" class="nav-head">CHAPTER 08 · 프로젝트 자산화</a>
     <a href="#p8-why" class="sub">&#8226; 왜 프로젝트에 담나</a>
     <a href="#p8-build" class="sub">&#8226; 실습 · 발굴 비서</a>
     <a href="#p8-next" class="sub">&#8226; 다음 분기 한 줄 호출</a>
     <a href="#p8-work" class="sub">&#8226; 일하는 AI · Work</a>
   </div>
   <a class="sidebar-next-page" href="excel.html">
-    <div class="snp-meta">Page 2</div>
+    <div class="snp-meta">PART 2</div>
     <div class="snp-label">업무자동화[엑셀편]으로 이동</div>
   </a>
   <div class="sidebar-footer">
@@ -1588,7 +1589,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
 <!-- HERO -->
 <section class="hero" id="hero">
-  <div class="hero-badge">AI 실무 활용교육 · PAGE 1 (기본 교안)</div>
+  <div class="hero-badge">AI 실무 활용교육 · PART 1 프롬프트 (기본 교안)</div>
   <h1>프롬프트 엔지니어링</h1>
   <div class="hero-sub">
     같은 AI라도 <b>입력이 다르면 결과가 다릅니다.</b><br>
@@ -1596,7 +1597,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
   </div>
   <div class="hero-meta">
     <div class="hero-meta-item">대상 <span>회사 경력사원</span></div>
-    <div class="hero-meta-item">구성 <span>총 9개 PART</span></div>
+    <div class="hero-meta-item">구성 <span>총 9개 CHAPTER</span></div>
     <div class="hero-meta-item">도구 <span>ChatGPT Plus · MS Word</span></div>
     <div class="hero-meta-item">산출물 <span>신규 거래처 발굴 전략 보고서 (DOCX · 7섹션)</span></div>
   </div>
@@ -1604,24 +1605,24 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
 <!-- TIMETABLE -->
 <div class="timetable" id="timetable">
-  <div class="tt-item"><div class="tt-time">PART 00</div><div class="tt-title">케이스 정렬</div><div class="tt-data">김대리 미션 · 미리보기</div></div>
-  <div class="tt-item"><div class="tt-time">PART 01</div><div class="tt-title">첫 시도</div><div class="tt-data">한계 체감</div></div>
-  <div class="tt-item"><div class="tt-time">PART 02</div><div class="tt-title">프롬프트 기본원칙</div><div class="tt-data">네 가지 · 1차 구성안</div></div>
-  <div class="tt-item"><div class="tt-time">PART 03</div><div class="tt-title">심층 리서치</div><div class="tt-data">조사 맡기고 검수</div></div>
-  <div class="tt-item"><div class="tt-time">PART 04</div><div class="tt-title">자료 통합</div><div class="tt-data">마크다운 읽고 · 정리</div></div>
-  <div class="tt-item"><div class="tt-time">PART 05</div><div class="tt-title">마스터프롬프트</div><div class="tt-data">AI 요청 + AI 보강</div></div>
-  <div class="tt-item"><div class="tt-time">PART 06</div><div class="tt-title">보고서 작성</div><div class="tt-data">근거 규칙 · 대조</div></div>
-  <div class="tt-item"><div class="tt-time">PART 07</div><div class="tt-title">내 스타일 마스터</div><div class="tt-data">스타일 추출·재사용</div></div>
-  <div class="tt-item"><div class="tt-time">PART 08</div><div class="tt-title">프로젝트 자산화</div><div class="tt-data">한 줄 호출로 재사용</div></div>
+  <div class="tt-item"><div class="tt-time">CHAPTER 00</div><div class="tt-title">케이스 정렬</div><div class="tt-data">김대리 미션 · 미리보기</div></div>
+  <div class="tt-item"><div class="tt-time">CHAPTER 01</div><div class="tt-title">첫 시도</div><div class="tt-data">한계 체감</div></div>
+  <div class="tt-item"><div class="tt-time">CHAPTER 02</div><div class="tt-title">프롬프트 기본원칙</div><div class="tt-data">네 가지 · 1차 구성안</div></div>
+  <div class="tt-item"><div class="tt-time">CHAPTER 03</div><div class="tt-title">심층 리서치</div><div class="tt-data">조사 맡기고 검수</div></div>
+  <div class="tt-item"><div class="tt-time">CHAPTER 04</div><div class="tt-title">자료 통합</div><div class="tt-data">마크다운 읽고 · 정리</div></div>
+  <div class="tt-item"><div class="tt-time">CHAPTER 05</div><div class="tt-title">마스터프롬프트</div><div class="tt-data">AI 요청 + AI 보강</div></div>
+  <div class="tt-item"><div class="tt-time">CHAPTER 06</div><div class="tt-title">보고서 작성</div><div class="tt-data">근거 규칙 · 대조</div></div>
+  <div class="tt-item"><div class="tt-time">CHAPTER 07</div><div class="tt-title">내 스타일 마스터</div><div class="tt-data">스타일 추출·재사용</div></div>
+  <div class="tt-item"><div class="tt-time">CHAPTER 08</div><div class="tt-title">프로젝트 자산화</div><div class="tt-data">한 줄 호출로 재사용</div></div>
 </div>
 
 
 <!-- ============================================================
-     PART 00 · 케이스
+     CHAPTER 00 · 케이스
 ============================================================ -->
 <section class="module" id="p0">
   <div class="mod-head">
-    <span class="mod-num">PART 00</span>
+    <span class="mod-num">CHAPTER 00</span>
     <span class="mod-time">케이스 정렬</span>
   </div>
   <h2 class="mod-title">오늘의 미션 : 김대리의 「신규 거래처 발굴 전략 보고서」<small>회의록 · 이전 분기 보고서 · 외부 리서치를 합쳐 7섹션 보고서를 끝까지 완성합니다</small></h2>
@@ -1715,7 +1716,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
       <div class="flow3-col flow3-core">
         <div class="flow3-cap">오늘 하는 일</div>
         <div class="flow3-big">프롬프트<br>엔지니어링</div>
-        <div class="flow3-small">PART 00~08 · 한 케이스 완주</div>
+        <div class="flow3-small">CHAPTER 00~08 · 한 케이스 완주</div>
       </div>
       <div class="flow3-arrow">&rarr;</div>
       <div class="flow3-col flow3-out">
@@ -1743,7 +1744,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
     <thead><tr><th width="34%">보고서 섹션</th><th width="40%">무엇으로 채우나</th><th width="26%">재료가 오는 곳</th></tr></thead>
     <tbody>
       <tr><td><b>1. 배경 및 목적</b></td><td>매출 부진 · 거래처 의존도 · 본부 KPI</td><td>회의록</td></tr>
-      <tr><td><b>2. 후보 거래처 개요</b></td><td>후보 3곳 비교표</td><td>PART 03에서 조사</td></tr>
+      <tr><td><b>2. 후보 거래처 개요</b></td><td>후보 3곳 비교표</td><td>CHAPTER 03에서 조사</td></tr>
       <tr><td><b>3. 선정 기준</b></td><td>후보를 고른 기준</td><td>회의록 · 조사 결과</td></tr>
       <tr><td><b>4. 후보별 상세 분석</b> &mdash; 핵심 1</td><td>후보별 회사 개요와 fit 평가</td><td>조사 결과</td></tr>
       <tr><td><b>5. 접근 전략</b> &mdash; 핵심 2</td><td>컨택 순서 · 채널 · 첫 미팅 메시지</td><td>조사 결과 · 내 판단</td></tr>
@@ -1752,16 +1753,16 @@ p code, li code, td code, .tip-box code, .warn-box code {
     </tbody>
   </table>
 
-  <p class="p-lead" style="margin-top:24px;">이전 분기 보고서는 내용이 아니라 <b>모양</b>(섹션 순서 · 문체 · 표)을 알려 주는 예시로 씁니다. 재료가 모이면 PART 06에서 근거 규칙을 걸고 본문을 씁니다. 보고서를 완성한 뒤에는 일한 방식을 남기고(PART 07), 프로젝트에 담아 다음 분기에는 한 줄로 부릅니다(PART 08).</p>
+  <p class="p-lead" style="margin-top:24px;">이전 분기 보고서는 내용이 아니라 <b>모양</b>(섹션 순서 · 문체 · 표)을 알려 주는 예시로 씁니다. 재료가 모이면 CHAPTER 06에서 근거 규칙을 걸고 본문을 씁니다. 보고서를 완성한 뒤에는 일한 방식을 남기고(CHAPTER 07), 프로젝트에 담아 다음 분기에는 한 줄로 부릅니다(CHAPTER 08).</p>
 </section>
 
 
 <!-- ============================================================
-     PART 01 · 막연한 첫 시도
+     CHAPTER 01 · 막연한 첫 시도
 ============================================================ -->
 <section class="module" id="p1">
   <div class="mod-head">
-    <span class="mod-num">PART 01</span>
+    <span class="mod-num">CHAPTER 01</span>
     <span class="mod-time">첫 시도</span>
   </div>
   <h2 class="mod-title">평범한 입력은 평범한 출력을 만든다<small>평소처럼 한 줄로 시켜 봅니다 &mdash; 어디서 막히는지 직접 확인합니다</small></h2>
@@ -1769,7 +1770,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
   <div class="breath-lg"></div>
 
   <h3 class="h-lead" id="p1-trial">1-1. 평범한 입력의 한계 &mdash; 김대리의 첫 시도</h3>
-  <p class="p-lead">회의를 마치고 자리에 돌아온 김대리는 평소처럼 ChatGPT를 열고 한 줄로 시킵니다. 여러분도 지금 ChatGPT를 열고 <b>이 한 줄을 그대로 입력</b>해 보세요. 결과 창은 닫지 말고 둡니다 &mdash; PART 02에서 기본원칙을 적용한 결과와 나란히 비교합니다.</p>
+  <p class="p-lead">회의를 마치고 자리에 돌아온 김대리는 평소처럼 ChatGPT를 열고 한 줄로 시킵니다. 여러분도 지금 ChatGPT를 열고 <b>이 한 줄을 그대로 입력</b>해 보세요. 결과 창은 닫지 말고 둡니다 &mdash; CHAPTER 02에서 기본원칙을 적용한 결과와 나란히 비교합니다.</p>
 
   <div class="prompt-block">
     <div class="prompt-header"><span class="prompt-label">PROMPT 1 &mdash; 김대리의 첫 시도 (막연한 한 줄)</span><button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
@@ -1808,17 +1809,17 @@ p code, li code, td code, .tip-box code, .warn-box code {
   <div class="spotlight">
     <div class="sp-eyebrow">오늘 가장 중요한 한 문장</div>
     <div class="sp-headline">지금 결과가 평범한 이유는<br>AI 성능이 아니라 <em>우리가 평범하게 시켰기</em> 때문입니다</div>
-    <div class="sp-detail">좋은 프롬프트는 길게 쓰는 기술이 아니라, AI가 추측하지 않도록 <b>판단 기준을 주는 기술</b>입니다. 다음 PART에서 이 네 빈칸을 채웁니다.</div>
+    <div class="sp-detail">좋은 프롬프트는 길게 쓰는 기술이 아니라, AI가 추측하지 않도록 <b>판단 기준을 주는 기술</b>입니다. 다음 CHAPTER에서 이 네 빈칸을 채웁니다.</div>
   </div>
 </section>
 
 
 <!-- ============================================================
-     PART 02 · 프롬프트의 기본 + 기획안 초안
+     CHAPTER 02 · 프롬프트의 기본 + 기획안 초안
 ============================================================ -->
 <section class="module" id="p2">
   <div class="mod-head">
-    <span class="mod-num">PART 02</span>
+    <span class="mod-num">CHAPTER 02</span>
     <span class="mod-time">프롬프트 기본원칙 → 보고서 1차 구성안</span>
   </div>
   <h2 class="mod-title">프롬프트의 기본원칙 : 지시문 + 맥락 + 자료 + 출력 형식<small>이 기본기로 김대리의 보고서 1차 구성안까지 만듭니다</small></h2>
@@ -1827,7 +1828,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <!-- ▶ 2-1 -->
   <h3 class="h-lead" id="p2-formula">2-1. 프롬프트의 기본원칙 &mdash; 적어도 이 네 가지</h3>
-  <p class="p-lead">PART 01의 네 빈칸을 직접 채워 주는 것이 프롬프트의 기본입니다. <b>어떤 요청이든 적어도 이 네 가지는 넣어 줍니다.</b></p>
+  <p class="p-lead">CHAPTER 01의 네 빈칸을 직접 채워 주는 것이 프롬프트의 기본입니다. <b>어떤 요청이든 적어도 이 네 가지는 넣어 줍니다.</b></p>
 
   <div class="principles">
     <div class="formula-card f1">
@@ -1886,11 +1887,11 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <!-- ▶ 2-2 -->
   <h3 class="h-lead" id="p2-context">2-2. 같은 AI, 다른 입력 &mdash; 결과가 어떻게 달라지나</h3>
-  <p class="p-lead">같은 AI에게 같은 보고서를 시켜도 입력이 다르면 결과가 달라집니다. PART 01의 한 줄과 기본원칙 네 가지를 채운 입력을 나란히 놓으면 이렇습니다.</p>
+  <p class="p-lead">같은 AI에게 같은 보고서를 시켜도 입력이 다르면 결과가 달라집니다. CHAPTER 01의 한 줄과 기본원칙 네 가지를 채운 입력을 나란히 놓으면 이렇습니다.</p>
 
   <div class="split-vis">
     <div class="split-card bad">
-      <span class="sv-tag">BEFORE · 한 줄 프롬프트 (PART 01)</span>
+      <span class="sv-tag">BEFORE · 한 줄 프롬프트 (CHAPTER 01)</span>
       <div class="sv-name">한 줄로 던지기</div>
       <div class="sv-prompt">"신규 거래처 발굴 전략 보고서 작성해줘"</div>
       <div class="sv-arrow">▼</div>
@@ -1905,7 +1906,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
       </div>
     </div>
     <div class="split-card good">
-      <span class="sv-tag">AFTER · 기본원칙 네 가지 (PART 02)</span>
+      <span class="sv-tag">AFTER · 기본원칙 네 가지 (CHAPTER 02)</span>
       <div class="sv-name">지시문 + 맥락 + 자료 + 출력 형식</div>
       <div class="sv-prompt">"1차 구성안 지시 + 보고 목적과 핵심 세 가지 + 회의록 · 이전 분기 보고서 첨부 + 7섹션 형식"</div>
       <div class="sv-arrow">▼</div>
@@ -1925,7 +1926,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <!-- ▶ 2-3 -->
   <h3 class="h-lead" id="p2-compare">2-3. 실습 &mdash; 기본원칙으로 보고서 1차 구성안 만들기</h3>
-  <p class="p-lead">PART 01의 결과 창은 그대로 두고 <b>브라우저 새 탭에서 새 채팅</b>을 엽니다. 자료 두 개를 내려받아 첨부한 뒤 PROMPT 2를 입력합니다. 회의록은 정리하지 않고 그대로 첨부합니다 &mdash; 보고서에 필요한 맥락이 그 안에 있습니다. 실습 자료는 가상입니다. 실제 업무에서는 회사 보안 기준에 따라 내부 수치와 거래처 이름을 가린 뒤 올립니다.</p>
+  <p class="p-lead">CHAPTER 01의 결과 창은 그대로 두고 <b>브라우저 새 탭에서 새 채팅</b>을 엽니다. 자료 두 개를 내려받아 첨부한 뒤 PROMPT 2를 입력합니다. 회의록은 정리하지 않고 그대로 첨부합니다 &mdash; 보고서에 필요한 맥락이 그 안에 있습니다. 실습 자료는 가상입니다. 실제 업무에서는 회사 보안 기준에 따라 내부 수치와 거래처 이름을 가린 뒤 올립니다.</p>
 
   <div class="resource">
     <div class="resource-icon"><span class="ri-emoji">🎙️</span><span class="ri-ext">TXT</span></div>
@@ -1980,7 +1981,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <div class="breath"></div>
 
-  <p class="p-lead">결과가 나오면 PART 01의 결과 창과 나란히 놓고 비교합니다.</p>
+  <p class="p-lead">결과가 나오면 CHAPTER 01의 결과 창과 나란히 놓고 비교합니다.</p>
 
   <div class="mock-doc draft">
     <div class="mock-doc-head">
@@ -2026,7 +2027,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <div class="breath"></div>
 
-  <p class="p-lead">구성안의 빈자리는 모두 한 가지를 가리킵니다 &mdash; <b>후보 거래처 조사</b>입니다. 회의록과 이전 분기 보고서는 손에 있고, 후보 거래처 정보만 없습니다. PART 03에서 심층 리서치로 채웁니다.</p>
+  <p class="p-lead">구성안의 빈자리는 모두 한 가지를 가리킵니다 &mdash; <b>후보 거래처 조사</b>입니다. 회의록과 이전 분기 보고서는 손에 있고, 후보 거래처 정보만 없습니다. CHAPTER 03에서 심층 리서치로 채웁니다.</p>
 
   <div class="breath"></div>
 
@@ -2038,7 +2039,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
     <div class="sample-text">
       <div class="s-meta">▶ 완성 예시 (가상)</div>
       <strong>샘플 · 김대리 완성 보고서 미리보기</strong>
-      <p>7섹션이 모두 채워진 보고서의 완성 예시입니다. PART 03부터 PART 06까지 채워 가는 흐름의 도착점입니다. 내 결과물과 비교하면서 톤 · 구조 · 표의 기준으로 씁니다.</p>
+      <p>7섹션이 모두 채워진 보고서의 완성 예시입니다. CHAPTER 03부터 CHAPTER 06까지 채워 가는 흐름의 도착점입니다. 내 결과물과 비교하면서 톤 · 구조 · 표의 기준으로 씁니다.</p>
     </div>
     <a class="sample-btn" href="교안_자료/앵커_완성보고서_미리보기.docx" download>미리보기 받기</a>
   </div>
@@ -2046,26 +2047,26 @@ p code, li code, td code, .tip-box code, .warn-box code {
   <div class="breath-lg"></div>
 
   <div class="spotlight">
-    <div class="sp-eyebrow">PART 02 정리</div>
+    <div class="sp-eyebrow">CHAPTER 02 정리</div>
     <div class="sp-headline">지시문 + 맥락 + 자료 + 출력 형식 &mdash;<br>이 네 가지가 <em>오늘 하루의 뼈대</em>입니다</div>
-    <div class="sp-detail">자료에 맡길 것은 자료에 맡기고 내 의도만 분명히 적으면 1차 구성안이 나옵니다. 손에 없는 자료는 PART 03의 심층 리서치로 채우고, 이후 마크다운(04) &rarr; 마스터프롬프트(05) &rarr; 본문 작성(06) &rarr; 자산화(07 · 08)로 이어집니다.</div>
+    <div class="sp-detail">자료에 맡길 것은 자료에 맡기고 내 의도만 분명히 적으면 1차 구성안이 나옵니다. 손에 없는 자료는 CHAPTER 03의 심층 리서치로 채우고, 이후 마크다운(04) &rarr; 마스터프롬프트(05) &rarr; 본문 작성(06) &rarr; 자산화(07 · 08)로 이어집니다.</div>
   </div>
 </section>
 
 
 <!-- ============================================================
-     PART 03 · 심층 리서치 (조사는 맡기고, 검수는 내가)
+     CHAPTER 03 · 심층 리서치 (조사는 맡기고, 검수는 내가)
 ============================================================ -->
 <section class="module" id="p3">
   <div class="mod-head">
-    <span class="mod-num">PART 03</span>
+    <span class="mod-num">CHAPTER 03</span>
     <span class="mod-time">심층 리서치</span>
   </div>
   <h2 class="mod-title">심층 리서치로 후보 거래처 3곳을 발굴한다<small>1차 구성안에서 비워둔 자리를 본문 데이터로 채웁니다</small></h2>
 
   <div class="breath-lg"></div>
 
-  <p class="p-lead">PART 02에서 만든 1차 구성안에는 <b>후보 거래처 자리가 비어 있었습니다.</b> 하나하나 검색해 채우려면 시간이 꽤 드는 일입니다. 이번 PART에서는 이 조사를 ChatGPT의 <b>심층 리서치(Deep Research)</b>에 맡깁니다. 다만 결과를 확인 없이 본부 회의 보고서에 넣을 수는 없습니다. 그래서 여기서부터 보고서를 완성할 때까지 꿰는 원칙은 하나입니다 &mdash; <b>맡기되, 쥔다.</b> 이번 PART에서는 <b>조사는 맡기고, 검수는 내가</b> 합니다.</p>
+  <p class="p-lead">CHAPTER 02에서 만든 1차 구성안에는 <b>후보 거래처 자리가 비어 있었습니다.</b> 하나하나 검색해 채우려면 시간이 꽤 드는 일입니다. 이번 CHAPTER에서는 이 조사를 ChatGPT의 <b>심층 리서치(Deep Research)</b>에 맡깁니다. 다만 결과를 확인 없이 본부 회의 보고서에 넣을 수는 없습니다. 그래서 여기서부터 보고서를 완성할 때까지 꿰는 원칙은 하나입니다 &mdash; <b>맡기되, 쥔다.</b> 이번 CHAPTER에서는 <b>조사는 맡기고, 검수는 내가</b> 합니다.</p>
 
   <div class="breath"></div>
 
@@ -2276,24 +2277,24 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <!-- 핵심 한 문장 -->
   <div class="spotlight">
-    <div class="sp-eyebrow">PART 03 정리</div>
+    <div class="sp-eyebrow">CHAPTER 03 정리</div>
     <div class="sp-headline">조사는 맡기고,<br><em>검수는 내가</em></div>
     <div class="sp-detail">심층 리서치는 계획을 보여 주고, 시간을 들여 조사해 출처 달린 보고서를 납품합니다. 핵심 수치는 출처를 열어 직접 확인하고, 사실과 해석을 나눠 씁니다. <b>그런데 방금 받은 md 파일은 어떤 형식일까요?</b></div>
   </div>
 </section>
 <!-- ============================================================
-     PART 04 · 자료 통합 (작성은 맡기고, 구조는 내가)
+     CHAPTER 04 · 자료 통합 (작성은 맡기고, 구조는 내가)
 ============================================================ -->
 <section class="module" id="p4">
   <div class="mod-head">
-    <span class="mod-num">PART 04</span>
+    <span class="mod-num">CHAPTER 04</span>
     <span class="mod-time">자료 통합 — 마크다운</span>
   </div>
   <h2 class="mod-title">받은 보고서를 읽고, 마크다운으로 정리합니다<small>마크다운은 외우는 문법이 아니라 읽고 &middot; 시키고 &middot; 고치는 문법입니다</small></h2>
 
   <div class="breath-lg"></div>
 
-  <p class="p-lead">방금 받은 리서치 결과는 md 파일입니다. 길고, 다음 PART들에서 AI에게 다시 넘겨야 합니다. 이번 PART에서는 <b>작성은 맡기고, 구조는 내가</b> 정합니다.</p>
+  <p class="p-lead">방금 받은 리서치 결과는 md 파일입니다. 길고, 다음 CHAPTER들에서 AI에게 다시 넘겨야 합니다. 이번 CHAPTER에서는 <b>작성은 맡기고, 구조는 내가</b> 정합니다.</p>
 
   <div class="breath"></div>
 
@@ -2599,23 +2600,23 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <!-- ▶ 4-6. 자료 패키지 -->
   <h3 class="h-lead" id="p4-pack">4-6. 자료 패키지 &mdash; 한 번 정리해 계속 쓴다</h3>
-  <p class="p-lead">방금 만든 md는 한 번 쓰고 끝나지 않습니다. PART 05에서는 마스터프롬프트의 재료, PART 06에서는 보고서 본문의 재료, PART 08에서는 프로젝트의 파일이 됩니다. 그래서 <b>회의록(원본) + 이전 분기 보고서(예시) + 리서치 정리물(마크다운)</b> 3종을 한 폴더에 모아 둡니다.</p>
+  <p class="p-lead">방금 만든 md는 한 번 쓰고 끝나지 않습니다. CHAPTER 05에서는 마스터프롬프트의 재료, CHAPTER 06에서는 보고서 본문의 재료, CHAPTER 08에서는 프로젝트의 파일이 됩니다. 그래서 <b>회의록(원본) + 이전 분기 보고서(예시) + 리서치 정리물(마크다운)</b> 3종을 한 폴더에 모아 둡니다.</p>
 
   <div class="visual">
-    <svg viewBox="0 0 880 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="회의록, 이전 분기 보고서, 리서치 정리물 3종을 한 묶음으로 모아 PART 05 · 06 · 08에서 계속 쓰는 흐름">
+    <svg viewBox="0 0 880 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="회의록, 이전 분기 보고서, 리서치 정리물 3종을 한 묶음으로 모아 CHAPTER 05 · 06 · 08에서 계속 쓰는 흐름">
       <g transform="translate(20,30)">
         <rect width="220" height="60" rx="6" fill="#FFF3E6" stroke="#FF8B45" stroke-width="1.5"/>
-        <text x="110" y="22" font-family="Paperlogy" font-size="10" font-weight="700" fill="#999" text-anchor="middle" letter-spacing="1">PART 02 원본</text>
+        <text x="110" y="22" font-family="Paperlogy" font-size="10" font-weight="700" fill="#999" text-anchor="middle" letter-spacing="1">CHAPTER 02 원본</text>
         <text x="110" y="44" font-family="Paperlogy" font-size="13" font-weight="700" fill="#C24E12" text-anchor="middle">회의록 (STT)</text>
       </g>
       <g transform="translate(20,120)">
         <rect width="220" height="60" rx="6" fill="#FFF3E6" stroke="#FF8B45" stroke-width="1.5"/>
-        <text x="110" y="22" font-family="Paperlogy" font-size="10" font-weight="700" fill="#999" text-anchor="middle" letter-spacing="1">PART 02 첨부물</text>
+        <text x="110" y="22" font-family="Paperlogy" font-size="10" font-weight="700" fill="#999" text-anchor="middle" letter-spacing="1">CHAPTER 02 첨부물</text>
         <text x="110" y="44" font-family="Paperlogy" font-size="13" font-weight="700" fill="#C24E12" text-anchor="middle">이전 분기 보고서 (DOCX)</text>
       </g>
       <g transform="translate(20,210)">
         <rect width="220" height="60" rx="6" fill="#FFF3E6" stroke="#FF8B45" stroke-width="1.5"/>
-        <text x="110" y="22" font-family="Paperlogy" font-size="10" font-weight="700" fill="#999" text-anchor="middle" letter-spacing="1">PART 04 산출물</text>
+        <text x="110" y="22" font-family="Paperlogy" font-size="10" font-weight="700" fill="#999" text-anchor="middle" letter-spacing="1">CHAPTER 04 산출물</text>
         <text x="110" y="44" font-family="Paperlogy" font-size="13" font-weight="700" fill="#C24E12" text-anchor="middle">리서치 정리물 (MD)</text>
       </g>
       <line x1="250" y1="60" x2="310" y2="140" stroke="#999" stroke-width="2"/>
@@ -2639,28 +2640,28 @@ p code, li code, td code, .tip-box code, .warn-box code {
         <text x="20" y="102" font-family="Paperlogy" font-size="13" font-weight="700" fill="#1A1A1A">08 프로젝트 파일</text>
       </g>
     </svg>
-    <div class="visual-caption">PART 05는 <b>새 채팅을 열고 세 파일을 함께 첨부</b>해 시작합니다.</div>
+    <div class="visual-caption">CHAPTER 05는 <b>새 채팅을 열고 세 파일을 함께 첨부</b>해 시작합니다.</div>
   </div>
 
   <div class="breath"></div>
 
-  <p class="p-lead"><b>최종 문서가 한글 &middot; 워드여도 괜찮습니다.</b> 마크다운은 AI와 주고받는 중간 형식이고, 최종 보고서는 PART 06에서 워드로 옮깁니다. 붙였을 때 <code>**</code>, <code>##</code>가 남으면 4-4처럼 기호 없이 써 달라고 하면 됩니다.</p>
+  <p class="p-lead"><b>최종 문서가 한글 &middot; 워드여도 괜찮습니다.</b> 마크다운은 AI와 주고받는 중간 형식이고, 최종 보고서는 CHAPTER 06에서 워드로 옮깁니다. 붙였을 때 <code>**</code>, <code>##</code>가 남으면 4-4처럼 기호 없이 써 달라고 하면 됩니다.</p>
 
   <div class="breath-lg"></div>
 
   <!-- 핵심 한 문장 -->
   <div class="spotlight">
-    <div class="sp-eyebrow">PART 04 정리</div>
+    <div class="sp-eyebrow">CHAPTER 04 정리</div>
     <div class="sp-headline">작성은 맡기고,<br><em>구조는 내가</em></div>
-    <div class="sp-detail">마크다운은 AI가 쓰는 형식이자 AI에게 넘기는 형식입니다. 구조를 표시해 두면 사람은 뼈대를 바로 훑고, AI에게는 한 칸을 가리켜 시킬 수 있습니다. <b>다음 PART의 마스터프롬프트도 같습니다 &mdash; 작성은 AI에게 맡기고, 구조는 내가 확인합니다.</b></div>
+    <div class="sp-detail">마크다운은 AI가 쓰는 형식이자 AI에게 넘기는 형식입니다. 구조를 표시해 두면 사람은 뼈대를 바로 훑고, AI에게는 한 칸을 가리켜 시킬 수 있습니다. <b>다음 CHAPTER의 마스터프롬프트도 같습니다 &mdash; 작성은 AI에게 맡기고, 구조는 내가 확인합니다.</b></div>
   </div>
 </section>
 <!-- ============================================================
-     PART 05 · 구조화 프롬프트 만들기 (AI에게 요청)
+     CHAPTER 05 · 구조화 프롬프트 만들기 (AI에게 요청)
 ============================================================ -->
 <section class="module" id="p5">
   <div class="mod-head">
-    <span class="mod-num">PART 05</span>
+    <span class="mod-num">CHAPTER 05</span>
     <span class="mod-time">마스터프롬프트 — AI에게 만들어 달라고 요청</span>
   </div>
   <h2 class="mod-title">프롬프트를 쓰지 말고, 만들어 달라고 요청합니다<small>최소 입력만 던지면 AI가 맥락을 보강해 구조화된 마스터프롬프트로 정리해줍니다</small></h2>
@@ -2669,7 +2670,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <!-- 5-1. 왜 AI에게 요청하는가 -->
   <h3 class="h-lead" id="p5-why">5-1. 프롬프트 작성이 어려운 이유 &mdash; 가장 쉬운 해법</h3>
-  <p class="p-lead">PART 02 · 03 · 04를 거치면서 김대리는 프롬프트를 여러 번 작성했습니다. 그런데 실무자 입장에서 매번 <b>네 가지(지시문 · 맥락 · 자료 · 출력 형식)</b>를 다 채워 쓰는 건 부담스럽습니다. 다음 PART 보고서 본문 작성처럼 길고 복잡한 작업이면 더 그렇습니다. 가장 쉬운 해법은 <b>AI에게 "구조화된 프롬프트를 만들어달라"고 요청하는 것</b>입니다.</p>
+  <p class="p-lead">CHAPTER 02 · 03 · 04를 거치면서 김대리는 프롬프트를 여러 번 작성했습니다. 그런데 실무자 입장에서 매번 <b>네 가지(지시문 · 맥락 · 자료 · 출력 형식)</b>를 다 채워 쓰는 건 부담스럽습니다. 다음 CHAPTER 보고서 본문 작성처럼 길고 복잡한 작업이면 더 그렇습니다. 가장 쉬운 해법은 <b>AI에게 "구조화된 프롬프트를 만들어달라"고 요청하는 것</b>입니다.</p>
 
   <div class="visual" style="padding:36px 28px;">
     <div class="formula-grid" style="grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: stretch;">
@@ -2708,7 +2709,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 <span class="hl">[자료]</span>
 - 회의록_영업주간회의_STT.txt &rarr; 지시 배경 · 핵심 세 가지
 - 이전분기_신규거래처발굴보고서.docx &rarr; 7섹션 구조 · 문체의 예시
-- 리서치 정리물 (PART 04에서 만든 md) &rarr; 후보 3사 정보
+- 리서치 정리물 (CHAPTER 04에서 만든 md) &rarr; 후보 3사 정보
 
 <span class="hl">[출력 형식]</span>
 1. <code>#</code> 큰 섹션 &rarr; <code>##</code> 하위 항목 구조의 마크다운으로 정리
@@ -2721,7 +2722,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <!-- 5-3. AI가 만든 결과 -->
   <h3 class="h-lead" id="p5-result">5-3. AI가 만들어 준 마스터프롬프트 &mdash; 결과 예시</h3>
-  <p class="p-lead">AI는 김대리가 던진 최소 정보를 정리하면서, <b>빠뜨린 맥락을 영업 보고서 통상에 맞춰 자동으로 보강</b>해줍니다. <code>(AI 보강)</code> 표시로 어디가 AI가 더한 부분인지 명확히 보입니다. 이 결과를 검토하고 고쳐서 내 마스터프롬프트로 확정합니다. 빈칸(<code>[채워주세요]</code>)은 같은 채팅에서 답을 주거나 지워 달라고 한 뒤, 확정본을 md 파일로 내려받아 둡니다 &mdash; PART 08에서 프로젝트 지침에 넣습니다.</p>
+  <p class="p-lead">AI는 김대리가 던진 최소 정보를 정리하면서, <b>빠뜨린 맥락을 영업 보고서 통상에 맞춰 자동으로 보강</b>해줍니다. <code>(AI 보강)</code> 표시로 어디가 AI가 더한 부분인지 명확히 보입니다. 이 결과를 검토하고 고쳐서 내 마스터프롬프트로 확정합니다. 빈칸(<code>[채워주세요]</code>)은 같은 채팅에서 답을 주거나 지워 달라고 한 뒤, 확정본을 md 파일로 내려받아 둡니다 &mdash; CHAPTER 08에서 프로젝트 지침에 넣습니다.</p>
 
   <div class="md-output project-prompt">
     <div class="h1"># 마스터프롬프트: 신규 거래처 발굴 전략 보고서 본문 작성</div>
@@ -2766,24 +2767,24 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <!-- 핵심 한 문장 -->
   <div class="spotlight">
-    <div class="sp-eyebrow">PART 05 정리</div>
+    <div class="sp-eyebrow">CHAPTER 05 정리</div>
     <div class="sp-headline">프롬프트를 <em>쓰는 게 아니라</em><br>만들어 달라고 요청하는 것이 가장 실용적입니다</div>
-    <div class="sp-detail"><b>짧은 요청 + 자료 첨부</b>만으로 AI가 맥락을 보강해 구조화된 마스터프롬프트로 정리해 줍니다. 이 결과는 PART 06 보고서 본문 작성과 PART 08 프로젝트에 그대로 다시 씁니다.</div>
+    <div class="sp-detail"><b>짧은 요청 + 자료 첨부</b>만으로 AI가 맥락을 보강해 구조화된 마스터프롬프트로 정리해 줍니다. 이 결과는 CHAPTER 06 보고서 본문 작성과 CHAPTER 08 프로젝트에 그대로 다시 씁니다.</div>
   </div>
 </section>
 <!-- ============================================================
-     PART 06 · 보고서 본문 작성 (근거 규칙)
+     CHAPTER 06 · 보고서 본문 작성 (근거 규칙)
 ============================================================ -->
 <section class="module" id="p6">
   <div class="mod-head">
-    <span class="mod-num">PART 06</span>
+    <span class="mod-num">CHAPTER 06</span>
     <span class="mod-time">보고서 본문 작성 — 근거 규칙</span>
   </div>
   <h2 class="mod-title">근거 규칙을 걸고 보고서를 씁니다<small>자료 패키지로 7섹션 보고서를 쓰게 하고, 근거를 대조한 뒤 고칠 섹션만 다시 시킵니다</small></h2>
 
   <div class="breath-lg"></div>
 
-  <p class="p-lead">지금 채팅에는 마스터프롬프트와 자료 세 개가 올라와 있습니다. 쓰는 일은 AI에게 맡길 수 있습니다. 남는 문제는 하나입니다 &mdash; <b>이 문장이 어느 자료의 어디에서 왔는가.</b> 이번 PART에서는 <b>쓰기는 맡기고, 근거는 내가</b> 쥡니다.</p>
+  <p class="p-lead">지금 채팅에는 마스터프롬프트와 자료 세 개가 올라와 있습니다. 쓰는 일은 AI에게 맡길 수 있습니다. 남는 문제는 하나입니다 &mdash; <b>이 문장이 어느 자료의 어디에서 왔는가.</b> 이번 CHAPTER에서는 <b>쓰기는 맡기고, 근거는 내가</b> 쥡니다.</p>
 
   <div class="breath"></div>
 
@@ -2805,7 +2806,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <!-- ▶ 6-2 -->
   <h3 class="h-lead" id="p6-write">6-2. 실습 &mdash; 근거 규칙을 걸고 보고서 쓰기</h3>
-  <p class="p-lead">PART 05에서 마스터프롬프트를 만든 <b>그 채팅에서 그대로 이어 갑니다.</b> 마스터프롬프트와 자료 패키지가 이미 올라와 있으므로, 근거 규칙을 걸어 7섹션을 한 번에 쓰게 합니다. 이 분량(워드로 예닐곱 쪽)은 한 번에 받아도 됩니다 &mdash; 수십 쪽짜리 문서라면 섹션을 나눠 호출합니다.</p>
+  <p class="p-lead">CHAPTER 05에서 마스터프롬프트를 만든 <b>그 채팅에서 그대로 이어 갑니다.</b> 마스터프롬프트와 자료 패키지가 이미 올라와 있으므로, 근거 규칙을 걸어 7섹션을 한 번에 쓰게 합니다. 이 분량(워드로 예닐곱 쪽)은 한 번에 받아도 됩니다 &mdash; 수십 쪽짜리 문서라면 섹션을 나눠 호출합니다.</p>
 
   <div class="prompt-block">
     <div class="prompt-header"><span class="prompt-label">PROMPT 6 &mdash; 근거 규칙을 걸고 보고서 작성</span><button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
@@ -2846,7 +2847,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <ol class="step-list">
     <li><b>회의록 숫자</b> &mdash; 1섹션의 <b>-15%</b>와 <b>72%</b>를 회의록에서 찾아 대조합니다. 근거에 적힌 시각([00:01:02] · [00:01:38])의 발언에 같은 숫자가 있어야 합니다.</li>
-    <li><b>리서치 숫자</b> &mdash; 2섹션 비교표에서 1순위 후보의 매출을 골라, 리서치 정리물에 적힌 출처를 PART 03에서 한 대로 열어 봅니다.</li>
+    <li><b>리서치 숫자</b> &mdash; 2섹션 비교표에서 1순위 후보의 매출을 골라, 리서치 정리물에 적힌 출처를 CHAPTER 03에서 한 대로 열어 봅니다.</li>
     <li><b>딸려 온 예시</b> &mdash; 이전 분기 보고서에 있던 회사 이름이나 숫자가 본문에 들어와 있지 않은지 봅니다.</li>
   </ol>
 
@@ -2861,7 +2862,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <div class="breath"></div>
 
-  <p class="p-lead">"없다"고 답하면 규칙이 지켜진 것입니다. 틀린 근거나 빠진 근거를 찾았다면 전체를 다시 받지 않고 <b>그 섹션만</b> 가리켜 다시 시킵니다 &mdash; PART 04에서 본 '고친다'입니다.</p>
+  <p class="p-lead">"없다"고 답하면 규칙이 지켜진 것입니다. 틀린 근거나 빠진 근거를 찾았다면 전체를 다시 받지 않고 <b>그 섹션만</b> 가리켜 다시 시킵니다 &mdash; CHAPTER 04에서 본 '고친다'입니다.</p>
 
   <div class="prompt-block">
     <div class="prompt-header"><span class="prompt-label">PROMPT 6-2 &mdash; 한 섹션만 골라 다시 요청</span><button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
@@ -2900,22 +2901,22 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <div class="breath"></div>
 
-  <p class="p-lead">검토가 끝나면 "전체를 하나로 이어 워드 파일(docx)로 만들어 줘"라고 하거나, 복사해 회사 양식 워드에 붙입니다. 붙였을 때 <code>**</code>, <code>##</code>가 남으면 "기호 없이 문단으로 써 줘"라고 다시 요청합니다. PART 02에서 받은 완성 예시와 나란히 놓고 구조 · 근거 표기 · 사실과 해석의 구분을 비교합니다.</p>
+  <p class="p-lead">검토가 끝나면 "전체를 하나로 이어 워드 파일(docx)로 만들어 줘"라고 하거나, 복사해 회사 양식 워드에 붙입니다. 붙였을 때 <code>**</code>, <code>##</code>가 남으면 "기호 없이 문단으로 써 줘"라고 다시 요청합니다. CHAPTER 02에서 받은 완성 예시와 나란히 놓고 구조 · 근거 표기 · 사실과 해석의 구분을 비교합니다.</p>
 
   <div class="breath-lg"></div>
 
   <div class="spotlight">
-    <div class="sp-eyebrow">PART 06 정리</div>
+    <div class="sp-eyebrow">CHAPTER 06 정리</div>
     <div class="sp-headline">쓰기는 맡기고,<br><em>근거는 내가</em></div>
-    <div class="sp-detail">근거를 달게 하고, 없으면 없다고 쓰게 하고, 사실과 해석을 나눕니다. 숫자는 원문과 대조하고, 틀린 곳은 그 섹션만 다시 시킵니다. <b>보고서가 끝난 이 채팅은 닫지 않습니다</b> &mdash; 다음 PART에서 내 작업 스타일을 꺼냅니다.</div>
+    <div class="sp-detail">근거를 달게 하고, 없으면 없다고 쓰게 하고, 사실과 해석을 나눕니다. 숫자는 원문과 대조하고, 틀린 곳은 그 섹션만 다시 시킵니다. <b>보고서가 끝난 이 채팅은 닫지 않습니다</b> &mdash; 다음 CHAPTER에서 내 작업 스타일을 꺼냅니다.</div>
   </div>
 </section>
 <!-- ============================================================
-     PART 07 · 내 스타일 마스터프롬프트 추출
+     CHAPTER 07 · 내 스타일 마스터프롬프트 추출
 ============================================================ -->
 <section class="module" id="p7">
   <div class="mod-head">
-    <span class="mod-num">PART 07</span>
+    <span class="mod-num">CHAPTER 07</span>
     <span class="mod-time">내 스타일 마스터프롬프트 추출</span>
   </div>
   <h2 class="mod-title">보고서가 완성된 채팅 안에 내 작업 스타일이 다 들어있습니다<small>한 번 더 요청하면 주제가 바뀌어도 그대로 쓸 수 있는 "내 스타일 마스터프롬프트"가 추출됩니다</small></h2>
@@ -2924,10 +2925,10 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <!-- 7-1. 보고서 완성된 채팅 = 내 스타일 저장소 -->
   <h3 class="h-lead" id="p7-extract">7-1. 보고서가 끝난 순간, 채팅 안에는 무엇이 있는가</h3>
-  <p class="p-lead">PART 06에서 김대리는 7섹션을 쓰게 하고, 근거를 대조하고, 고칠 섹션을 다시 시켰습니다. AI 입장에서 그 채팅창 안에는 김대리의 <b>작업 흐름·톤·구조 선호·수정 기준</b>이 모두 누적되어 있습니다. 이 정보를 그대로 흘려보내면 다음 보고서 작성에 다시 처음부터 시작해야 합니다. 한 번 더 요청해서 <b>"내 스타일이 담긴 마스터프롬프트"로 추출</b>합시다.</p>
+  <p class="p-lead">CHAPTER 06에서 김대리는 7섹션을 쓰게 하고, 근거를 대조하고, 고칠 섹션을 다시 시켰습니다. AI 입장에서 그 채팅창 안에는 김대리의 <b>작업 흐름·톤·구조 선호·수정 기준</b>이 모두 누적되어 있습니다. 이 정보를 그대로 흘려보내면 다음 보고서 작성에 다시 처음부터 시작해야 합니다. 한 번 더 요청해서 <b>"내 스타일이 담긴 마스터프롬프트"로 추출</b>합시다.</p>
 
   <table class="comp-table">
-    <thead><tr><th width="50%">PART 05 · 마스터프롬프트</th><th width="50%">PART 07 · 내 스타일 마스터프롬프트</th></tr></thead>
+    <thead><tr><th width="50%">CHAPTER 05 · 마스터프롬프트</th><th width="50%">CHAPTER 07 · 내 스타일 마스터프롬프트</th></tr></thead>
     <tbody>
       <tr><td>이번 「신규 거래처 발굴 보고서」 <b>전용</b></td><td>주제가 바뀌어도 유지되는 <b>내 작업 방식</b></td></tr>
       <tr><td>자사 영업본부 맥락 · 박본부장 핵심 강조 3가지 · 7섹션 양식</td><td>"근거를 달고 대조" 흐름 · "출처는 반드시 표기" 톤 · "결론 먼저 보이게" 구조</td></tr>
@@ -2937,13 +2938,13 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <div class="breath"></div>
 
-  <p class="p-lead">PART 05 마스터프롬프트가 <b>"이번 보고서의 맥락"</b>이라면, PART 07 내 스타일 마스터프롬프트는 <b>"내가 일하는 방식"</b>입니다. 둘 다 챙기면 다음 작업을 처음부터 다시 설명하지 않아도 됩니다.</p>
+  <p class="p-lead">CHAPTER 05 마스터프롬프트가 <b>"이번 보고서의 맥락"</b>이라면, CHAPTER 07 내 스타일 마스터프롬프트는 <b>"내가 일하는 방식"</b>입니다. 둘 다 챙기면 다음 작업을 처음부터 다시 설명하지 않아도 됩니다.</p>
 
   <div class="breath-lg"></div>
 
   <!-- 7-2. 내 스타일 추출 실습 -->
   <h3 class="h-lead" id="p7-style">7-2. 실습 &mdash; 내 스타일 마스터프롬프트 추출 요청</h3>
-  <p class="p-lead">PART 06에서 보고서 7섹션을 완성한 그 채팅창 그대로에 다음 프롬프트를 입력합니다. AI는 채팅 안에 누적된 작업 흐름을 분석해 <b>"내 스타일 마스터프롬프트"</b>로 정리해줍니다.</p>
+  <p class="p-lead">CHAPTER 06에서 보고서 7섹션을 완성한 그 채팅창 그대로에 다음 프롬프트를 입력합니다. AI는 채팅 안에 누적된 작업 흐름을 분석해 <b>"내 스타일 마스터프롬프트"</b>로 정리해줍니다.</p>
 
   <div class="prompt-block">
     <div class="prompt-header"><span class="prompt-label">PROMPT 7 &mdash; 내 스타일 마스터프롬프트 추출</span><button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
@@ -3013,20 +3014,20 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <!-- spotlight -->
   <div class="spotlight">
-    <div class="sp-eyebrow">PART 07 정리</div>
+    <div class="sp-eyebrow">CHAPTER 07 정리</div>
     <div class="sp-headline">보고서 끝난 채팅창은 <em>그냥 닫지 마세요</em><br>내 작업 스타일이 거기 다 들어있습니다</div>
-    <div class="sp-detail">한 번 더 요청해서 내 스타일 마스터프롬프트를 추출하면, <b>주제는 바뀌어도 작업 흐름이 그대로 유지되는 다음 보고서의 출발점</b>이 됩니다. 다음 PART 08에서 이것과 PART 05 마스터프롬프트를 프로젝트에 담습니다.</div>
+    <div class="sp-detail">한 번 더 요청해서 내 스타일 마스터프롬프트를 추출하면, <b>주제는 바뀌어도 작업 흐름이 그대로 유지되는 다음 보고서의 출발점</b>이 됩니다. 다음 CHAPTER 08에서 이것과 CHAPTER 05 마스터프롬프트를 프로젝트에 담습니다.</div>
   </div>
 </section>
 
 
 
 <!-- ============================================================
-     PART 08 · 프로젝트 자산화
+     CHAPTER 08 · 프로젝트 자산화
 ============================================================ -->
 <section class="module" id="p8">
   <div class="mod-head">
-    <span class="mod-num">PART 08</span>
+    <span class="mod-num">CHAPTER 08</span>
     <span class="mod-time">프로젝트 자산화 — 다음 분기 바로 재사용</span>
   </div>
   <h2 class="mod-title">오늘 만든 흐름을 프로젝트에 담아 둡니다<small>마스터프롬프트와 자료 패키지를 프로젝트에 넣어 두면 다음 분기에는 한 줄 호출로 같은 보고서를 다시 만듭니다</small></h2>
@@ -3046,7 +3047,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
   <table class="comp-table">
     <thead><tr><th width="18%">종류</th><th width="46%">무엇을 하나</th><th width="36%">오늘 쓰는 곳</th></tr></thead>
     <tbody>
-      <tr><td><b>채팅</b></td><td>질문에 답한다</td><td>PART 01~07</td></tr>
+      <tr><td><b>채팅</b></td><td>질문에 답한다</td><td>CHAPTER 01~07</td></tr>
       <tr><td><b>프로젝트</b></td><td>지침 · 파일을 기억하고 정해진 형식으로 답한다</td><td>8-2 · 8-3 &mdash; 신규 거래처 발굴 비서</td></tr>
       <tr><td><b>Work</b></td><td>계획 → 조사 → 문서 작성까지 여러 단계를 이어서 한다</td><td>8-4 &mdash; 사람이 확인할 지점</td></tr>
     </tbody>
@@ -3066,8 +3067,8 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <ol class="step-list">
     <li><b>이름</b> &mdash; 왼쪽 사이드바에서 <b>프로젝트 → 새 프로젝트</b>를 누르고 이름을 「신규 거래처 발굴 비서」로 정합니다.</li>
-    <li><b>지침</b> &mdash; 프로젝트의 <b>••• → 프로젝트 설정</b>에서 지침 칸에 PROMPT 8을 붙여 넣습니다. 그 아래에 PART 05의 <b>마스터프롬프트</b>와 PART 07의 <b>내 스타일 마스터프롬프트</b>를 이어 붙입니다.</li>
-    <li><b>파일</b> &mdash; <b>자료 패키지</b>(회의록 · 이전 분기 보고서 · 리서치 정리물)와 오늘 완성한 보고서를 프로젝트 파일로 올립니다. 보고서를 끝까지 쓰지 못했다면 PART 02의 완성 예시(docx)를 대신 올립니다.</li>
+    <li><b>지침</b> &mdash; 프로젝트의 <b>••• → 프로젝트 설정</b>에서 지침 칸에 PROMPT 8을 붙여 넣습니다. 그 아래에 CHAPTER 05의 <b>마스터프롬프트</b>와 CHAPTER 07의 <b>내 스타일 마스터프롬프트</b>를 이어 붙입니다.</li>
+    <li><b>파일</b> &mdash; <b>자료 패키지</b>(회의록 · 이전 분기 보고서 · 리서치 정리물)와 오늘 완성한 보고서를 프로젝트 파일로 올립니다. 보고서를 끝까지 쓰지 못했다면 CHAPTER 02의 완성 예시(docx)를 대신 올립니다.</li>
   </ol>
 
   <div class="breath"></div>
@@ -3088,7 +3089,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 
   <!-- ▶ 8-3 -->
   <h3 class="h-lead" id="p8-next">8-3. 다음 분기 활용 &mdash; 한 줄 호출</h3>
-  <p class="p-lead">프로젝트가 만들어지면 다음 분기에는 같은 작업을 처음부터 다시 하지 않습니다. 프로젝트 안에서 새 채팅을 열고 <b>새 자료만 첨부</b>한 뒤 한 줄로 부릅니다. 오늘은 PART 03에서 받은 리서치 결과 파일을 '이번 분기 새 자료'라고 치고 첨부합니다.</p>
+  <p class="p-lead">프로젝트가 만들어지면 다음 분기에는 같은 작업을 처음부터 다시 하지 않습니다. 프로젝트 안에서 새 채팅을 열고 <b>새 자료만 첨부</b>한 뒤 한 줄로 부릅니다. 오늘은 CHAPTER 03에서 받은 리서치 결과 파일을 '이번 분기 새 자료'라고 치고 첨부합니다.</p>
 
   <div class="prompt-block">
     <div class="prompt-header"><span class="prompt-label">PROMPT 8-1 &mdash; 한 줄 호출 (프로젝트 안 새 채팅, 새 자료 첨부 후)</span><button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
@@ -3122,9 +3123,9 @@ p code, li code, td code, .tip-box code, .warn-box code {
   <table class="comp-table">
     <thead><tr><th width="22%">언제</th><th width="42%">무엇을 확인하나</th><th width="36%">오늘 배운 곳</th></tr></thead>
     <tbody>
-      <tr><td><b>시작 전</b></td><td>계획이 의뢰한 범위 · 후보 조건 · 출처 조건과 맞는지</td><td>PART 03 계획 확인</td></tr>
-      <tr><td><b>조사 후</b></td><td>후보 회사가 실제로 있는지, 핵심 수치 2개의 출처를 열어 원문 대조</td><td>PART 03 검수</td></tr>
-      <tr><td><b>작성 후</b></td><td>표의 숫자를 원본 자료와 대조, [해석] 표시 확인</td><td>PART 06 근거 대조</td></tr>
+      <tr><td><b>시작 전</b></td><td>계획이 의뢰한 범위 · 후보 조건 · 출처 조건과 맞는지</td><td>CHAPTER 03 계획 확인</td></tr>
+      <tr><td><b>조사 후</b></td><td>후보 회사가 실제로 있는지, 핵심 수치 2개의 출처를 열어 원문 대조</td><td>CHAPTER 03 검수</td></tr>
+      <tr><td><b>작성 후</b></td><td>표의 숫자를 원본 자료와 대조, [해석] 표시 확인</td><td>CHAPTER 06 근거 대조</td></tr>
       <tr><td><b>보내기 전</b></td><td>공유 · 발송 전에 내가 끝까지 읽고 승인</td><td>&mdash;</td></tr>
     </tbody>
   </table>
@@ -3134,7 +3135,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
   <div class="spotlight">
     <div class="sp-eyebrow">오늘의 정리</div>
     <div class="sp-headline">쓰고 찾는 일은 맡기고,<br><em>기준과 검수는 내가</em></div>
-    <div class="sp-detail">기본원칙 네 가지로 시키고(PART 02), 조사를 맡겨 검수하고(03), 구조를 읽고 정리하고(04), 프롬프트를 만들게 하고(05), 근거 규칙을 걸어 쓰고 대조한 뒤(06), 일한 방식과 자료를 프로젝트에 담았습니다(07 · 08). 맡기되, 쥔다 &mdash; 이 순서는 내 업무의 보고서에도 그대로 씁니다.</div>
+    <div class="sp-detail">기본원칙 네 가지로 시키고(CHAPTER 02), 조사를 맡겨 검수하고(03), 구조를 읽고 정리하고(04), 프롬프트를 만들게 하고(05), 근거 규칙을 걸어 쓰고 대조한 뒤(06), 일한 방식과 자료를 프로젝트에 담았습니다(07 · 08). 맡기되, 쥔다 &mdash; 이 순서는 내 업무의 보고서에도 그대로 씁니다.</div>
   </div>
 </section>
 
@@ -3144,7 +3145,7 @@ p code, li code, td code, .tip-box code, .warn-box code {
 <!-- 다음 페이지 이동 CTA -->
 <div class="page-nav-bottom">
   <a class="next-page-btn" href="excel.html">
-    <div class="next-page-meta">Page 2 · 업무자동화[엑셀편]</div>
+    <div class="next-page-meta">PART 2 · 업무자동화[엑셀편]</div>
     <div class="next-page-title">업무자동화[엑셀편]으로 이어가기</div>
     <div class="next-page-desc">프롬프트를 익혔다면, 이제 엑셀 함수부터 자동화까지 다섯 케이스로 손에 익힐 차례입니다.</div>
   </a>
@@ -3194,7 +3195,7 @@ if(overlay){
   overlay.addEventListener('click', function(){ sidebar.classList.remove('open'); overlay.classList.remove('show'); });
 }
 
-// 스크롤 스파이 — 현재 보고 있는 PART(nav-head)와 sub 항목을 동시에 하이라이트
+// 스크롤 스파이 — 현재 보고 있는 CHAPTER(nav-head)와 sub 항목을 동시에 하이라이트
 var sidebarLinks = Array.from(document.querySelectorAll('.sidebar-nav a[href^="#"]'));
 var linkMeta = [];
 var lastHead = null;

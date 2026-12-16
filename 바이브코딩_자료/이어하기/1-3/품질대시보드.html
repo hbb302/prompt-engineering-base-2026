@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>출하검사 품질 대시보드</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #25201d;
+    --subtle: #69625c;
+    --border: #eae4de;
+    --orange: #bc460d;
+    --bright: #f26b26;
+    --tint: #fff3e9;
+    --track: #f4f0ec;
+    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; }
+  button, input, select { font: inherit; }
+  button, select, input[type="date"] { min-height: 40px; }
+  button, .file-button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .wrap { width: min(1320px, calc(100% - 80px)); margin-inline: auto; }
+  .header { border-top: 4px solid var(--bright); border-bottom: 1px solid var(--border); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 28px 25px; }
+  .heading { display: flex; align-items: center; gap: 15px; }
+  .mark { display: flex; align-items: end; gap: 3px; background: var(--tint); padding: 12px; border-radius: 11px; flex-shrink: 0; }
+  .mark i { width: 4px; height: 9px; background: var(--bright); border-radius: 1px; }
+  .mark i:nth-child(2) { height: 14px; }
+  .mark i:nth-child(3) { height: 20px; background: var(--orange); }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: -.05em; }
+  h2 { font-size: 1.04rem; letter-spacing: -.025em; }
+  .local { color: var(--subtle); font-size: .8rem; margin-top: 4px; }
+  .file-button { display: inline-flex; align-items: center; gap: 9px; color: #fff; background: var(--orange); font-weight: 700; padding: 11px 15px; border: 0; border-radius: 8px; white-space: nowrap; }
+  .file-button:hover:enabled { background: #a53b09; }
+  .file-button:disabled { opacity: .65; cursor: wait; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  main { padding-block: 22px 44px; }
+  .filters, .panel, .metric { border: 1px solid var(--border); border-radius: 13px; }
+  .filters { padding: 15px 18px 13px; margin-bottom: 18px; background: #fdfbf9; }
+  .filter-grid { display: grid; grid-template-columns: 1fr 1.25fr 1fr 1fr auto; gap: 12px; align-items: end; padding: 0; border: 0; margin: 0; min-inline-size: 0; }
+  .filter-grid label { display: grid; gap: 6px; font-size: .78rem; color: var(--subtle); font-weight: 700; min-width: 0; }
+  .filter-grid select, .filter-grid input, .reset, #week-select { width: 100%; border: 1px solid #ddd5cd; border-radius: 7px; padding: 7px 10px; background: #fff; color: var(--ink); }
+  .filter-grid :disabled { color: var(--subtle); background: #f4f1ed; cursor: default; opacity: 1; }
+  .reset { font-size: .8rem; font-weight: 700; white-space: nowrap; }
+  .reset:hover:enabled { background: var(--tint); }
+  .status { font-size: .78rem; color: var(--subtle); min-height: 1.25em; margin-top: 10px; overflow-wrap: anywhere; }
+  .status.error { color: #a72b12; font-weight: 700; }
+  .connection { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 7px; }
+  .connection .status { margin-top: 0; }
+  #connection-note { margin-top: 4px; }
+  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .metric { padding: 17px 19px 15px; min-height: 117px; }
+  .metric dl { margin: 0; }
+  .metric dt { font-size: .84rem; color: var(--subtle); font-weight: 700; }
+  .metric dd { margin: 5px 0 0; font-variant-numeric: tabular-nums; font-weight: 800; font-size: clamp(1.65rem, 3.6vw, 2.45rem); letter-spacing: -.05em; line-height: 1.15; overflow-wrap: anywhere; }
+  .metric .caption { font-size: .76rem; color: var(--subtle); margin-top: 5px; line-height: 1.45; overflow-wrap: anywhere; }
+  .metric.focus { background: var(--tint); border-color: #f8d3b9; }
+  .metric.focus dt, .metric.focus dd { color: var(--orange); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .panel { min-width: 0; padding: 18px 20px; }
+  .panel-header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
+  .unit { color: var(--subtle); font-size: .76rem; }
+  .bars { display: grid; gap: 10px; min-height: 146px; align-content: start; }
+  .bar-row { display: grid; grid-template-columns: minmax(54px, 22%) minmax(0, 1fr) minmax(46px, auto); align-items: center; gap: 9px; min-height: 19px; font-size: .82rem; }
+  .bar-label { overflow-wrap: anywhere; }
+  .bar-value { text-align: right; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .track { background: var(--track); height: 10px; border-radius: 3px; }
+  .fill { height: 100%; border-radius: inherit; background: #f7ae79; }
+  .bar-row:first-child .fill { background: var(--bright); }
+  .bar-row:first-child .bar-label { font-weight: 750; }
+  .empty { display: grid; place-items: center; min-height: 146px; background: #faf8f6; color: var(--subtle); border: 1px dashed #e6ddd5; border-radius: 8px; font-size: .85rem; text-align: center; padding: 14px; }
+  .trend { margin-bottom: 16px; }
+  .legend { display: flex; gap: 8px 15px; flex-wrap: wrap; font-size: .77rem; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i, .week-rates i { width: 9px; height: 9px; display: inline-block; border-radius: 50%; flex-shrink: 0; }
+  .chart-scroll { overflow: auto; }
+  #weekly-chart { display: block; width: 100%; height: 215px; }
+  .week-detail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 15px; padding-top: 11px; }
+  .week-detail label { display: flex; align-items: center; gap: 8px; font-size: .78rem; color: var(--subtle); }
+  #week-select { width: auto; min-height: 33px; }
+  .week-rates { display: flex; flex-wrap: wrap; gap: 6px 15px; font-size: .78rem; }
+  .week-rates span { display: inline-flex; align-items: center; gap: 4px; }
+  .note { font-size: .76rem; color: var(--subtle); margin-top: 10px; line-height: 1.5; }
+  .table-scroll { overflow: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .84rem; min-width: 335px; }
+  th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  thead th { background: #f8f4f0; color: var(--subtle); }
+  th:first-child { text-align: left; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  td[colspan] { text-align: center; color: var(--subtle); }
+  @media (max-width: 840px) {
+    .wrap { width: calc(100% - 36px); }
+    .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .reset { justify-self: start; width: auto; }
+  }
+  @media (max-width: 640px) {
+    .header-inner { align-items: flex-start; flex-direction: column; gap: 13px; padding-block: 19px; }
+    .metrics { grid-template-columns: 1fr 1fr; gap: 9px; }
+    .metric { padding: 12px; min-height: 98px; }
+    .pair { grid-template-columns: 1fr; }
+    .panel { padding: 15px; }
+  }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap header-inner">
+    <div class="heading">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div><h1>출하검사 품질 대시보드</h1><p class="local">엑셀 파일은 이 브라우저에서만 처리합니다.</p></div>
+    </div>
+    <button class="file-button" id="connect-file" type="button"><span aria-hidden="true">↑</span> 엑셀 불러오기</button>
+    <input id="file-picker" type="file" accept=".xlsx" hidden>
+  </div>
+</header>
+<main class="wrap">
+  <section class="filters" aria-label="조회 조건">
+    <fieldset class="filter-grid" id="filters" disabled>
+      <legend class="visually-hidden">조회 조건</legend>
+      <label>라인<select id="line"><option value="">전체 라인</option></select></label>
+      <label>자재명<select id="material"><option value="">전체 자재</option></select></label>
+      <label>시작일<input id="start" type="date"></label>
+      <label>종료일<input id="end" type="date"></label>
+      <button class="reset" type="button" id="reset">필터 초기화</button>
+    </fieldset>
+    <p class="status" id="status" role="status">품질검사_데이터.xlsx를 선택하면 집계가 표시됩니다.</p>
+    <div id="connection" class="connection" hidden>
+      <p id="connected-file" class="status"></p>
+      <p class="status">마지막 갱신 <time id="last-refresh">—</time></p>
+    </div>
+    <p id="connection-note" class="status" role="status" hidden></p>
+  </section>
+  <section class="metrics" aria-label="주요 지표">
+    <div class="metric"><dl><dt>검사 건수</dt><dd id="inspection-count">—</dd></dl></div>
+    <div class="metric"><dl><dt>불합격 건수</dt><dd id="failure-count">—</dd></dl></div>
+    <div class="metric"><dl><dt>불합격률</dt><dd id="failure-rate">—</dd></dl></div>
+    <div class="metric focus"><dl><dt>불합격률이 가장 높은 라인</dt><dd id="highest-line">—</dd></dl><p id="highest-detail" class="caption"></p></div>
+  </section>
+  <div class="pair">
+    <section class="panel" aria-labelledby="line-title">
+      <div class="panel-header"><h2 id="line-title">라인별 불합격률</h2><span class="unit">불합격 / 검사</span></div>
+      <div role="list" class="bars" id="line-chart"><p class="empty">엑셀을 불러오면 표시됩니다.</p></div>
+    </section>
+    <section class="panel" aria-labelledby="defect-title">
+      <div class="panel-header"><h2 id="defect-title">불량유형 TOP 5</h2><span class="unit">불합격 건수</span></div>
+      <div role="list" class="bars" id="defect-chart"><p class="empty">엑셀을 불러오면 표시됩니다.</p></div>
+    </section>
+  </div>
+  <section class="panel trend" aria-labelledby="trend-title">
+    <div class="panel-header"><h2 id="trend-title">라인별 주간 불합격률 추이</h2><div class="legend" id="legend"></div></div>
+    <p class="empty" id="trend-empty">엑셀을 불러오면 표시됩니다.</p>
+    <div id="trend-content" hidden>
+      <div class="chart-scroll" id="chart-scroll">
+        <canvas id="weekly-chart" role="img" aria-label="라인별 주간 불합격률 선 차트. 아래 주 선택에서 각 라인의 수치를 확인할 수 있습니다."></canvas>
+      </div>
+      <div class="week-detail">
+        <label>주 시작일 <select id="week-select"></select></label>
+        <div class="week-rates" id="week-rates" aria-live="polite"></div>
+      </div>
+      <p class="note" id="week-change" hidden></p>
+      <p class="note">월요일~일요일 기준입니다. *는 조회 기간에 일부만 포함된 주입니다.</p>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="inspector-title">
+    <div class="panel-header"><h2 id="inspector-title">검사자별 현황</h2></div>
+    <div class="table-scroll"><table aria-labelledby="inspector-title">
+      <thead><tr><th scope="col">검사자</th><th scope="col">검사 건수</th><th scope="col">불합격 건수</th><th scope="col">불합격률</th></tr></thead>
+      <tbody id="inspector-table"><tr><td colspan="4">엑셀을 불러오면 표시됩니다.</td></tr></tbody>
+    </table></div>
+  </section>
+</main>
+<script>
+"use strict";
+
+const byId = id => document.getElementById(id);
+const picker = byId("file-picker");
+const connectButton = byId("connect-file");
+const lineInput = byId("line");
+const materialInput = byId("material");
+const startInput = byId("start");
+const endInput = byId("end");
+const weekInput = byId("week-select");
+const canvas = byId("weekly-chart");
+const number = new Intl.NumberFormat("ko-KR");
+const percent = new Intl.NumberFormat("ko-KR", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const textOrder = new Intl.Collator("ko", { numeric: true });
+const refreshTime = new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium", timeStyle: "medium" });
+const palette = ["#246a93", "#b84713", "#08786a", "#80549b", "#8c651d", "#8a4667"];
+const dayMs = 86400000;
+let source = null;
+let trend = null;
+let connection = null;
+const fixedDates = new Set();
+
+function message(value, isError = false) {
+  byId("status").textContent = value;
+  byId("status").classList.toggle("error", isError);
+}
+
+function connectionNote(value = "", isError = false) {
+  const note = byId("connection-note");
+  if (note.textContent !== value) note.textContent = value;
+  note.hidden = !value;
+  note.classList.toggle("error", isError);
+}
+
+function showConnection(fileName, automatic, refreshedAt) {
+  byId("connection").hidden = false;
+  byId("connected-file").textContent = (automatic ? "연결 파일 " : "불러온 파일 ") + fileName +
+    (automatic ? " · 3초마다 확인" : " · 수동 갱신");
+  const time = byId("last-refresh");
+  time.textContent = refreshedAt ? refreshTime.format(refreshedAt) : "—";
+  time.dateTime = refreshedAt ? refreshedAt.toISOString() : "";
+}
+
+function element(tag, value = "", className = "") {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  node.className = className;
+  return node;
+}
+
+function xmlChildren(node, name) {
+  return Array.from(node.children).filter(child => child.localName === name);
+}
+
+function xmlItems(node, name) {
+  return Array.from(node.getElementsByTagNameNS("*", name));
+}
+
+// Read only the OOXML ZIP members needed for this dashboard.
+function openZip(buffer) {
+  const bytes = new Uint8Array(buffer);
+  const view = new DataView(buffer);
+  const u16 = offset => view.getUint16(offset, true);
+  const u32 = offset => view.getUint32(offset, true);
+  const nameDecoder = new TextDecoder();
+  const invalid = "엑셀 파일 구조를 읽을 수 없습니다. 암호가 없는 .xlsx 파일을 선택해 주세요.";
+  let end = bytes.length - 22;
+  const earliest = Math.max(0, end - 65535);
+  while (end >= earliest && (u32(end) !== 0x06054b50 || end + 22 + u16(end + 20) !== bytes.length)) end--;
+  if (end < earliest || u16(end + 4) || u16(end + 6)) throw new Error(invalid);
+  const directory = u32(end + 16);
+  const directoryEnd = directory + u32(end + 12);
+  if (directoryEnd > end) throw new Error(invalid);
+  const entries = new Map();
+  let offset = directory;
+  for (let i = 0; i < u16(end + 10); i++) {
+    if (offset + 46 > directoryEnd || u32(offset) !== 0x02014b50) throw new Error(invalid);
+    const nameEnd = offset + 46 + u16(offset + 28);
+    const next = nameEnd + u16(offset + 30) + u16(offset + 32);
+    if (next > directoryEnd) throw new Error(invalid);
+    const name = nameDecoder.decode(bytes.subarray(offset + 46, nameEnd));
+    entries.set(name, {
+      flags: u16(offset + 8), method: u16(offset + 10), size: u32(offset + 20),
+      expanded: u32(offset + 24), local: u32(offset + 42)
+    });
+    offset = next;
+  }
+  return {
+    has: name => entries.has(name),
+    async text(name) {
+      const entry = entries.get(name);
+      if (!entry || (entry.flags & 1) || entry.local + 30 > directory || u32(entry.local) !== 0x04034b50) {
+        throw new Error(invalid);
+      }
+      const start = entry.local + 30 + u16(entry.local + 26) + u16(entry.local + 28);
+      if (start + entry.size > directory || entry.expanded > 64 * 1024 * 1024) {
+        throw new Error("읽을 수 있는 엑셀 시트 크기를 초과했거나 파일이 손상되었습니다.");
+      }
+      const compressed = bytes.subarray(start, start + entry.size);
+      const decoder = new TextDecoder();
+      if (entry.method === 0 && entry.size === entry.expanded) return decoder.decode(compressed);
+      if (entry.method !== 8) throw new Error(invalid);
+      let stream;
+      try {
+        stream = new DecompressionStream("deflate-raw");
+      } catch {
+        throw new Error("이 브라우저에서는 엑셀 압축을 풀 수 없습니다. 최신 Chrome 또는 Edge에서 열어 주세요.");
+      }
+      const reader = new Blob([compressed]).stream().pipeThrough(stream).getReader();
+      let total = 0;
+      let result = "";
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          total += value.byteLength;
+          if (total > entry.expanded) throw new Error(invalid);
+          result += decoder.decode(value, { stream: true });
+        }
+        if (total !== entry.expanded) throw new Error(invalid);
+        return result + decoder.decode();
+      } catch {
+        await reader.cancel().catch(() => {});
+        throw new Error(invalid);
+      }
+    }
+  };
+}
+
+async function readXml(zip, path) {
+  const text = await zip.text(path);
+  if (/<!DOCTYPE/i.test(text)) throw new Error("지원하지 않는 엑셀 XML 형식입니다.");
+  const doc = new DOMParser().parseFromString(text, "application/xml");
+  if (xmlItems(doc, "parsererror").length) throw new Error("엑셀 시트의 내용을 읽을 수 없습니다.");
+  return doc;
+}
+
+function partPath(target) {
+  if (!target || /^[a-z][a-z\d+.-]*:/i.test(target) || target.startsWith("//")) {
+    throw new Error("엑셀 시트의 위치를 확인할 수 없습니다.");
+  }
+  const path = target.startsWith("/") ? [] : ["xl"];
+  for (const segment of target.split("/")) {
+    if (segment === "..") path.pop();
+    else if (segment && segment !== ".") path.push(segment);
+  }
+  return path.join("/");
+}
+
+function stringCell(node) {
+  const parts = Array.from(node.children).flatMap(child => {
+    if (child.localName === "t") return [child];
+    return child.localName === "r" ? xmlChildren(child, "t") : [];
+  });
+  return parts.map(part => part.textContent).join("");
+}
+
+function cellValue(cell, shared) {
+  const kind = cell.getAttribute("t");
+  if (kind === "inlineStr") {
+    const inline = xmlChildren(cell, "is")[0];
+    return inline ? stringCell(inline).trim() : "";
+  }
+  const raw = xmlChildren(cell, "v")[0]?.textContent.trim() ?? "";
+  return kind === "s" && raw !== "" ? shared[Number(raw)] ?? "" : raw;
+}
+
+function dateKey(value, uses1904, isNumber) {
+  if (isNumber && /^\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(value)) {
+    const serial = Number(value);
+    // Round floating-point noise near midnight. The source is minute-precision.
+    const offset = Math.floor(serial + 1e-9);
+    if (!Number.isFinite(offset) || offset > 2958465 || (!uses1904 && offset < 1)) return "";
+    if (!uses1904 && offset === 60) return "";
+    const epoch = uses1904 ? Date.UTC(1904, 0, 1) : Date.UTC(1899, 11, offset < 60 ? 31 : 30);
+    const date = new Date(epoch + offset * dayMs);
+    const key = date.toISOString().slice(0, 10);
+    return /^\d{4}-\d{2}-\d{2}$/.test(key) ? key : "";
+  }
+  const match = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:$|[ T])/.exec(value);
+  if (!match) return "";
+  const key = match[1] + "-" + match[2].padStart(2, "0") + "-" + match[3].padStart(2, "0");
+  const parsed = new Date(key + "T00:00:00Z");
+  return Number.isFinite(+parsed) && parsed.toISOString().slice(0, 10) === key ? key : "";
+}
+
+async function readWorkbook(file) {
+  if (!/\.xlsx$/i.test(file.name)) throw new Error(".xlsx 형식의 엑셀 파일을 선택해 주세요.");
+  const zip = openZip(await file.arrayBuffer());
+  const [book, links] = await Promise.all([
+    readXml(zip, "xl/workbook.xml"),
+    readXml(zip, "xl/_rels/workbook.xml.rels")
+  ]);
+  const sheet = xmlItems(book, "sheet").find(node => node.getAttribute("name") === "품질검사");
+  if (!sheet) throw new Error("엑셀 파일에 ‘품질검사’ 시트가 없습니다.");
+  const relationId = Array.from(sheet.attributes).find(attr => attr.localName === "id")?.value;
+  const relations = xmlItems(links, "Relationship").filter(node => node.getAttribute("TargetMode") !== "External");
+  const sheetLink = relations.find(node => node.getAttribute("Id") === relationId);
+  const stringsLink = relations.find(node => node.getAttribute("Type").endsWith("/sharedStrings"));
+  const stringsPath = stringsLink ? partPath(stringsLink.getAttribute("Target")) : "xl/sharedStrings.xml";
+  const [worksheet, shared] = await Promise.all([
+    readXml(zip, partPath(sheetLink?.getAttribute("Target"))),
+    zip.has(stringsPath) ? readXml(zip, stringsPath).then(doc => xmlItems(doc, "si").map(stringCell)) : []
+  ]);
+  const uses1904 = ["1", "true"].includes(xmlItems(book, "workbookPr")[0]?.getAttribute("date1904"));
+  const sheetData = xmlItems(worksheet, "sheetData")[0];
+  if (!sheetData) throw new Error("품질검사 시트가 비어 있습니다.");
+  const rows = xmlChildren(sheetData, "row");
+  if (!rows.length) throw new Error("품질검사 시트가 비어 있습니다.");
+  const required = ["검사ID", "검사일시", "라인", "자재명", "검사자", "판정", "불량유형"];
+  const column = cell => cell.getAttribute("r").match(/^[A-Z]+/)?.[0];
+  const columns = new Map(xmlChildren(rows[0], "c").map(cell => [cellValue(cell, shared), column(cell)]));
+  const missing = required.filter(name => !columns.get(name));
+  if (missing.length) throw new Error("품질검사 시트에서 필요한 열을 찾을 수 없습니다. " + missing.join(", "));
+  const field = new Map(required.map(name => [columns.get(name), name]));
+  const records = [];
+  const ids = new Set();
+  let invalid = 0;
+  let duplicate = 0;
+  for (const row of rows.slice(1)) {
+    const values = new Map();
+    for (const cell of xmlChildren(row, "c")) {
+      const name = field.get(column(cell));
+      if (!name) continue;
+      const value = cellValue(cell, shared);
+      if (!value || cell.getAttribute("t") === "e") continue;
+      const kind = cell.getAttribute("t");
+      values.set(name, name === "검사일시" ? dateKey(value, uses1904, !kind || kind === "n") : value);
+    }
+    if (!values.size) continue;
+    const id = values.get("검사ID");
+    const date = values.get("검사일시");
+    const line = values.get("라인");
+    const material = values.get("자재명");
+    const verdict = values.get("판정");
+    if (!id || !date || !line || !material || !["합격", "불합격"].includes(verdict)) {
+      invalid++;
+      continue;
+    }
+    if (ids.has(id)) {
+      duplicate++;
+      continue;
+    }
+    ids.add(id);
+    records.push({
+      date, line, material, fail: verdict === "불합격",
+      inspector: values.get("검사자") || "미기재",
+      defect: values.get("불량유형") || "미기재"
+    });
+  }
+  if (!records.length) throw new Error("집계할 수 있는 검사 기록이 없습니다.");
+  records.sort((a, b) => a.date.localeCompare(b.date));
+  return {
+    name: file.name, records, invalid, duplicate,
+    first: records[0].date, last: records.at(-1).date,
+    lines: uniqueSorted(records, "line"), materials: uniqueSorted(records, "material")
+  };
+}
+
+function uniqueSorted(records, field) {
+  return [...new Set(records.map(row => row[field]))].sort(textOrder.compare);
+}
+
+function setOptions(input, all, values, selected) {
+  input.replaceChildren(new Option(all, ""), ...values.map(value => new Option(value, value)));
+  if (selected && !values.includes(selected)) input.add(new Option(selected, selected));
+  input.value = selected;
+}
+
+function setDates(start, end) {
+  const bounds = [source.first, source.last, start, end].filter(Boolean).sort();
+  for (const input of [startInput, endInput]) {
+    input.min = bounds[0];
+    input.max = bounds.at(-1);
+  }
+  startInput.value = start;
+  endInput.value = end;
+}
+
+function applyWorkbook(data, keepFilters) {
+  const line = keepFilters ? lineInput.value : "";
+  const material = keepFilters ? materialInput.value : "";
+  const savedStart = keepFilters && fixedDates.has(startInput) ? startInput.value : null;
+  const savedEnd = keepFilters && fixedDates.has(endInput) ? endInput.value : null;
+  source = data;
+  if (!keepFilters) {
+    weekInput.replaceChildren();
+    resetFilters();
+  } else {
+    setOptions(lineInput, "전체 라인", source.lines, line);
+    setOptions(materialInput, "전체 자재", source.materials, material);
+    const start = savedStart ?? (savedEnd && savedEnd < source.first ? savedEnd : source.first);
+    const end = savedEnd ?? (savedStart && savedStart > source.last ? savedStart : source.last);
+    setDates(start, end);
+    update();
+  }
+  byId("filters").disabled = false;
+}
+
+function resetFilters() {
+  fixedDates.clear();
+  setOptions(lineInput, "전체 라인", source.lines, "");
+  setOptions(materialInput, "전체 자재", source.materials, "");
+  setDates(source.first, source.last);
+  update();
+}
+
+function isoDay(ms) { return new Date(ms).toISOString().slice(0, 10); }
+function midnight(key) { return Date.parse(key + "T00:00:00Z"); }
+function monday(key) {
+  const day = new Date(midnight(key));
+  return day.getTime() - ((day.getUTCDay() + 6) % 7) * dayMs;
+}
+
+function tally(map, key, failed, defect) {
+  if (!map.has(key)) map.set(key, { name: key, total: 0, fail: 0, defects: new Map() });
+  const stat = map.get(key);
+  stat.total++;
+  if (failed) stat.fail++;
+  if (failed && defect) stat.defects.set(defect, (stat.defects.get(defect) || 0) + 1);
+}
+
+function sortedRates(map) {
+  return [...map.values()].sort((a, b) => {
+    if (!a.total || !b.total) return b.total - a.total || textOrder.compare(a.name, b.name);
+    return b.fail * a.total - a.fail * b.total || b.fail - a.fail || textOrder.compare(a.name, b.name);
+  });
+}
+
+function sortedDefects(map) {
+  return [...map].sort((a, b) => b[1] - a[1] || textOrder.compare(a[0], b[0]));
+}
+
+function drawBars(id, rows, empty) {
+  const chart = byId(id);
+  if (!rows.length) {
+    chart.replaceChildren(element("p", empty, "empty"));
+    return;
+  }
+  const top = Math.max(0, ...rows.map(row => row.value));
+  chart.replaceChildren(...rows.map(row => {
+    const item = element("div", "", "bar-row");
+    item.setAttribute("role", "listitem");
+    if (row.label) item.title = row.label;
+    const track = element("div", "", "track");
+    track.setAttribute("aria-hidden", "true");
+    const fill = element("div", "", "fill");
+    fill.style.width = (top ? row.value / top * 100 : 0) + "%";
+    track.append(fill);
+    item.append(element("span", row.name, "bar-label"), track, element("span", row.display, "bar-value"));
+    return item;
+  }));
+}
+
+function renderInspectors(rows) {
+  const table = byId("inspector-table");
+  if (!rows.length) {
+    const cell = element("td", "선택 조건에 해당하는 검사 기록이 없습니다.");
+    cell.colSpan = 4;
+    const row = document.createElement("tr");
+    row.append(cell);
+    table.replaceChildren(row);
+    return;
+  }
+  table.replaceChildren(...rows.map(stat => {
+    const row = document.createElement("tr");
+    const name = element("th", stat.name);
+    name.scope = "row";
+    row.append(name, element("td", number.format(stat.total)), element("td", number.format(stat.fail)),
+      element("td", percent.format(stat.fail / stat.total)));
+    return row;
+  }));
+}
+
+function lineColor(line) { return palette[source.lines.indexOf(line) % palette.length]; }
+function dot(color) {
+  const icon = element("i");
+  icon.style.backgroundColor = color;
+  icon.setAttribute("aria-hidden", "true");
+  return icon;
+}
+
+function setTrend(weeks, lines, hasRows) {
+  byId("trend-empty").hidden = hasRows;
+  byId("trend-content").hidden = !hasRows;
+  byId("trend-empty").textContent = "선택 조건에 해당하는 검사 기록이 없습니다.";
+  const legend = byId("legend");
+  if (!hasRows) {
+    trend = null;
+    legend.replaceChildren();
+    return;
+  }
+  legend.replaceChildren(...lines.map(line => {
+    const item = element("span");
+    item.append(dot(lineColor(line)), document.createTextNode(line + "라인"));
+    return item;
+  }));
+  const values = [...weeks.values()];
+  const prior = weekInput.value;
+  trend = { weeks: values, lines };
+  weekInput.replaceChildren(...values.map(week => new Option(week.key + (week.partial ? " *" : ""), week.key)));
+  const latestFull = values.findLast(week => !week.partial && week.stats.size);
+  weekInput.value = weeks.has(prior) ? prior : (latestFull ?? values.at(-1)).key;
+  renderWeek();
+}
+
+function renderWeek() {
+  if (!trend) return;
+  const week = trend.weeks[weekInput.selectedIndex];
+  const previous = trend.weeks[weekInput.selectedIndex - 1];
+  byId("week-rates").replaceChildren(...trend.lines.map(line => {
+    const stat = week.stats.get(line);
+    const item = element("span");
+    const figure = stat ? percent.format(stat.fail / stat.total) + " (" + number.format(stat.fail) + "/" + number.format(stat.total) + "건)" : "기록 없음";
+    item.append(dot(lineColor(line)), document.createTextNode(line + "라인 " + figure));
+    return item;
+  }));
+  renderWeekChange(week, previous);
+  drawTrend();
+}
+
+function renderWeekChange(week, previous) {
+  const summary = byId("week-change");
+  summary.hidden = true;
+  if (week.partial || !previous || previous.partial) return;
+  const increases = [];
+  for (const [line, current] of week.stats) {
+    const earlier = previous.stats.get(line);
+    if (earlier && current.fail > earlier.fail) {
+      increases.push({ line, earlier, current, change: current.fail - earlier.fail });
+    }
+  }
+  increases.sort((a, b) => b.change - a.change || textOrder.compare(a.line, b.line));
+  const best = increases[0];
+  if (!best) return;
+  const top = increases.filter(item => item.change === best.change);
+  const label = top.map(item => item.line).join("·") + "라인";
+  let detail = "";
+  if (top.length === 1) {
+    const deltas = new Map([...best.current.defects].map(([name, count]) => [
+      name, count - (best.earlier.defects.get(name) || 0)
+    ]));
+    const [type, increase] = sortedDefects(deltas)[0];
+    detail = " (" + number.format(best.earlier.fail) + "건 → " + number.format(best.current.fail) +
+      "건) · " + type + " +" + number.format(increase) + "건";
+  }
+  summary.textContent = "전주 대비 불합격 증가가 가장 큰 라인 " + label +
+    " +" + number.format(best.change) + "건" + detail;
+  summary.hidden = false;
+}
+
+function drawTrend() {
+  if (!trend) return;
+  const { weeks, lines } = trend;
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  if (!width || !height) return;
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale, scale);
+  const margin = { left: 48, right: 22, top: 11, bottom: 28 };
+  const plotWidth = width - margin.left - margin.right;
+  const plotHeight = height - margin.top - margin.bottom;
+  const maxRate = weeks.reduce((max, week) =>
+    Math.max(max, ...Array.from(week.stats.values(), stat => stat.fail / stat.total)), 0);
+  const steps = [.005, .01, .02, .025, .05, .1, .125, .2, .25];
+  const step = steps.find(value => value * 4 >= maxRate);
+  const upper = step * 4;
+  const x = i => margin.left + (weeks.length === 1 ? plotWidth / 2 : i * plotWidth / (weeks.length - 1));
+  const y = value => margin.top + (1 - value / upper) * plotHeight;
+  const selected = weekInput.selectedIndex;
+  ctx.fillStyle = "#fff2e8";
+  const band = Math.min(30, plotWidth / weeks.length);
+  ctx.fillRect(x(selected) - band / 2, margin.top, band, plotHeight);
+  ctx.font = '11px "Malgun Gothic", system-ui, sans-serif';
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "right";
+  for (let i = 0; i <= 4; i++) {
+    const tick = i * step;
+    ctx.fillStyle = "#69625c";
+    ctx.fillText(percent.format(tick), margin.left - 7, y(tick));
+    ctx.strokeStyle = "#eae4de";
+    ctx.beginPath();
+    ctx.moveTo(margin.left, y(tick));
+    ctx.lineTo(width - margin.right, y(tick));
+    ctx.stroke();
+  }
+  for (const line of lines) {
+    ctx.strokeStyle = lineColor(line);
+    ctx.fillStyle = lineColor(line);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    let linked = false;
+    weeks.forEach((week, i) => {
+      const stat = week.stats.get(line);
+      if (!stat) {
+        linked = false;
+        return;
+      }
+      const point = [x(i), y(stat.fail / stat.total)];
+      if (linked) ctx.lineTo(...point);
+      else ctx.moveTo(...point);
+      linked = true;
+    });
+    ctx.stroke();
+    weeks.forEach((week, i) => {
+      const stat = week.stats.get(line);
+      if (!stat) return;
+      ctx.beginPath();
+      ctx.arc(x(i), y(stat.fail / stat.total), i === selected ? 4 : 2.7, 0, Math.PI * 2);
+      if (week.partial) {
+        const color = ctx.fillStyle;
+        ctx.fillStyle = "#fff";
+        ctx.fill();
+        ctx.fillStyle = color;
+        ctx.stroke();
+      } else {
+        ctx.fill();
+      }
+    });
+  }
+  const interval = Math.ceil(weeks.length / Math.max(2, Math.floor(plotWidth / 48)));
+  ctx.textAlign = "center";
+  weeks.forEach((week, i) => {
+    const last = weeks.length - 1;
+    if (i !== last && (i % interval !== 0 || (i > 0 && last - i < interval))) return;
+    ctx.fillStyle = i === selected ? "#bc460d" : "#69625c";
+    ctx.fillText(week.key.slice(5).replace("-", "/") + (week.partial ? "*" : ""), x(i), height - 11);
+  });
+}
+
+function renderEmpty() {
+  byId("inspection-count").textContent = "—";
+  byId("failure-count").textContent = "—";
+  byId("failure-rate").textContent = "—";
+  byId("highest-line").textContent = "—";
+  byId("highest-detail").textContent = "";
+  drawBars("line-chart", [], "조회 기간을 확인해 주세요.");
+  drawBars("defect-chart", [], "조회 기간을 확인해 주세요.");
+  setTrend(new Map(), [], false);
+  renderInspectors([]);
+}
+
+function update() {
+  const start = startInput.value;
+  const end = endInput.value;
+  if (!start || !end || start > end || !startInput.validity.valid || !endInput.validity.valid) {
+    message("데이터 기간 안에서 시작일과 종료일을 선택해 주세요. 종료일은 시작일과 같거나 이후여야 합니다.", true);
+    renderEmpty();
+    return;
+  }
+  const startMs = midnight(start);
+  const endMs = midnight(end);
+  const weeks = new Map();
+  for (let date = monday(start); date <= endMs; date += 7 * dayMs) {
+    const key = isoDay(date);
+    weeks.set(date, { key, partial: date < startMs || date + 6 * dayMs > endMs, stats: new Map() });
+  }
+  const displayedLines = lineInput.value ? [lineInput.value] : source.lines;
+  const lines = new Map(displayedLines.map(name => [name, { name, total: 0, fail: 0, defects: new Map() }]));
+  const inspectors = new Map();
+  const defects = new Map();
+  let total = 0;
+  let failed = 0;
+  for (const row of source.records) {
+    if (row.date < start || row.date > end || !lines.has(row.line) ||
+        (materialInput.value && row.material !== materialInput.value)) continue;
+    total++;
+    if (row.fail) {
+      failed++;
+      defects.set(row.defect, (defects.get(row.defect) || 0) + 1);
+    }
+    tally(lines, row.line, row.fail, row.defect);
+    tally(inspectors, row.inspector, row.fail);
+    tally(weeks.get(monday(row.date)).stats, row.line, row.fail, row.defect);
+  }
+  const notes = [start + " ~ " + end];
+  if (source.invalid) notes.push("필수값 오류 " + number.format(source.invalid) + "행 제외");
+  if (source.duplicate) notes.push("중복 검사ID " + number.format(source.duplicate) + "행 제외");
+  message(notes.join(" · "));
+  byId("inspection-count").textContent = number.format(total);
+  byId("failure-count").textContent = number.format(failed);
+  byId("failure-rate").textContent = total ? percent.format(failed / total) : "—";
+  const ranked = sortedRates(lines);
+  const best = ranked[0];
+  const tied = best.total ? ranked.filter(stat => stat.total && stat.fail * best.total === best.fail * stat.total) : [];
+  const mainDefect = tied.length === 1 ? sortedDefects(best.defects)[0] : null;
+  byId("highest-line").textContent = tied.length ? tied.map(stat => stat.name).join("·") + "라인" : "—";
+  byId("highest-detail").textContent = tied.length
+    ? percent.format(best.fail / best.total) + (tied.length > 1 ? " · 공동 1위" : "") +
+      (mainDefect ? " · " + mainDefect[0] + " " + number.format(mainDefect[1]) + "건" : "")
+    : "";
+  drawBars("line-chart", ranked.map(stat => ({
+    name: stat.name + "라인", value: stat.total ? stat.fail / stat.total : 0,
+    display: stat.total ? percent.format(stat.fail / stat.total) : "—",
+    label: stat.total ? number.format(stat.fail) + " / " + number.format(stat.total) + "건" : "검사 기록 없음"
+  })), "검사 기록이 없습니다.");
+  drawBars("defect-chart", sortedDefects(defects).slice(0, 5).map(([name, count]) => ({
+    name, value: count, display: number.format(count) + "건"
+  })), "선택 조건에 해당하는 불합격이 없습니다.");
+  setTrend(weeks, displayedLines, total > 0);
+  renderInspectors(sortedRates(inspectors));
+}
+
+async function refreshConnectedFile(watch) {
+  if (connection !== watch || watch.busy) return;
+  watch.busy = true;
+  try {
+    const file = await watch.handle.getFile();
+    if (connection !== watch) return;
+    const stamp = file.lastModified + ":" + file.size;
+    if (watch.stamp === stamp) {
+      connectionNote();
+      return;
+    }
+    const data = await readWorkbook(file);
+    if (connection !== watch) return;
+    applyWorkbook(data, watch.stamp !== null);
+    watch.stamp = stamp;
+    showConnection(watch.handle.name, true, new Date());
+    connectionNote();
+  } catch (error) {
+    if (connection !== watch) return;
+    const reason = error.name === "NotAllowedError" ? "파일 읽기 권한을 확인해 주세요." :
+      "파일을 읽지 못했습니다. 저장이 끝나면 다음 확인 때 다시 불러옵니다.";
+    connectionNote(reason + (source ? " 마지막으로 읽은 집계를 표시합니다." : ""), true);
+  } finally {
+    watch.busy = false;
+  }
+}
+
+connectButton.addEventListener("click", async () => {
+  if (!window.showOpenFilePicker) {
+    picker.click();
+    return;
+  }
+  connectButton.disabled = true;
+  try {
+    const [handle] = await window.showOpenFilePicker({
+      types: [{ description: "Excel 통합 문서", accept: {
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"]
+      } }],
+      excludeAcceptAllOption: true
+    });
+    if (!handle) return;
+    clearInterval(connection?.timer);
+    const watch = { handle, stamp: null, busy: false };
+    connection = watch;
+    showConnection(handle.name, true);
+    connectionNote("엑셀 파일을 읽고 있습니다…");
+    watch.timer = setInterval(() => refreshConnectedFile(watch), 3000);
+    await refreshConnectedFile(watch);
+  } catch (error) {
+    if (error.name !== "AbortError") connectionNote("엑셀 파일을 연결할 수 없습니다. Chrome에서 HTML 파일을 직접 열어 주세요.", true);
+  } finally {
+    connectButton.disabled = false;
+  }
+});
+
+picker.addEventListener("change", async () => {
+  const file = picker.files[0];
+  if (!file) return;
+  connectButton.disabled = true;
+  connectionNote("엑셀 파일을 읽고 있습니다…");
+  try {
+    applyWorkbook(await readWorkbook(file), false);
+    showConnection(file.name, false, new Date());
+    connectionNote("자동 갱신은 Chrome에서 사용할 수 있습니다.");
+  } catch (error) {
+    connectionNote(error.message + (source ? " 마지막으로 읽은 집계를 표시합니다." : ""), true);
+  } finally {
+    picker.value = "";
+    connectButton.disabled = false;
+  }
+});
+
+for (const input of [lineInput, materialInput]) input.addEventListener("change", update);
+for (const input of [startInput, endInput]) {
+  input.addEventListener("input", () => fixedDates.add(input));
+  input.addEventListener("change", () => {
+    fixedDates.add(input);
+    update();
+  });
+}
+byId("reset").addEventListener("click", resetFilters);
+weekInput.addEventListener("change", renderWeek);
+canvas.addEventListener("click", event => {
+  if (!trend || trend.weeks.length < 2) return;
+  const index = Math.round((event.offsetX - 48) / (canvas.clientWidth - 70) * (trend.weeks.length - 1));
+  weekInput.selectedIndex = Math.max(0, Math.min(trend.weeks.length - 1, index));
+  renderWeek();
+});
+new ResizeObserver(drawTrend).observe(canvas);
+</script>
+</body>
+</html>
