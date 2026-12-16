@@ -613,7 +613,7 @@ h2 + .sub { margin-top:38px; }
         <figcaption><span>STEP 1</span><strong>견적서 · 납기 · 목표매출 웹앱</strong></figcaption>
       </figure>
       <figure>
-        <img width="1000" height="625" src="바이브코딩_자료/화면/완성_랜딩페이지.webp" alt="주황 선이 스툴 윤곽을 그리는 영상 옆에 제목과 신청 버튼이 놓인 랜딩페이지 첫 화면">
+        <img width="1000" height="625" src="바이브코딩_자료/화면/완성_랜딩페이지.webp" alt="나무 스툴이 움직이는 영상 위에 큰 제목 두 줄이 겹친 붉은 주황 랜딩페이지 첫 화면">
         <figcaption><span>STEP 2 · 3 · 4</span><strong>영상과 신청 폼이 있는 랜딩페이지</strong></figcaption>
       </figure>
       <figure>
@@ -1099,7 +1099,7 @@ h2 + .sub { margin-top:38px; }
       <div>
         <span>샘플 레퍼런스 · HTML</span>
         <strong>디자인_레퍼런스.html</strong>
-        <p>연습용으로 만든 가상의 카약 클래스 페이지</p>
+        <p>연습용으로 만든 가상의 유리공예 클래스 페이지</p>
       </div>
       <div class="dl-card__btns">
         <a class="dl-btn" href="바이브코딩_자료/실습자료/디자인_레퍼런스.html" download>레퍼런스 받기</a>
@@ -1107,8 +1107,18 @@ h2 + .sub { margin-top:38px; }
       </div>
     </div>
     <figure class="fig fig--shot">
-      <div class="fig__in"><img width="1600" height="1000" src="바이브코딩_자료/화면/레퍼런스.webp" alt="짙은 청록 바탕에 굵은 제목과 알약 모양 버튼이 있는 카약 클래스 샘플 페이지"></div>
+      <div class="fig__in"><img width="1600" height="1000" src="바이브코딩_자료/화면/레퍼런스.webp" alt="라임색 첫 화면에 초대형 제목 두 줄이 왼쪽 위와 오른쪽 아래로 갈라지고, 그 사이에 유리 화병이 겹친 샘플 페이지"></div>
     </figure>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>내 레퍼런스로 바꾸기</th><th>할 일</th></tr></thead>
+        <tbody>
+          <tr><th>고르는 곳</th><td><a href="https://www.awwwards.com/websites/sites_of_the_day/" target="_blank" rel="noopener">Awwwards</a> 세계 수상작 · <a href="https://recent.design/" target="_blank" rel="noopener">Recent</a> 최신 디자인 모음 · <a href="https://www.gdweb.co.kr/" target="_blank" rel="noopener">GDWEB</a> 국내 수상작</td></tr>
+          <tr><th>넣는 법</th><td>마음에 드는 페이지의 첫 화면과 카드 부분을 캡처해 <code>my-class</code> 폴더에 저장</td></tr>
+          <tr><th>바꿀 말</th><td>PROMPT 8의 <code>디자인_레퍼런스.html</code> → 캡처한 파일 이름</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="steps">
       <div class="step">받은 파일을 <code>my-class</code> 폴더에 넣습니다.</div>
       <div class="step">PROMPT 8을 보냅니다. 저장해도 되는지 물으면 <strong>허용</strong>을 누릅니다.</div>
@@ -1118,11 +1128,11 @@ h2 + .sub { margin-top:38px; }
 <pre><b class="call">$skill-creator</b> 디자인_레퍼런스.html을 분석해서 내 디자인 스킬을 만들어줘.
 
 - 이름은 my-design, 저장 위치는 이 폴더의 .agents/skills로 해줘.
-- 색, 글자, 여백, 버튼, 카드, 첫 화면 구성을 규칙으로 정리해줘.
+- 색, 글자와 글꼴 주소, 여백, 버튼, 카드, 첫 화면 구성을 규칙으로 정리해줘.
 - 포인트 색은 이 색으로 바꿔줘: <span class="blank">[포인트 색]</span>
 - 레퍼런스의 문구, 사진, 브랜드 이름은 넣지 마.</pre>
     </div>
-    <div class="wait"><b>만들어지는 동안</b><p><strong>화면 보기</strong>로 레퍼런스를 열어 첫 화면 색, 제목 자리, 버튼 모양을 봅니다.</p></div>
+    <div class="wait"><b>만들어지는 동안</b><p><strong>화면 보기</strong>로 레퍼런스를 열어 첫 화면 색, 제목 자리, 버튼 모양을 봅니다. 클래스 사진 위에 마우스를 올려 봅니다.</p></div>
     <div class="rescue"><strong>my-design 폴더가 .agents 밖에 생겼을 때</strong><code class="send">my-design 폴더를 이 폴더의 .agents/skills 안으로 옮겨줘.</code></div>
 
     <h3 class="sub" id="s-read"><span>2-5</span>스킬 파일 열어 보기</h3>
@@ -1132,17 +1142,18 @@ h2 + .sub { margin-top:38px; }
         <b class="name">SKILL.md · 실제 결과의 일부</b>
 <pre>---
 <i>1</i>name: my-design
-<i>2</i>description: 사용자가 $my-design을 호출하거나
-   내 디자인 스타일을 적용해 달라고 할 때 …
+<i>2</i>description: $my-design 또는 사용자의
+   디자인 스타일 적용 요청에 따라 …
 ---
-<i>3</i>## 색상
-   첫 화면과 강조 카드 #0B2025
-   포인트 면 #C04C2C
+<i>3</i>## 색
+   붉은 주황 포인트 #F45B3A
+   기본 글자와 어두운 면 #101413
    ## 버튼
-   알약형, 높이 최소 54px, 굵기 700
+   둥근 사각형에 반경 14px, 최소 높이 54px
    ## 첫 화면
-   왼쪽 아래에 큰 제목, 짧은 설명,
-   행동 버튼을 순서대로 놓는다</pre>
+   h1을 두 줄로 나눠 첫 줄을 상단 탐색
+   아래 왼쪽에, 둘째 줄을 화면 오른쪽
+   아래에 놓는다</pre>
       </div>
       <ol>
         <li><strong>부르는 이름</strong>채팅에 <code>$my-design</code>이라고 적습니다.</li>
@@ -1158,17 +1169,18 @@ h2 + .sub { margin-top:38px; }
 <pre><b class="call">$my-design</b> 기획.md대로 랜딩페이지를 만들어줘.
 
 - public 폴더에 index.html로 저장해줘.
+- 첫 화면 제목은 한 줄에 여섯 글자 안쪽, 두 줄로 줄여줘.
 - 첫 화면 배경은 나중에 영상을 넣을 자리로 두고, 지금은 어울리는 색으로 채워줘.
 - 휴대폰에서도 잘 보이게 해줘.</pre>
     </div>
     <div class="wait"><b>만들어지는 동안</b><p><code>SKILL.md</code>에서 첫 화면과 버튼 규칙을 읽어 둡니다. 완성된 페이지가 그대로 나왔는지 맞춰 봅니다.</p></div>
     <div class="pair pair--page">
       <figure class="fig">
-        <img width="1300" height="3340" src="바이브코딩_자료/화면/랜딩페이지.webp" alt="토요목공 랜딩페이지. 짙은 청록 첫 화면과 세 가지 클래스 카드">
+        <img width="1300" height="2903" src="바이브코딩_자료/화면/랜딩페이지.webp" alt="토요목공 랜딩페이지. 붉은 주황 첫 화면에 큰 제목 두 줄이 갈라져 있고 아래에 세 가지 클래스 카드가 있다">
         <figcaption>PROMPT 9의 실제 결과 · PC</figcaption>
       </figure>
       <figure class="fig fig--phone">
-        <img width="560" height="4047" src="바이브코딩_자료/화면/랜딩페이지_폰.webp" alt="같은 랜딩페이지를 휴대폰 폭으로 본 화면">
+        <img width="560" height="5678" src="바이브코딩_자료/화면/랜딩페이지_폰.webp" alt="같은 랜딩페이지를 휴대폰 폭으로 본 화면">
         <figcaption>휴대폰</figcaption>
       </figure>
     </div>
@@ -1182,7 +1194,7 @@ h2 + .sub { margin-top:38px; }
 숫자와 기능은 그대로 둬.</pre>
     </div>
     <div class="wait"><b>만들어지는 동안</b><p><code>public/index.html</code>을 더블클릭해 열고, 창을 휴대폰만큼 좁혀 봅니다. 잘린 글자나 버튼은 캡처해 두었다가 “이 부분을 고쳐줘”라고 보냅니다.</p></div>
-    <p class="do"><code>my-class</code> 폴더의 <code>품질대시보드.html</code>을 열고 <code>품질대시보드</code> 폴더의 엑셀을 고릅니다. 색만 바뀌고 불합격은 354건 그대로인지 봅니다.</p>
+    <p class="do"><code>my-class</code> 폴더의 <code>품질대시보드.html</code>을 열고 <code>품질대시보드</code> 폴더의 엑셀을 고릅니다. 색과 모양만 바뀌고 불합격은 354건 그대로인지 봅니다.</p>
     <div class="pair">
       <figure class="fig">
         <span class="fig__tag">스킬을 부르기 전</span>
@@ -1190,7 +1202,7 @@ h2 + .sub { margin-top:38px; }
       </figure>
       <figure class="fig fig--after">
         <span class="fig__tag">$my-design을 부른 뒤</span>
-        <img width="1200" height="800" src="바이브코딩_자료/화면/스킬_후.webp" alt="랜딩페이지와 같은 짙은 청록과 붉은 주황으로 바뀐 품질검사 대시보드. 숫자는 그대로">
+        <img width="1200" height="800" src="바이브코딩_자료/화면/스킬_후.webp" alt="랜딩페이지와 같은 붉은 주황과 둥근 카드로 바뀐 품질검사 대시보드. 숫자는 그대로">
       </figure>
     </div>
 
@@ -1255,10 +1267,11 @@ video/영상기획.md로 저장하고, 영상은 아직 만들지 마.</pre>
       <table class="tbl">
         <thead><tr><th>컷</th><th>보이는 것</th><th>다음 컷으로 넘어가는 모션</th></tr></thead>
         <tbody>
-          <tr><th>1 나무판</th><td>나무판에 얹은 손</td><td>나뭇결 한 줄이 휘어 도마 윤곽이 됩니다</td></tr>
-          <tr><th>2 도마</th><td>원목 도마</td><td>도마 윤곽이 스툴 좌판이 됩니다</td></tr>
-          <tr><th>3 스툴</th><td>우드 스툴</td><td>좌판 윤곽이 길어져 숟가락이 됩니다</td></tr>
-          <tr><th>4 숟가락</th><td>나무 숟가락과 대팻밥</td><td>윤곽이 풀려 다시 나뭇결 한 줄이 됩니다</td></tr>
+          <tr><th>1 나이테</th><td>위에서 본 통나무 단면</td><td>톱선이 지나가며 둥근 가장자리를 잘라 도마를 남깁니다</td></tr>
+          <tr><th>2 도마</th><td>밝은 원목 도마</td><td>도마가 누워 좌판이 되고 다리 네 개가 붙습니다</td></tr>
+          <tr><th>3 스툴</th><td>밝은 원목 스툴</td><td>다리 하나만 남아 돌면서 숟가락이 됩니다</td></tr>
+          <tr><th>4 숟가락</th><td>비스듬히 놓인 나무 숟가락</td><td>자루를 따라 대팻밥이 일어나 숟가락을 덮습니다</td></tr>
+          <tr><th>5 대팻밥</th><td>크게 말린 대팻밥</td><td>나선이 조여 들며 다시 나이테가 됩니다</td></tr>
         </tbody>
       </table>
     </div>
@@ -1276,11 +1289,11 @@ video/영상기획.md로 저장하고, 영상은 아직 만들지 마.</pre>
       <table class="tbl tbl--stack">
         <thead><tr><th>레퍼런스</th><th>어떤 영상</th><th>빌릴 점</th></tr></thead>
         <tbody>
-          <tr class="hl"><th>1 <a href="https://www.designboom.com/art/single-line-moving-animation-series-loooop-studio-tribute-wildlife-moving-nature-stephane-leopold-dft-03-23-2025/" target="_blank" rel="noopener">Moving Nature</a></th><td data-h="어떤 영상">선 한 줄이 휘어 동물이 되는 애니메이션</td><td data-h="빌릴 점">선을 끊지 않고 모양만 바꾸기</td></tr>
-          <tr class="hl"><th>2 <a href="https://tympanus.net/Development/SVGDrawingAnimation/index.html" target="_blank" rel="noopener">SVG Drawing</a></th><td data-h="어떤 영상">윤곽이 그려진 자리에 사진이 나타나는 화면</td><td data-h="빌릴 점">선을 먼저, 사진은 그다음</td></tr>
-          <tr><th>3 <a href="https://www.hermanmiller.com/stories/why-magazine/108-years-in-108-seconds/" target="_blank" rel="noopener">Herman Miller</a></th><td data-h="어떤 영상">의자가 한자리에서 차례로 바뀌는 영상</td><td data-h="빌릴 점">위치를 고정하고 물건만 바꾸기</td></tr>
-          <tr><th>4 <a href="https://www.thisiscolossal.com/2017/06/woodswimmer-stop-motion-film/" target="_blank" rel="noopener">WoodSwimmer</a></th><td data-h="어떤 영상">나뭇결이 물처럼 흐르는 영상</td><td data-h="빌릴 점">결이 가운데에서 퍼지는 움직임</td></tr>
-          <tr class="hl"><th>5 <a href="https://maverickframe.com/success-stories/nova-sphere-website-background-film/" target="_blank" rel="noopener">Nova Sphere</a></th><td data-h="어떤 영상">어두운 바탕의 12초 웹사이트 배경 영상</td><td data-h="빌릴 점">빛이 물건을 천천히 훑고 지나가기</td></tr>
+          <tr class="hl"><th>1 <a href="https://www.stashmedia.tv/rhymes-with-orange-clim-studio-keeps-it-light-for-amazon/" target="_blank" rel="noopener">Amazon 소셜 캠페인</a></th><td data-h="어떤 영상">주황색 상품이 가운데서 차례로 바뀌는 광고 · 2025</td><td data-h="빌릴 점">물건을 조각으로 풀었다가 다음 물건으로 맞추기</td></tr>
+          <tr class="hl"><th>2 <a href="https://www.stashmedia.tv/albin-merle-invites-you-to-have-a-seat-in-latest-blender-film/" target="_blank" rel="noopener">Bloom Stool</a></th><td data-h="어떤 영상">통나무가 켜지고 다듬어져 스툴이 되는 영상 · 2025</td><td data-h="빌릴 점">나이테가 갈라지고 톱밥이 튀는 순서</td></tr>
+          <tr><th>3 <a href="https://www.stashmedia.tv/charm-of-chairs-frame-takes-a-seat-or-two-with-hay/" target="_blank" rel="noopener">HAY 3daysofdesign</a></th><td data-h="어떤 영상">의자 여덟 종을 스톱모션처럼 보여 주는 영상 · 2026</td><td data-h="빌릴 점">잠깐 멈췄다가 툭 움직이는 박자</td></tr>
+          <tr><th>4 <a href="https://www.stashmedia.tv/miles-hellyer-chalk-company-keep-design-at-play-for-made/" target="_blank" rel="noopener">Design at Play</a></th><td data-h="어떤 영상">가구와 소품이 부풀고 엮이며 완성되는 영상 · 2026</td><td data-h="빌릴 점">덩어리가 자라며 모양이 잡히는 움직임</td></tr>
+          <tr class="hl"><th>5 <a href="https://vimeo.com/1005720138" target="_blank" rel="noopener">OFFF MX 2024</a></th><td data-h="어떤 영상">단색 배경의 사물 위로 얇은 선이 지나가는 행사 타이틀 · 2024</td><td data-h="빌릴 점">진한 단색 면과 가운데 사물 하나, 얇은 선</td></tr>
         </tbody>
       </table>
     </div>
@@ -1296,11 +1309,11 @@ video/영상기획.md로 저장하고, 영상은 아직 만들지 마.</pre>
 모든 컷이 한 영상처럼 이어져 보이게 맞추고, video/cuts 폴더에 저장해줘.</pre>
     </div>
     <figure class="fig">
-      <img width="1600" height="908" src="바이브코딩_자료/화면/루프영상_컷.webp" alt="같은 배경과 빛으로 만든 컷 이미지 네 장. 나무판에 얹은 손, 도마, 스툴, 숟가락">
-      <figcaption>PROMPT 13의 실제 결과</figcaption>
+      <img width="1600" height="344" src="바이브코딩_자료/화면/루프영상_컷.webp" alt="같은 나무색과 빛으로 만든 컷 이미지 다섯 장. 나이테, 도마, 스툴, 숟가락, 대팻밥">
+      <figcaption>완성 예시 · 컷 다섯 장</figcaption>
     </figure>
     <div class="steps">
-      <div class="step">마음에 안 드는 컷은 번호로 말합니다.<span class="say">/codex:rescue 3번 컷만 더 어둡게 다시 만들어줘.</span></div>
+      <div class="step">마음에 안 드는 컷은 번호로 말합니다.<span class="say">/codex:rescue 3번 스툴만 더 밝은 나무색으로 다시 만들어줘.</span></div>
     </div>
 
     <h3 class="sub" id="v-make"><span>3-5</span>코덱스로 영상 디자인하기</h3>
@@ -1313,11 +1326,11 @@ public/media/hero.mp4로 저장하고 index.html 첫 화면 배경에 넣어줘.
     </div>
     <div class="wait"><b>만들어지는 동안</b><p><a href="#db-sheet">4-2</a>의 1번과 2번을 미리 합니다.</p></div>
     <figure class="fig">
-      <video width="1280" height="720" src="바이브코딩_자료/영상/loop.mp4" poster="바이브코딩_자료/영상/loop.webp" muted loop playsinline preload="metadata" aria-label="완성된 첫 화면. 주황 선이 도마, 스툴, 숟가락 윤곽으로 바뀌며 컷이 이어지고 왼쪽에 제목과 버튼이 있다"></video>
-      <figcaption>PROMPT 14에 아래 한마디를 더한 실제 결과</figcaption>
+      <video width="1280" height="720" src="바이브코딩_자료/영상/loop.mp4" poster="바이브코딩_자료/영상/loop.webp" muted loop playsinline preload="metadata" aria-label="완성된 첫 화면. 통나무 단면이 잘려 도마가 되고 스툴, 숟가락, 대팻밥으로 바뀌며 되풀이된다. 그 위에 큰 제목 두 줄이 겹쳐 있다"></video>
+      <figcaption>완성 예시 · 첫 화면에 넣은 10초 루프 영상</figcaption>
     </figure>
     <div class="steps">
-      <div class="step">말로 다듬습니다.<span class="say">/codex:rescue 선을 더 굵고 밝게 하고, 컷이 바뀌는 속도를 조금 느리게 해줘.</span></div>
+      <div class="step">말로 다듬습니다.<span class="say">/codex:rescue 톱밥이 더 많이 튀게 하고, 컷이 바뀌는 속도를 조금 느리게 해줘.</span></div>
     </div>
     <div class="note"><strong>이용 조건</strong> Remotion은 코드로 영상을 만드는 도구입니다. 개인과 3인 이하 회사는 무료, 4인 이상 회사는 <a href="https://www.remotion.dev/docs/license" target="_blank" rel="noopener">유료 라이선스</a>가 필요합니다.</div>
 
@@ -1328,7 +1341,7 @@ public/media/hero.mp4로 저장하고 index.html 첫 화면 배경에 넣어줘.
         <tbody>
           <tr><th>클로드코드가 없을 때</th><td>ChatGPT 앱 Codex에서 <code>my-class</code>를 열고 PROMPT 11부터 차례로 보냅니다. <code>/codex:rescue</code>는 지웁니다.</td></tr>
           <tr><th>코덱스가 영상 파일을 못 만들 때</th><td>클로드코드에 이어서 보냅니다.<span class="say">코덱스가 video 폴더에 만든 작업을 이어받아 public/media/hero.mp4로 뽑아줘.</span></td></tr>
-          <tr><th>영상 없이 넘어갈 때</th><td>컷 한 장을 배경으로 씁니다.<span class="say">video/cuts의 첫 번째 컷을 index.html 첫 화면 배경에 넣어줘.</span></td></tr>
+          <tr><th>영상 없이 넘어갈 때</th><td>컷 한 장을 첫 화면에 씁니다.<span class="say">video/cuts의 첫 번째 컷을 index.html 첫 화면 제목 뒤에 크게 넣어줘.</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -1338,7 +1351,7 @@ public/media/hero.mp4로 저장하고 index.html 첫 화면 배경에 넣어줘.
       <div class="checklist">
         <label><input type="checkbox" data-check>첫 화면을 열면 영상이 저절로 재생되고 되풀이된다.</label>
         <label><input type="checkbox" data-check>끝에서 처음으로 넘어갈 때 튀지 않는다.</label>
-        <label><input type="checkbox" data-check>왼쪽 제목이 영상 위에서 잘 읽힌다.</label>
+        <label><input type="checkbox" data-check>제목이 영상 위에서 잘 읽힌다.</label>
       </div>
     </div>
   </section>
@@ -1581,8 +1594,8 @@ Code.gs는 그대로 둬.</pre>
     </div>
     <div class="wait"><b>만들어지는 동안</b><p><a href="#next">마무리</a> 표에서 내 업무로 바꿀 것을 하나 골라 적어 둡니다.</p></div>
     <figure class="fig">
-      <img width="1400" height="875" src="바이브코딩_자료/화면/완성_행사안내.webp" alt="행사 신청하기 버튼 옆에 QR 코드가 들어간 오픈 작업실 행사 안내문">
-      <figcaption>PROMPT 19의 실제 결과</figcaption>
+      <img width="1400" height="875" src="바이브코딩_자료/화면/완성_행사안내.webp" alt="오른쪽 위에 QR 코드가 들어간 오픈 작업실 행사 안내문">
+      <figcaption>완성 예시 · QR이 들어간 행사 안내문</figcaption>
     </figure>
     <div class="steps">
       <div class="step">Vercel 왼쪽 메뉴의 <strong>Deployments</strong>에 새 줄이 저절로 생깁니다. <strong>Ready</strong>가 되면 내 주소를 새로고침해 행사 안내문을 엽니다.</div>
